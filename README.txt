@@ -38,3 +38,5 @@ Ver.4.3: 映像演出強化。金色の扉、魔法陣、粒子、カードカ�
 Ver.4.4: カード工房・写真素材庫の専用BGM、召喚ガチャの緊張感あるBGM、チャレンジ専用BGMを追加。音源はオリジナルのサンプル楽器演奏。
 
 Ver.4.5: original title theme (83.2 seconds, GM sampled instruments), title glow, cache version update. Browser autoplay restrictions remain.
+
+4.7: title splash BGM separated from home menu; explicit title audio button for autoplay restrictions.
