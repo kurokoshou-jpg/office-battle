@@ -42,3 +42,9 @@ Ver.4.5: original title theme (83.2 seconds, GM sampled instruments), title glow
 4.7: title splash BGM separated from home menu; explicit title audio button for autoplay restrictions.
 
 Ver.4.8: CPU自由対戦を既定に変更。公式ルール対戦は別ボタン。通信ルールは変更なし。
+
+Ver.4.9: LAN battle metal BGM, LAN danger BGM, metal victory fanfare for CPU and LAN.
+
+Ver.5.0: マイデッキ編成・対戦前選択。
+
+Ver.5.1: 更新時に当日分の両ガチャ使用回数をリセット。GM上限を維持し、バージョンごとに一度。新規端末は通常の初期回数。
