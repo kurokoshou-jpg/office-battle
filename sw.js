@@ -1,4 +1,4 @@
-const CACHE='office-battle-v42';
+const CACHE='office-battle-v43';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./title-v34.webp','./audio/attack.mp3','./audio/battle.mp3','./audio/click.mp3','./audio/collection.mp3','./audio/connect.mp3','./audio/damage.mp3','./audio/danger.mp3','./audio/edit.mp3','./audio/gacha.mp3','./audio/lose.mp3','./audio/magic.mp3','./audio/miss.mp3','./audio/pulse.mp3','./audio/summon.mp3','./audio/title.mp3','./audio/ur.mp3','./audio/win.mp3'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')e.waitUntil(self.skipWaiting())});
