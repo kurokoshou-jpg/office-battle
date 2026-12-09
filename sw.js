@@ -1,4 +1,4 @@
-const CACHE='office-battle-v35';
+const CACHE='office-battle-v36';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./title-v34.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')e.waitUntil(self.skipWaiting())});
