@@ -1617,7 +1617,7 @@ setInterval(()=>{if(!$('titleScreen').hidden)refresh()},1000);reset();
 
 <style>.version35{position:absolute;bottom:4.6%;left:25%;width:50%;background:#21132f;color:#f3d99a;font:bold clamp(12px,2.5vw,22px) Georgia,serif;text-align:center;padding:3px}#update35{position:fixed;z-index:100002;top:8px;left:50%;transform:translateX(-50%);width:min(94vw,480px);padding:12px;background:#202b40;color:#fff;border:1px solid #e6c77e;border-radius:10px;box-shadow:0 4px 18px #0008}#update35 button{margin:6px 4px 0 0}</style>
 <script>(()=>{
-const VERSION='5.6';let reg=null,busy=false,ready=false,reloading=false,checking=false;
+const VERSION='5.7';let reg=null,busy=false,ready=false,reloading=false,checking=false;
 function bonus51Apply(storage,version,existing,day,keys){
  const marker='officeUpdateBonusVersion';const old=storage.getItem(marker);
  const compare=(a,b)=>{let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};

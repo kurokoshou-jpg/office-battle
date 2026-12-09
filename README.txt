@@ -58,3 +58,5 @@ Ver.5.4: 救済の光（UR罠）、LP半減時に自動発動。通信プロト�
 Ver.5.5: 7曲の非戦闘BGMをオリジナルのコミカルな曲に変更。戦闘・効果音・通信プロトコルは維持。
 
 Ver.5.6: 非戦闘BGM7曲をダンスポップ風インストに変更。戦闘音楽・効果音・ゲームルール維持。
+
+Ver.5.7: seven independently arranged instrumental BGM tracks; battle audio unchanged.
