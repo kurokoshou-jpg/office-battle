@@ -40,3 +40,5 @@ Ver.4.4: カード工房・写真素材庫の専用BGM、召喚ガチャの緊�
 Ver.4.5: original title theme (83.2 seconds, GM sampled instruments), title glow, cache version update. Browser autoplay restrictions remain.
 
 4.7: title splash BGM separated from home menu; explicit title audio button for autoplay restrictions.
+
+Ver.4.8: CPU自由対戦を既定に変更。公式ルール対戦は別ボタン。通信ルールは変更なし。
