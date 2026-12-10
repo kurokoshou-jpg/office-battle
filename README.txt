@@ -60,3 +60,5 @@ Ver.5.5: 7曲の非戦闘BGMをオリジナルのコミカルな曲に変更。�
 Ver.5.6: 非戦闘BGM7曲をダンスポップ風インストに変更。戦闘音楽・効果音・ゲームルール維持。
 
 Ver.5.7: seven independently arranged instrumental BGM tracks; battle audio unchanged.
+
+Ver.5.8: 効果図鑑、種類分類、自作レア度、ガチャ対戦、全体攻撃、絶対守護。旧ガチャはIDとoriginで判定。
