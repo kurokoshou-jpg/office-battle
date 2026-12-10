@@ -62,3 +62,5 @@ Ver.5.6: 非戦闘BGM7曲をダンスポップ風インストに変更。戦闘�
 Ver.5.7: seven independently arranged instrumental BGM tracks; battle audio unchanged.
 
 Ver.5.8: 効果図鑑、種類分類、自作レア度、ガチャ対戦、全体攻撃、絶対守護。旧ガチャはIDとoriginで判定。
+
+Ver.6.4: GMメール提出画面。共有による添付または保存後にmailtoで手動添付。GM v6.3互換。
