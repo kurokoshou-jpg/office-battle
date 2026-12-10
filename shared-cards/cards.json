@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "rates": [
     60,
     28,
@@ -8,10 +8,10 @@
   ],
   "daily": 10,
   "caps": {
-    "N": 100,
-    "R": 130,
-    "SR": 160,
-    "UR": 200
+    "N": 130,
+    "R": 160,
+    "SR": 200,
+    "UR": 230
   },
   "costs": {
     "なし": 0,
@@ -19,14 +19,19 @@
     "ダメージ": 20,
     "ドロー": 25,
     "攻撃力上昇": 20,
-    "防御力上昇": 20,
+    "防御力上昇": 15,
     "攻撃力低下": 20,
-    "破壊": 35,
+    "破壊": 45,
     "攻撃無効": 35,
-    "攻撃反射": 45,
-    "ランダム召喚1体": 45,
-    "絶対守護": 50,
-    "全体攻撃": 60
+    "攻撃反射": 65,
+    "ランダム召喚1体": 55,
+    "絶対守護": 70,
+    "全体攻撃": 80,
+    "装備魔法": 30,
+    "永続魔法": 30,
+    "フィールド魔法": 45,
+    "魔法破壊": 35,
+    "相手のターンを1回休み": 110
   },
   "cards": [
     {
@@ -34,8 +39,8 @@
       "name": "新人戦士ルーク",
       "type": "召喚",
       "level": "3",
-      "atk": "1200",
-      "def": "1000",
+      "atk": "1500",
+      "def": "1300",
       "attr": "炎",
       "race": "社員族",
       "trigger": "召喚時",
@@ -47,15 +52,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-02",
       "name": "巡回騎士ガルド",
       "type": "召喚",
       "level": "4",
-      "atk": "1700",
-      "def": "1300",
+      "atk": "1900",
+      "def": "1400",
       "attr": "地",
       "race": "社員族",
       "trigger": "召喚時",
@@ -67,14 +73,15 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-03",
       "name": "守衛ゴーレム",
       "type": "召喚",
       "level": "4",
-      "atk": "900",
+      "atk": "1200",
       "def": "2000",
       "attr": "地",
       "race": "設備機械族",
@@ -87,15 +94,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-04",
       "name": "整備術師メルク",
       "type": "召喚",
       "level": "4",
-      "atk": "1500",
-      "def": "1600",
+      "atk": "1700",
+      "def": "1700",
       "attr": "風",
       "race": "技術者族",
       "trigger": "召喚時",
@@ -107,15 +115,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-05",
       "name": "分析官セリア",
       "type": "召喚",
       "level": "3",
-      "atk": "1000",
-      "def": "1600",
+      "atk": "1400",
+      "def": "1900",
       "attr": "水",
       "race": "品質管理族",
       "trigger": "召喚時",
@@ -127,15 +136,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-06",
       "name": "書記魔導士ノア",
       "type": "召喚",
       "level": "4",
-      "atk": "1600",
-      "def": "1200",
+      "atk": "1800",
+      "def": "1500",
       "attr": "光",
       "race": "事務員族",
       "trigger": "召喚時",
@@ -147,15 +157,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-07",
       "name": "主任ザバル",
       "type": "召喚",
       "level": "5",
-      "atk": "2200",
-      "def": "1700",
+      "atk": "2400",
+      "def": "1900",
       "attr": "闇",
       "race": "管理職族",
       "trigger": "召喚時",
@@ -167,15 +178,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-08",
       "name": "熟練騎士バルク",
       "type": "召喚",
       "level": "6",
-      "atk": "2200",
-      "def": "2000",
+      "atk": "2400",
+      "def": "2200",
       "attr": "炎",
       "race": "技術者族",
       "trigger": "召喚時",
@@ -187,14 +199,15 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-09",
       "name": "部長グランディス",
       "type": "召喚",
       "level": "7",
-      "atk": "2200",
+      "atk": "2800",
       "def": "2200",
       "attr": "光",
       "race": "管理職族",
@@ -207,15 +220,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-10",
       "name": "補給士リオ",
       "type": "召喚",
       "level": "2",
-      "atk": "800",
-      "def": "1200",
+      "atk": "1400",
+      "def": "1900",
       "attr": "水",
       "race": "社員族",
       "trigger": "召喚時",
@@ -227,15 +241,16 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-11",
       "name": "鉄壁監査官オルド",
       "type": "召喚",
       "level": "4",
-      "atk": "1300",
-      "def": "1800",
+      "atk": "1500",
+      "def": "2000",
       "attr": "闇",
       "race": "品質管理族",
       "trigger": "召喚時",
@@ -247,7 +262,8 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-12",
@@ -261,13 +277,16 @@
       "trigger": "任意発動",
       "action": "ライフ回復",
       "target": "自分",
-      "amount": "1000",
+      "amount": "675",
       "description": "自分のライフを1000回復。",
       "image": "",
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "ratio",
+      "base71": "1500"
     },
     {
       "id": "GC-13",
@@ -287,7 +306,8 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-14",
@@ -301,13 +321,16 @@
       "trigger": "任意発動",
       "action": "攻撃力上昇",
       "target": "味方全員",
-      "amount": "300",
+      "amount": "270",
       "description": "このターン、味方全員の攻撃力を300上げる。",
       "image": "",
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "ratio",
+      "base71": "600"
     },
     {
       "id": "GC-15",
@@ -327,7 +350,8 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-16",
@@ -341,13 +365,16 @@
       "trigger": "任意発動",
       "action": "ダメージ",
       "target": "相手",
-      "amount": "800",
+      "amount": "450",
       "description": "相手に800ダメージ。",
       "image": "",
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "ratio",
+      "base71": "1000"
     },
     {
       "id": "GC-17",
@@ -367,7 +394,8 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-18",
@@ -387,7 +415,8 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-19",
@@ -407,7 +436,10 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "fixed",
+      "base71": "700"
     },
     {
       "id": "GC-20",
@@ -427,35 +459,41 @@
       "rarity": "N",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "fixed",
+      "base71": "600"
     },
     {
       "id": "GC-21",
       "name": "補給隊長",
       "type": "召喚",
       "level": "3",
-      "atk": "1500",
-      "def": "1300",
+      "atk": "1900",
+      "def": "1900",
       "attr": "炎",
       "race": "社員族",
       "trigger": "召喚時",
       "action": "ライフ回復",
       "target": "自分",
-      "amount": "300",
+      "amount": "450",
       "description": "ライフ回復",
       "image": "",
       "rarity": "R",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true,
+      "mode71": "fixed",
+      "base71": "450"
     },
     {
       "id": "GC-22",
       "name": "絶対守護騎士",
       "type": "召喚",
       "level": "3",
-      "atk": "1300",
-      "def": "2400",
+      "atk": "1600",
+      "def": "2200",
       "attr": "炎",
       "race": "社員族",
       "trigger": "攻撃時",
@@ -467,15 +505,16 @@
       "rarity": "SR",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "balance71": true
     },
     {
       "id": "GC-23",
       "name": "嵐の戦士",
       "type": "召喚",
       "level": "3",
-      "atk": "2100",
-      "def": "1500",
+      "atk": "2000",
+      "def": "1700",
       "attr": "炎",
       "race": "社員族",
       "trigger": "攻撃時",
@@ -487,7 +526,16 @@
       "rarity": "UR",
       "limit": 3,
       "weight": 1,
-      "enabled": true
+      "enabled": true,
+      "ability2": {
+        "action": "ダメージ",
+        "trigger": "攻撃時",
+        "target": "相手",
+        "amount": "120",
+        "mode71": "ratio",
+        "base71": "2000"
+      },
+      "balance71": true
     }
   ],
   "starter": [
