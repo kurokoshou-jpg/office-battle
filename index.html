@@ -1787,7 +1787,7 @@ setInterval(()=>{if(!$('titleScreen').hidden)refresh()},1000);reset();
 
 <style>.version35{position:absolute;bottom:4.6%;left:25%;width:50%;background:#21132f;color:#f3d99a;font:bold clamp(12px,2.5vw,22px) Georgia,serif;text-align:center;padding:3px}#update35{position:fixed;z-index:100002;top:8px;left:50%;transform:translateX(-50%);width:min(94vw,480px);padding:12px;background:#202b40;color:#fff;border:1px solid #e6c77e;border-radius:10px;box-shadow:0 4px 18px #0008}#update35 button{margin:6px 4px 0 0}</style>
 <script>(()=>{
-const VERSION='8.1';let reg=null,busy=false,ready=false,reloading=false,checking=false;
+const VERSION='8.1', STAGE=47, BONUS_VERSION=VERSION+'.'+STAGE;let reg=null,busy=false,ready=false,reloading=false,checking=false;
 function bonus51Apply(storage,version,existing,day,keys){
  const marker='officeUpdateBonusVersion';const old=storage.getItem(marker);
  const compare=(a,b)=>{let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
@@ -1797,10 +1797,10 @@ function bonus51Apply(storage,version,existing,day,keys){
  const next=originals.map(v=>{let x=JSON.parse(v||'{}');if(!x||typeof x!=='object'||Array.isArray(x))throw Error('ガチャ履歴の形式が不正です');delete x[day];return JSON.stringify(x)});
  try{keys.forEach((k,i)=>storage.setItem(k,next[i]));storage.setItem(marker,version)}catch(e){keys.forEach((k,i)=>{try{if(originals[i]===null)storage.removeItem(k);else storage.setItem(k,originals[i])}catch(_){} });throw e}return true;
 }
-try{if(bonus51Apply(localStorage,VERSION,bonus51Existing,gm27Day(),[GM27_USAGE,GM29_USAGE])){
+try{if(bonus51Apply(localStorage,BONUS_VERSION,bonus51Existing,gm27Day(),[GM27_USAGE,GM29_USAGE])){
  gm27Refresh();const c=gm27Config();const fmt=n=>n<0?'無制限':n+'回';
  const dialog=document.createElement('dialog');dialog.style.cssText='width:min(90vw,420px);max-height:85vh;overflow:auto;background:#211a30;color:#fff3cf;border:2px solid #e5c777;border-radius:16px;padding:24px;text-align:center;box-shadow:0 0 28px #d4af3755';
- const h=document.createElement('h2');h.textContent='🎁 アップデート記念ボーナス';const p=document.createElement('p');p.textContent='Ver.'+VERSION+' いつも遊んでいただきありがとうございます！ お詫びと感謝の印として本日のガチャ回数を回復しました。';const counts=document.createElement('p');counts.style.whiteSpace='pre-line';counts.textContent='40枚デッキガチャ：'+fmt(c.limit)+'\n1枚ガチャ：'+fmt(c.singleLimit);const ok=document.createElement('button');ok.textContent='受け取り完了';dialog.append(h,p,counts,ok);document.body.append(dialog);ok.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.remove();alert(h.textContent+'\n'+p.textContent+'\n'+counts.textContent)}
+ const h=document.createElement('h2');h.textContent='🎁 アップデート記念ボーナス';const p=document.createElement('p');p.textContent='Ver.'+VERSION+' Stage '+STAGE+' いつも遊んでいただきありがとうございます！ お詫びと感謝の印として本日のガチャ回数を回復しました。';const counts=document.createElement('p');counts.style.whiteSpace='pre-line';counts.textContent='40枚デッキガチャ：'+fmt(c.limit)+'\n1枚ガチャ：'+fmt(c.singleLimit);const ok=document.createElement('button');ok.textContent='受け取り完了';dialog.append(h,p,counts,ok);document.body.append(dialog);ok.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.remove();alert(h.textContent+'\n'+p.textContent+'\n'+counts.textContent)}
  }}catch(e){console.warn('Update bonus:',e);notice('更新ボーナスを確認できませんでした。保存設定を確認して再起動してください。')}
 
 const panel=document.createElement('section');panel.id='update35';panel.hidden=true;panel.setAttribute('aria-label','ゲーム更新');const msg=document.createElement('div');msg.setAttribute('role','status');const apply=document.createElement('button'),close=document.createElement('button');apply.textContent='更新して再起動';close.textContent='閉じる';panel.append(msg,apply,close);document.body.append(panel);
