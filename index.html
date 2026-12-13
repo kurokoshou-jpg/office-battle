@@ -2510,7 +2510,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=131, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=132, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3901,7 +3901,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
-    block111('魔導ガンナー',list111(['入口','カジノ → 魔導ガンナー'],['操作','敵のカード画像を直接タップして射撃。食べ物はタップで回復。障壁を押し続けると攻撃を防ぐ（射撃不可）'],['攻略','炎獄の火山・氷晶の神殿・雷鳴の天空城・大地の古代神殿の4エリア。初期HP100。リンゴ+15、パン+22、魔法の果実+30'],['ボス','各ステージに専用ボス：炎皇イグニス・氷帝グレイス・雷神ヴォルト・地帝ガイア。光る弱点は2ダメージ。氷は射撃遅延、雷は高速攻撃、土は高耐久・高威力。通常戦とボス戦でBGM切替'],['記録','スコア・命中率・最大コンボ。無料、保有画像のみ使用しカードやBPの増減なし'])),
+    block111('魔導ガンナー',list111(['入口','カジノ → 魔導ガンナー'],['操作','敵のカード画像を直接タップして射撃。食べ物はタップで回復。障壁を押し続けると攻撃を防ぐ（射撃不可）'],['攻略','炎獄の火山・氷晶の神殿・雷鳴の天空城・大地の古代神殿の4エリア。初期HP100。リンゴ+15、パン+22、魔法の果実+30'],['ボス','高難度版：炎皇イグニスHP20・氷帝グレイスHP24・雷神ヴォルトHP28・地帝ガイアHP34。ボスは障壁中に通常弾を無効化。動く弱点は常時2ダメージ。氷は射撃遅延、雷は高速攻撃、土は高耐久・高威力。後半は増援あり。回復アイテムは5.5秒で消滅、出現頻度低下。通常戦とボス戦でBGM切替'],['記録','スコア・命中率・最大コンボ。無料、保有画像のみ使用しカードやBPの増減なし'])),
     block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['演出','火球の炎の尾・光るバナナと注意表示、画面右上に自分の発射済みアイテムの前方／後方位置、命中エフェクト'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
     block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['参加費','無料。使用カード・BP・コインの消費なし'])),
@@ -6931,13 +6931,13 @@ const GP124=(()=>{
 const Gun129=(()=>{
  const W=420,H=330,dt=1/60,MAXHP=100;
  const stages=[
-  {name:'炎獄の火山',element:'炎',icon:'🔥',bossName:'炎皇イグニス',waves:[['scout','mage','guard','scout'],['boss']],time:34,color:'#ff935c',desc:'溶岩の城塞を越え、炎の王を討て',boss:{hp:12,damage:14,pace:3.15,w:174,h:178,sway:13,warning:.95,attack:'灼熱火球'}},
-  {name:'氷晶の神殿',element:'氷',icon:'❄',bossName:'氷帝グレイス',waves:[['scout','guard','mage','scout'],['boss']],time:38,color:'#9cf7ff',desc:'凍てつく神殿に眠る氷の王を討て',boss:{hp:14,damage:12,pace:3.35,w:183,h:182,sway:11,warning:1.05,attack:'凍結の槍'}},
-  {name:'雷鳴の天空城',element:'雷',icon:'⚡',bossName:'雷神ヴォルト',waves:[['mage','scout','guard','mage','scout'],['boss']],time:40,color:'#ffe57f',desc:'嵐の天空城に乗り込み雷の王を討て',boss:{hp:16,damage:13,pace:2.65,w:183,h:184,sway:24,warning:.7,attack:'裁きの雷撃'}},
-  {name:'大地の古代神殿',element:'土',icon:'🪨',bossName:'地帝ガイア',waves:[['guard','scout','mage','guard','scout'],['boss']],time:46,color:'#c9ed9b',desc:'古代遺跡を守る大地の王を討て',boss:{hp:22,damage:18,pace:3.65,w:193,h:190,sway:8,warning:1.15,attack:'巨岩の衝撃'}}
+  {name:'炎獄の火山',element:'炎',icon:'🔥',bossName:'炎皇イグニス',waves:[['scout','mage','guard','scout'],['boss']],time:36,color:'#ff935c',desc:'溶岩の城塞を越え、炎の王を討て',boss:{hp:20,damage:18,pace:2.65,w:174,h:178,sway:13,weakR:16,weakSpeed:1.75,warning:.8,attack:'灼熱火球'}},
+  {name:'氷晶の神殿',element:'氷',icon:'❄',bossName:'氷帝グレイス',waves:[['scout','guard','mage','scout','mage'],['boss']],time:42,color:'#9cf7ff',desc:'凍てつく神殿に眠る氷の王を討て',boss:{hp:24,damage:17,pace:2.75,w:183,h:182,sway:11,weakR:15,weakSpeed:1.95,warning:.9,attack:'凍結の槍'}},
+  {name:'雷鳴の天空城',element:'雷',icon:'⚡',bossName:'雷神ヴォルト',waves:[['mage','scout','guard','mage'],['scout','guard','scout'],['boss']],time:47,color:'#ffe57f',desc:'嵐の天空城に乗り込み雷の王を討て',boss:{hp:28,damage:17,pace:2.2,w:183,h:184,sway:24,weakR:14,weakSpeed:2.4,warning:.65,attack:'裁きの雷撃'}},
+  {name:'大地の古代神殿',element:'土',icon:'🪨',bossName:'地帝ガイア',waves:[['guard','scout','mage','guard'],['guard','mage','scout','mage'],['boss']],time:53,color:'#c9ed9b',desc:'古代遺跡を守る大地の王を討て',boss:{hp:34,damage:24,pace:3.00,w:193,h:190,sway:8,weakR:15,weakSpeed:2.05,warning:1.0,attack:'巨岩の衝撃'}}
  ];
  const profile=(s,e)=>e.role==='boss'?{...roles.boss,...stages[s.stage].boss,color:stages[s.stage].color}:roles[e.role];
- const roles={scout:{name:'疾速幻獣',hp:1,damage:8,pace:2.75,w:64,h:78,sway:14,color:'#8ceeff'},guard:{name:'重装幻獣',hp:3,damage:12,pace:3.7,w:78,h:96,sway:7,color:'#ffce79'},mage:{name:'魔術幻獣',hp:2,damage:11,pace:3.15,w:68,h:85,sway:11,color:'#e4a1ff'},boss:{name:'魔竜王',hp:22,damage:17,pace:3.05,w:190,h:190,sway:17,color:'#ff9b79'}};
+ const roles={scout:{name:'疾速幻獣',hp:2,damage:9,pace:2.50,w:64,h:78,sway:21,color:'#8ceeff'},guard:{name:'重装幻獣',hp:3,damage:14,pace:3.15,w:78,h:96,sway:10,color:'#ffce79'},mage:{name:'魔術幻獣',hp:2,damage:12,pace:2.85,w:68,h:85,sway:16,color:'#e4a1ff'},boss:{name:'魔竜王',hp:22,damage:17,pace:3.05,w:190,h:190,sway:17,color:'#ff9b79'}};
  const foodKinds=[{name:'りんご',icon:'🍎',heal:15,c:'#ff998b'},{name:'パン',icon:'🥖',heal:22,c:'#ffdc9a'},{name:'魔法の果実',icon:'🍇',heal:30,c:'#e5afff'}];
  const slots=[[72,111],[210,101],[348,111],[138,190],[282,190]];
  const fallback=[{id:'phantom',name:'魔晶の幻獣',image:''},{id:'golem',name:'古代の守護像',image:''},{id:'dragon',name:'深淵の魔竜',image:''}];
@@ -6945,7 +6945,7 @@ const Gun129=(()=>{
  function emit(s,type,more={}){s.events.push({type,...more})}
  function start(cards=[],rng=Math.random){
   const pool=Array.isArray(cards)&&cards.length?cards.filter(c=>c&&typeof c==='object'):fallback;
-  const s={rng,pool:pool.length?pool:fallback,stage:0,wave:0,phase:'intro',wait:2.4,time:stages[0].time,clock:0,hp:100,energy:100,cover:false,broken:false,score:0,kills:0,shots:0,hits:0,combo:0,maxCombo:0,blocked:0,healed:0,events:[],enemies:[],foods:[],serial:0,cool:0,deck:[],foodAt:0,bossMarks:0,bosses:0,reason:''};
+  const s={rng,pool:pool.length?pool:fallback,stage:0,wave:0,phase:'intro',wait:2.4,time:stages[0].time,clock:0,hp:100,energy:100,cover:false,broken:false,score:0,kills:0,shots:0,hits:0,combo:0,maxCombo:0,blocked:0,healed:0,events:[],enemies:[],foods:[],serial:0,cool:0,deck:[],foodAt:0,bossMarks:0,bosses:0,deflected:0,reason:''};
   emit(s,'area',{stage:0});return s
  }
  function pick(s){if(!s.deck.length){s.deck=[...s.pool];for(let i=s.deck.length-1;i>0;i--){const j=Math.floor(s.rng()*(i+1));[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]}}
@@ -6957,7 +6957,7 @@ const Gun129=(()=>{
   const available=possibilities.filter(v=>s.foods.every(a=>Math.abs(a.x-v)>49));
   if(s.foods.some(a=>Math.abs(a.x-pos)<49)){if(!available.length)return;pos=available[Math.floor(s.rng()*available.length)]}
   if(s.foods.length>=4)return;
-  s.foods.push({id:++s.serial,x:pos,y:285,r:24,life:8,...f});emit(s,'food',{x:pos,y:285,label:f.name,heal:f.heal});
+  s.foods.push({id:++s.serial,x:pos,y:285,r:24,life:5.5,...f});emit(s,'food',{x:pos,y:285,label:f.name,heal:f.heal});
  }
  function spawnWave(s){
   s.phase='play';s.wait=0;s.enemies=[];const list=stages[s.stage].waves[s.wave],order=[...slots];
@@ -6966,23 +6966,25 @@ const Gun129=(()=>{
    const p=profile(s,{role}),c=pick(s),center=role==='boss'?[210,157]:order[i],delay=.25+i*.22+(s.rng()*.35);
    s.enemies.push({id:++s.serial,role,card:c,name:role==='boss'?stages[s.stage].bossName:c.name||p.name,hp:p.hp,max:p.hp,x:center[0],y:center[1],bx:center[0],by:center[1],w:p.w,h:p.h,phase:s.rng()*6.28,age:-delay,timer:p.pace+.4+i*.30,flash:0,warning:false});
   });const boss=list.includes('boss');emit(s,'wave',{stage:s.stage,wave:s.wave,boss});
-  if(boss){s.bossMarks=0;if(s.hp<90)food(s,s.hp<60?2:0,77)}
+  if(boss){s.bossMarks=0;if(s.hp<55)food(s,0,77)}
  }
  function pose(s,e){const r=profile(s,e);return {x:e.bx+Math.sin(s.clock*(e.role==='scout'?2.9:1.35)+e.phase)*r.sway,y:e.by+Math.sin(s.clock*1.7+e.phase)*4,w:e.w,h:e.h}}
- function weak(s,e){const p=pose(s,e);return {x:p.x+Math.sin(s.clock*1.4+e.phase)*52,y:p.y-23+Math.cos(s.clock*1.7+e.phase)*30,r:19}}
+ function weak(s,e){const p=pose(s,e),b=profile(s,e),v=b.weakSpeed||1.75;return {x:p.x+Math.sin(s.clock*v+e.phase)*56,y:p.y-14+Math.cos(s.clock*(v+.3)+e.phase)*40,r:b.weakR||16}}
+ // Barrier protects the body during charge and most of the recovery period; weak point stays hittable.
+ function bossShield(s,e){return e.role==='boss'&&(e.warning||e.timer>profile(s,e).pace*.56)}
  function cover(s,on){s.cover=!!on;if(!on)s.broken=false}
  function guarding(s){return s.cover&&!s.broken&&s.energy>0}
  function end(s,win,reason){s.phase=win?'win':'lose';s.reason=reason;s.cover=false;s.enemies=[];s.foods=[];if(win)s.score+=Math.round(s.hp*12+s.time*15);emit(s,win?'win':'lose',{reason})}
  function damage(s,e){
   const p=profile(s,e),pos=pose(s,e);
-  if(guarding(s)){s.energy=Math.max(0,s.energy-12);if(!s.energy)s.broken=true;s.blocked++;emit(s,'block',{x:pos.x,y:pos.y,damage:p.damage});return}
+  if(guarding(s)){s.energy=Math.max(0,s.energy-(e.role==='boss'?17:12));if(!s.energy)s.broken=true;s.blocked++;emit(s,'block',{x:pos.x,y:pos.y,damage:p.damage});return}
   s.hp=Math.max(0,s.hp-p.damage);s.combo=0;emit(s,'hurt',{x:pos.x,y:pos.y,damage:p.damage,hp:s.hp,role:e.role,element:stages[s.stage].element,attack:e.role==='boss'?p.attack:''});
-  if(e.role==='boss'&&s.stage===1)s.cool=Math.max(s.cool,.42);if(s.hp<=0)end(s,false,'HPが0になった')
+  if(e.role==='boss'&&s.stage===1)s.cool=Math.max(s.cool,.65);if(s.hp<=0)end(s,false,'HPが0になった')
  }
  function advance(s){
-  const stage=stages[s.stage];if(s.wave+1<stage.waves.length){s.wave++;s.phase='interlude';s.wait=2.3;if(s.hp<80)food(s,0);emit(s,'clearWave',{stage:s.stage,wave:s.wave,boss:true});return}
+  const stage=stages[s.stage];if(s.wave+1<stage.waves.length){s.wave++;s.phase='interlude';const boss=stage.waves[s.wave].includes('boss');s.wait=boss?2.3:1.4;emit(s,'clearWave',{stage:s.stage,wave:s.wave,boss});return}
   if(s.stage===stages.length-1){end(s,true,'全エリア攻略！');return}
-  s.phase='travel';s.wait=2.8;food(s,s.hp<60?2:1);emit(s,'clearArea',{stage:s.stage});
+  s.phase='travel';s.wait=2.8;food(s,s.hp<40?1:0);emit(s,'clearArea',{stage:s.stage});
  }
  function tap(s,x,y){
   if(!Number.isFinite(x+y)||!['play','travel','interlude'].includes(s.phase))return false;
@@ -6994,12 +6996,12 @@ const Gun129=(()=>{
   const candidates=s.enemies.filter(e=>e.age>=0&&e.hp>0).sort((a,b)=>b.by-a.by||b.id-a.id);
   const e=candidates.find(e=>{const p=pose(s,e);return Math.abs(x-p.x)<=p.w/2+3&&Math.abs(y-p.y)<=p.h/2+3});
   if(!e){s.combo=0;emit(s,'miss',{x,y});return true}
-  let dmg=1,critical=false;if(e.role==='boss'){const w=weak(s,e);if(Math.hypot(x-w.x,y-w.y)<w.r+3){dmg=2;critical=true}}
+  let dmg=1,critical=false;if(e.role==='boss'){const w=weak(s,e);if(Math.hypot(x-w.x,y-w.y)<w.r+2){dmg=2;critical=true}else if(bossShield(s,e)){s.deflected++;s.combo=0;emit(s,'deflect',{x,y,id:e.id});return true}}
   const old=e.hp;e.hp=Math.max(0,e.hp-dmg);e.flash=.18;s.hits++;s.combo++;s.maxCombo=Math.max(s.maxCombo,s.combo);
   const points=(critical?160:100)*Math.min(5,1+Math.floor((s.combo-1)/4));s.score+=points;emit(s,'hit',{x,y,id:e.id,damage:Math.min(old,dmg),critical,points});
-  if(e.role==='boss'){const marks=(e.hp<=e.max*.66?1:0)|(e.hp<=e.max*.33?2:0);if(marks!==s.bossMarks){s.bossMarks=marks;if(e.hp>0){food(s,1,e.hp<=e.max*.33?343:77);emit(s,'bossPhase',{hp:e.hp})}}}
+  if(e.role==='boss'){const marks=(e.hp<=e.max*.66?1:0)|(e.hp<=e.max*.33?2:0);if(marks!==s.bossMarks){s.bossMarks=marks;if(e.hp>0){if((marks&1)&&!(marks&2)&&s.hp<80)food(s,s.hp<40?1:0,77);emit(s,'bossPhase',{hp:e.hp})}}}
   if(e.hp<=0){s.kills++;if(e.role==='boss')s.bosses++;s.score+=e.role==='boss'?1200+s.stage*400:e.role==='guard'?250:150;e.flash=0;emit(s,'kill',{x,y,id:e.id,role:e.role,card:e.card});
-   if(e.role!=='boss'&&(s.rng()<.32||(s.hp<45&&s.clock-s.foodAt>2.5))){food(s,s.hp<40?2:null);s.foodAt=s.clock}
+   if(e.role!=='boss'&&(s.rng()<.17||(s.hp<32&&s.clock-s.foodAt>7))){food(s,s.hp<35?1:0);s.foodAt=s.clock}
    s.enemies=s.enemies.filter(a=>a.hp>0);if(!s.enemies.length)advance(s)
   }
   return true
@@ -7016,10 +7018,10 @@ const Gun129=(()=>{
   if(s.phase!=='play')return s;s.time-=dt;if(s.time<=0){s.time=0;end(s,false,'制限時間終了');return s}
   for(const e of [...s.enemies]){if(s.phase!=='play')break;e.age+=dt;if(e.age<0)continue;e.flash=Math.max(0,e.flash-dt);e.timer-=dt;
    if(e.timer<=(profile(s,e).warning||.85)&&!e.warning){e.warning=true;const p=pose(s,e);emit(s,'warn',{x:p.x,y:p.y,id:e.id})}
-   if(e.timer<=0){damage(s,e);e.warning=false;e.timer=profile(s,e).pace+(s.rng()-.5)*.45-(e.role==='boss'&&e.hp<e.max*.33?.35:0)}
+   if(e.timer<=0){damage(s,e);e.warning=false;e.timer=profile(s,e).pace+(s.rng()-.5)*.32-(e.role==='boss'&&e.hp<e.max*.33?.32:0)}
   }return s
  }
- return {W,H,dt,MAXHP,stages,roles,profile,foodKinds,start,step,tap,pose,weak,cover,guarding}
+ return {W,H,dt,MAXHP,stages,roles,profile,foodKinds,start,step,tap,pose,weak,bossShield,cover,guarding}
 })();
 </script>
 <script id="gun-art131">
@@ -7044,7 +7046,7 @@ function createGun129(onBack){
  function showIntro(){
   stop();s=null;d.onkeydown=null;d.onkeyup=null;phase('menu');best=Math.max(best,readBest());const cards=cardList();
   const top=e('div','','gunTop129');top.append(back(),e('strong','BEST '+best));
-  const intro=e('section','','gunIntro129');intro.append(e('small','MISSION: DEFEAT THE PHANTOMS'),e('h3','タッチで幻獣を撃ち抜け！'),e('p','保有カードの幻影が敵として出現。炎・氷・雷・土の4エリアを攻略し、各属性のボスを倒せ。'),e('p','敵を直接タップすると射撃。食べ物をタップするとHP回復。赤い攻撃予告が出たら障壁を押し続けて防御。'));
+  const intro=e('section','','gunIntro129');intro.append(e('small','MISSION: DEFEAT THE PHANTOMS'),e('h3','タッチで幻獣を撃ち抜け！'),e('p','保有カードの幻影が敵として出現。炎・氷・雷・土の4エリアを攻略し、各属性のボスを倒せ。'),e('p','敵を直接タップして射撃。赤い攻撃予告の間に障壁で防御し、食べ物を拾って回復。ボスの障壁展開中は光る弱点だけが有効！'));
   const preview=e('div','','gunCards129');for(const c of cards.filter(c=>c.image).slice(0,5)){const im=e('img');im.src=c.image;im.alt=c.name;preview.append(im)}
   intro.append(preview,e('p',cards.length?'保有召喚カード '+cards.length+'枚から敵の画像を抽選（消費なし）':'召喚カード未所持でも幻獣のシルエットで遊べます。','gunHint129'));
   const stages=e('div','','gunStageList129');G.stages.forEach((a,i)=>{const t=e('div','','gunStageTile131'),im=e('img');im.src=GUN_ART131[i];im.alt=a.name;t.style.setProperty?.('--element',a.color);t.append(im,e('strong',String(i+1)+' '+a.icon+' '+a.name),e('small','BOSS: '+a.bossName),e('p',a.desc));stages.append(t)});
@@ -7058,7 +7060,7 @@ function createGun129(onBack){
  function imageFor(card){if(!card?.image||typeof Image==='undefined')return null;const key=card.id||card.image;if(!images.has(key)){const im=new Image();im.src=card.image;images.set(key,im)}return images.get(key)}
  function begin(){
   if(!d.open)return;stop();s=G.start(cardList());images.clear();particles=[];beams=[];floats=[];death=[];processed=0;clock=0;noteUntil=0;notice='';flash=0;shake=0;done=false;phase('battle');
-  const top=e('div','','gunTop129'),hud=e('div','','gunHud129'),area=e('strong','1/4'),timeV=e('strong','34'),score=e('strong','0');
+  const top=e('div','','gunTop129'),hud=e('div','','gunHud129'),area=e('strong','1/4'),timeV=e('strong','36'),score=e('strong','0');
   for(const [label,v] of [['AREA',area],['TIME',timeV],['SCORE',score]]){const b=e('div');b.append(e('small',label),v);hud.append(b)}top.append(back(),hud);
   const bars=e('div','','gunBars129');
   function bar(cls,label){const b=e('div','','gunBar129 '+cls),fill=e('div'),txt=e('strong',label);fill.style.width='100%';b.append(fill,txt);bars.append(b);return {fill,txt}}
@@ -7078,7 +7080,7 @@ function createGun129(onBack){
  function refresh(){
   const set=(el,v)=>{v=String(v);if(el.textContent!==v)el.textContent=v};
   set(refs.area,(s.stage+1)+'/4 '+G.stages[s.stage].icon);set(refs.timeV,Math.ceil(s.time)+'秒');set(refs.score,s.score);refs.hp.fill.style.width=s.hp+'%';set(refs.hp.txt,'HP '+Math.ceil(s.hp)+' / 100');refs.hp.fill.style.background=s.hp<30?'linear-gradient(90deg,#d94753,#ff9d79)':'linear-gradient(90deg,#217b60,#73e2b5)';refs.energy.fill.style.width=s.energy+'%';set(refs.energy.txt,'障壁 '+Math.floor(s.energy)+'%');
-  set(refs.status,clock<noteUntil?notice:s.phase==='travel'?'エリア攻略！ 食べ物を拾って次へ':s.phase==='intro'?G.stages[s.stage].desc:s.phase==='interlude'?'次の敵が接近！':s.broken?'障壁切れ！ 指を離して再充填':G.guarding(s)?'✦ 魔法障壁展開中 ✦':s.combo>=4?'連続命中 ×'+s.combo:s.enemies.some(e=>e.role==='boss')?'ボスの光る弱点は2ダメージ！':'敵をタップして撃破！');
+  set(refs.status,clock<noteUntil?notice:s.phase==='travel'?'エリア攻略！ 食べ物を拾って次へ':s.phase==='intro'?G.stages[s.stage].desc:s.phase==='interlude'?'次の敵が接近！':s.broken?'障壁切れ！ 指を離して再充填':G.guarding(s)?'✦ 魔法障壁展開中 ✦':s.combo>=4?'連続命中 ×'+s.combo:s.enemies.some(e=>G.bossShield(s,e))?'ボス障壁展開中！ 光る弱点を狙え！':s.enemies.some(e=>e.role==='boss')?'障壁解除！ 今が攻撃のチャンス！':'敵をタップして撃破！');
  }
  function burst(x,y,n,color){if(reduced())n=Math.min(n,8);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=35+Math.random()*155;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.2+Math.random()*.7,r:1+Math.random()*4,color})}if(particles.length>180)particles.splice(0,particles.length-180)}
  function tell(txt,dur=1.4){notice=txt;noteUntil=clock+dur}
@@ -7086,6 +7088,7 @@ function createGun129(onBack){
   if(ev.type==='area'){phase('battle');tell(G.stages[ev.stage].name+' ／ MISSION START',2.0);fx('summon');burst(210,155,50,G.stages[ev.stage].color)}
   if(ev.type==='wave'){phase(ev.boss?'boss':'battle');tell(ev.boss?'⚠ '+G.stages[s.stage].bossName+' 出現！':'敵出現！',1.6);fx('summon');if(ev.boss)burst(210,140,85,G.stages[s.stage].color)}
   if(ev.type==='shot'){beams.push({x:ev.x,y:ev.y,life:.17,type:'shot'});fx('attack')}
+  if(ev.type==='deflect'){burst(ev.x,ev.y,10,'#90edff');floats.push({x:ev.x,y:ev.y,text:'GUARD!',color:'#abefff',life:.65});tell('障壁で無効！ 光る弱点を狙え',.7);fx('defense')}
   if(ev.type==='hit'){burst(ev.x,ev.y,ev.critical?25:12,ev.critical?'#fff2a9':'#b1ebff');floats.push({x:ev.x,y:ev.y,text:ev.critical?'WEAK! +'+ev.points:'+'+ev.points,color:ev.critical?'#ffe16a':'#bff4ff',life:.8});if(ev.critical)fx('magic')}
   if(ev.type==='kill'){death.push({x:ev.x,y:ev.y,r:ev.role==='boss'?70:28,life:.55,color:'#ffe6a0'});burst(ev.x,ev.y,ev.role==='boss'?120:36,'#ffe2a0');fx(ev.role==='boss'?'win':'destroy')}
   if(ev.type==='warn')fx('pulse');
@@ -7095,7 +7098,7 @@ function createGun129(onBack){
   if(ev.type==='heal'){burst(ev.x,ev.y,40,'#a0ffd1');floats.push({x:ev.x,y:ev.y,text:'HP +'+ev.gain,color:'#adffbf',life:1.2});tell(ev.label+'！ HP +'+ev.gain);fx('heal')}
   if(ev.type==='break')tell('障壁切れ！ 離して再充填',1.7);
   if(ev.type==='bossPhase'){burst(210,130,55,'#ffa3ba');tell('ボスの魔力が増大！',1.5);fx('magic')}
-  if(ev.type==='clearWave'){tell('⚠ '+G.stages[s.stage].bossName+' が迫る！',2.3);burst(210,140,45,G.stages[s.stage].color)}
+  if(ev.type==='clearWave'){tell(ev.boss?'⚠ '+G.stages[s.stage].bossName+' が迫る！':'増援部隊が接近！',ev.boss?2.3:1.4);burst(210,140,45,G.stages[s.stage].color)}
   if(ev.type==='clearArea'){phase('battle');tell('BOSS撃破！ 食べ物を拾おう',2.8);burst(210,160,80,'#ffdc8e');fx('win')}
   if(ev.type==='win'||ev.type==='lose'){tell(ev.reason,2);fx(ev.type==='win'?'win':'lose')}
  }
@@ -7150,7 +7153,7 @@ function createGun129(onBack){
   c.fillStyle='#111a30eb';c.fillRect(x-w/2,y+h/2-4,w,16);c.fillStyle='#fff0cf';c.font='900 '+(en.role==='boss'?12:10)+'px sans-serif';c.textAlign='center';const title=String(en.name);c.fillText(title.length>(en.role==='boss'?17:9)?title.slice(0,en.role==='boss'?17:9)+'…':title,x,y+h/2+7);
   const barY=y-h/2-10;c.fillStyle='#342438';c.fillRect(x-w/2,barY,w,6);c.fillStyle=en.role==='boss'?'#ff8c73':'#d0ed92';c.fillRect(x-w/2,barY,w*en.hp/en.max,6);
   if(en.warning){c.strokeStyle='#ff846f';c.lineWidth=2.5;c.beginPath();c.arc(x,y,Math.max(w,h)*.53,0,Math.PI*2);c.stroke();c.fillStyle='#ffcf9e';c.font='900 13px sans-serif';c.fillText(en.role==='boss'?'⚠ '+r.attack+'！':'⚠ 攻撃直前！',x,barY-5)}
-  if(en.role==='boss'){c.save();c.strokeStyle=r.color;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(x,y,w*.59,h*.57,0,0,Math.PI*2);c.stroke();c.restore();const a=G.weak(s,en);glow(c,a.x,a.y,a.r+10,'#fff9d6','#ffe18d00');c.strokeStyle='#fff2b5';c.lineWidth=2;c.beginPath();c.arc(a.x,a.y,a.r,0,Math.PI*2);c.stroke();c.fillStyle='#ffebcc';c.font='900 11px sans-serif';c.fillText('弱点',a.x,a.y+4)}
+  if(en.role==='boss'){const shielded=G.bossShield(s,en);if(shielded){c.save();c.globalAlpha=.32;glow(c,x,y,Math.max(w,h)*.67,'#82d5ff42','#82d5ff00');c.strokeStyle='#8ee9ff';c.lineWidth=3;c.setLineDash([6,3]);c.beginPath();c.ellipse(x,y,w*.60,h*.58,0,0,Math.PI*2);c.stroke();c.restore();c.save();c.fillStyle='#102f53e5';c.fillRect(x-51,y-h/2+3,102,15);c.font='900 10px sans-serif';c.fillStyle='#bbfaff';c.fillText('障壁・弱点のみ有効',x,y-h/2+14);c.restore()}c.save();c.strokeStyle=r.color;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(x,y,w*.59,h*.57,0,0,Math.PI*2);c.stroke();c.restore();const a=G.weak(s,en);glow(c,a.x,a.y,a.r+10,'#fff9d6','#ffe18d00');c.strokeStyle='#fff2b5';c.lineWidth=2;c.beginPath();c.arc(a.x,a.y,a.r,0,Math.PI*2);c.stroke();c.fillStyle='#ffebcc';c.font='900 11px sans-serif';c.fillText('弱点',a.x,a.y+4)}
   c.restore()
  }
  function drawFood(c,f){c.save();c.globalAlpha=Math.min(1,f.life*2);glow(c,f.x,f.y,32,'#b7ffcd80','#5dff9a00');c.fillStyle='#152a35';circle(c,f.x,f.y,23,'#163e36');c.strokeStyle='#9affb9';c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,23,0,Math.PI*2);c.stroke();c.textAlign='center';c.font='27px sans-serif';c.fillText(f.icon,f.x,f.y+9);c.font='900 10px sans-serif';c.fillStyle='#c7ffcf';c.fillText('HP +'+f.heal,f.x,f.y+36);c.restore()}
@@ -7168,13 +7171,13 @@ function createGun129(onBack){
   c.restore();
   c.textAlign='center';if(s.combo>=4&&s.phase==='play'){c.font='900 16px sans-serif';c.fillStyle='#ffe5a1';c.fillText('COMBO ×'+s.combo,210,19)}
   if(['intro','travel','interlude','win','lose'].includes(s.phase)){
-   const title=s.phase==='intro'?G.stages[s.stage].icon+' '+G.stages[s.stage].name:s.phase==='travel'?'BOSS CLEAR!':s.phase==='interlude'?'⚠ BOSS APPROACHING':s.phase==='win'?'MISSION CLEAR!':'MISSION FAILED';c.fillStyle='#0c1428cf';c.fillRect(0,104,420,82);c.fillStyle=G.stages[s.stage].color;c.shadowColor=c.fillStyle;c.shadowBlur=14;c.font='900 30px sans-serif';c.fillText(title,210,143);c.shadowBlur=0;c.fillStyle='#f4e4c1';c.font='800 13px sans-serif';c.fillText(s.phase==='intro'?G.stages[s.stage].desc:s.phase==='travel'?'食べ物で回復！ 次のエリアへ':s.phase==='interlude'?G.stages[s.stage].bossName+' ／ '+G.stages[s.stage].boss.attack:s.reason||'',210,168)
+   const title=s.phase==='intro'?G.stages[s.stage].icon+' '+G.stages[s.stage].name:s.phase==='travel'?'BOSS CLEAR!':s.phase==='interlude'?(G.stages[s.stage].waves[s.wave].includes('boss')?'⚠ BOSS APPROACHING':'NEXT WAVE'):s.phase==='win'?'MISSION CLEAR!':'MISSION FAILED';c.fillStyle='#0c1428cf';c.fillRect(0,104,420,82);c.fillStyle=G.stages[s.stage].color;c.shadowColor=c.fillStyle;c.shadowBlur=14;c.font='900 30px sans-serif';c.fillText(title,210,143);c.shadowBlur=0;c.fillStyle='#f4e4c1';c.font='800 13px sans-serif';c.fillText(s.phase==='intro'?G.stages[s.stage].desc:s.phase==='travel'?'食べ物で回復！ 次のエリアへ':s.phase==='interlude'?(G.stages[s.stage].waves[s.wave].includes('boss')?G.stages[s.stage].bossName+' ／ '+G.stages[s.stage].boss.attack:'増援が接近している！'):s.reason||'',210,168)
   }
  }
  function result(){
   stop();d.onkeydown=null;d.onkeyup=null;phase('menu');if(s.score>best){best=s.score;try{localStorage.setItem('gun129Best',String(best))}catch(_){}}
   const top=e('div','','gunTop129');top.append(back(),e('strong','BEST '+best));const box=e('section','','gunResult129');box.append(e('h2',s.phase==='win'?'🏆 討伐成功！':'作戦終了'),e('p',s.reason));
-  const stats=e('div','','gunResultStats129');for(const [label,v] of [['SCORE',s.score],['残りHP',s.hp],['撃破数',s.kills],['ボス討伐',s.bosses+'/4'],['命中率',s.shots?Math.round(s.hits/s.shots*100)+'%':'0%'],['最大コンボ',s.maxCombo],['回復量',s.healed]]){const t=e('div');t.append(e('small',label),e('strong',String(v)));stats.append(t)}box.append(stats);
+  const stats=e('div','','gunResultStats129');for(const [label,v] of [['SCORE',s.score],['残りHP',s.hp],['撃破数',s.kills],['ボス討伐',s.bosses+'/4'],['命中率',s.shots?Math.round(s.hits/s.shots*100)+'%':'0%'],['最大コンボ',s.maxCombo],['防御成功',s.blocked],['回復量',s.healed]]){const t=e('div');t.append(e('small',label),e('strong',String(v)));stats.append(t)}box.append(stats);
   d.replaceChildren(header(),top,box,button('もう一度挑戦！',begin,'gunGo129'),button('作戦説明へ',showIntro,'gunBack129'),e('p','保有カードやBPは変わりません。','gunHint129'));d.scrollTop=0
  }
  return {dialog:d,open(){if(d.open)return;showIntro();d.showModal()}}
@@ -7362,7 +7365,7 @@ function createGun129(onBack){
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
-  const gunCard=lobbyActivity115('🔮','魔導ガンナー ～幻獣討伐作戦～','✦ 四属性ボス討伐 ✦ 炎・氷・雷・土のステージ！ 食べ物でHP回復',openGun129);gunCard.classList.add('gunFeature129');list.append(gunCard);
+  const gunCard=lobbyActivity115('🔮','魔導ガンナー ～幻獣討伐作戦～','✦ 高難度・四属性ボス討伐 ✦ 障壁と弱点を見極めろ！ 食べ物でHP回復',openGun129);gunCard.classList.add('gunFeature129');list.append(gunCard);
   list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
   list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
