@@ -2321,7 +2321,7 @@ function sound(k,ui=false){let v=(ui?cfg.ui:cfg.battle)/100*.085;if(k==='bossGat
 if(k==='bossBurst83'){noise(.48,v*.75);[36,48,60,72,84].forEach((n,i)=>tone(n,.52,v*.55,'triangle',i*.035));return}
 if(k==='bossReveal83'){[60,64,67,72,76,79,84,88,91].forEach((n,i)=>{tone(n,.36,v*.75,'triangle',i*.105);tone(n-12,.4,v*.3,'sine',i*.105)});return}
 if(k==='attack'){tone(88,.045,v,'sine');tone(67,.095,v,'triangle',.035);return}if(k==='start'){rockInit();noise(.5,v*.7);[40,43,45,52].forEach((n,i)=>tone(n,.25,v*.6,'sawtooth',i*.09));return}let seq={click:[76],back:[72,64],ok:[72,76,84],error:[48,45],add:[67,79],remove:[76,55],draw:[72,79],summon:[55,60,67,72],tribute:[48,55,60],attack:[76,60,48],destroy:[55,43],damage:[48,36],heal:[60,64,67,76],magic:[60,67,72,79],trap:[48,54,60],defense:[55,67],reflect:[48,60,84],turn:[60,67],start:[60,67,72,79],win:[60,64,67,72,76,84],lose:[64,60,57,48],reroll:[60,65,62,69,64,72,84],炎:[48,55,36],水:[84,79,72],風:[84,72,60],地:[36,43,36],光:[72,84,91],闇:[48,42,36]}[k]||[72];seq.forEach((n,i)=>tone(n,.13,v,'square',i*.075));if(['attack','destroy','damage','炎','地','風','defense'].includes(k))noise(.16,v*.8)}
-window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#gun129[open][data-gun-phase=boss]'))return 'gun-boss129';if(document.querySelector('#gun129[open][data-gun-phase=battle]'))return 'gun-battle129';if(document.querySelector('#gp124[open][data-gp-phase=final]'))return 'gp-final124';if(document.querySelector('#gp124[open][data-gp-phase=race]'))return 'gp-race124';if(document.querySelector('#race114[open][data-race-fanfare=on],#hockey122[open][data-race-fanfare=on]'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open],#hockey122[open],#pin123[open],#gp124[open],#gun129[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
+window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#gun129[open][data-gun-phase=boss]'))return 'gun-boss129';if(document.querySelector('#gun129[open][data-gun-phase=battle]'))return 'gun-battle129';if(document.querySelector('#gp124[open][data-gp-phase=final]'))return 'gp-final124';if(document.querySelector('#gp124[open][data-gp-phase=race]'))return 'gp-race124';if(document.querySelector('#race114[open][data-race-fanfare=on],#hockey122[open][data-race-fanfare=on],#fortress120[open][data-race-fanfare=on]'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open],#hockey122[open],#pin123[open],#gp124[open],#gun129[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
 tunes.gacha=[48,55,60,55,50,57,62,57,53,60,65,60,55,62,67,71];let next=0, rockNoise, distortion, room;
 function rockInit(){if(distortion)return;distortion=new Float32Array(2048);for(let i=0;i<2048;i++){let x=i/1023.5-1;distortion[i]=Math.tanh(4*x)/Math.tanh(4)}rockNoise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.6),ac.sampleRate);let d=rockNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;room=ac.createConvolver();let impulse=ac.createBuffer(2,Math.floor(ac.sampleRate*1.2),ac.sampleRate);for(let c=0;c<2;c++){let a=impulse.getChannelData(c);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3)*.12}room.buffer=impulse;let wet=ac.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(music)}
 function guitar(n,d,v,pan){let t=ac.currentTime, mix=ac.createGain(), sh=ac.createWaveShaper(), f=ac.createBiquadFilter(), g=ac.createGain();sh.curve=distortion;sh.oversample='2x';f.type='lowpass';f.frequency.value=2400;mix.gain.value=.38;mix.connect(sh);sh.connect(f);f.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);let out=music;if(ac.createStereoPanner){let p=ac.createStereoPanner();p.pan.value=pan;p.connect(music);out=p}g.connect(out);for(let interval of [0,7,12]){let o=ac.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((n+interval-69)/12);o.detune.value=pan*9;o.connect(mix);o.start(t);o.stop(t+d+.02)}}
@@ -2596,7 +2596,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=144, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=145, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -4250,7 +4250,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['演出','火球の炎の尾・光るバナナと注意表示、画面右上に自分の発射済みアイテムの前方／後方位置、命中エフェクト'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
     block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['勝利報酬','勝つたびに10%で有効な公式SRカードから1枚をランダム獲得（召喚・魔法・罠）。当選時はカード出現演出と祝勝曲。敗北・中断は対象外'],['参加費','無料。使用カード・BP・コイン・ガチャ回数の消費なし'])),
-    block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
+    block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','有料挑戦は1球140BP。完全攻略で2,000BP（純増1,860BP）、途中終了は報酬なし。発射時に精算し取り消し不可。無料練習はBP増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -6450,38 +6450,74 @@ const Fortress120=(()=>{
 
 </script>
 <script id="fortress-ui120">
+// Stage145: paid virtual-BP trial; deterministic replay of a result settled at launch.
+const FORT_PRICE145=140,FORT_REWARD145=2000;
+function fortRng145(seed){let x=seed>>>0;return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)}
+function fortPlan145(aim,seed){
+ if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw Error('試練の乱数が不正です');
+ const replay=()=>Fortress120.start(aim,fortRng145(seed)),s=replay();
+ let i=0;while(!['win','fail'].includes(s.phase)&&i++<6000)Fortress120.step(s);
+ if(!['win','fail'].includes(s.phase))throw Error('試練の結果を算出できません');
+ return {game:replay(),won:s.phase==='win',passed:s.passed};
+}
+function fortSettle145(w,outcome){
+ if(!Number.isSafeInteger(w.balance)||w.balance<FORT_PRICE145)throw Error('利用可能BPが不足しています');
+ if(typeof outcome?.won!=='boolean'||!Number.isInteger(outcome.passed)||outcome.passed<0||outcome.passed>3||outcome.won!==(outcome.passed===3))throw Error('試練結果が不正です');
+ const reward=outcome.won?FORT_REWARD145:0,net=reward-FORT_PRICE145,after=w.balance+net;
+ if(!Number.isSafeInteger(after)||after<0)throw Error('BP上限');
+ w.balance=after;return {paid:FORT_PRICE145,reward,net,after,passed:outcome.passed,won:outcome.won};
+}
+
 function createFortress120(onBack){
  'use strict';
- const e=(tag,text='',cls='')=>node(tag,text,cls),d=e('dialog');d.id='fortress120';d.setAttribute('aria-label','魔導要塞 三重の試練');document.body.append(d);
+ const e=(tag,text='',cls='')=>node(tag,text,cls),d=e('dialog');d.id='fortress120';d.setAttribute('aria-label','魔導要塞 三重の試練');document.body.append(d);const victorySound=createRaceWin143(d);
  const button=(t,f,c='')=>{const b=btn(t,f);b.type='button';if(c)b.className=c;return b};
  const F=Fortress120,W=F.W,H=F.H;
- let refs=null,game=null,busy=false,frame=0,epoch=0,last=0,acc=0,clock=0,trail=[],particles=[],processed=0,finishedAt=null,aim=50;
+ let refs=null,game=null,busy=false,frame=0,epoch=0,last=0,acc=0,clock=0,trail=[],particles=[],processed=0,finishedAt=null,aim=50,receipt=null;
  const mutedMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fx=name=>{try{if(typeof sound==='function')sound(name,true)}catch(_){}};
- function stop(){epoch++;cancelAnimationFrame(frame);busy=false;game=null;trail=[];particles=[];}
+ function stop(){victorySound.stop();epoch++;cancelAnimationFrame(frame);busy=false;game=null;trail=[];particles=[];}
  d.addEventListener('close',()=>{stop();onBack()});
+ function mayClose145(){return !busy||!receipt||confirm('BPの精算は完了しています。観戦を終了しますか？ 取り消しはできません。')}
+ d.addEventListener('cancel',ev=>{if(!mayClose145())ev.preventDefault()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)victorySound.stop()});
  function show(){
-  stop();
+  stop();receipt=null;
   const header=e('header','','fortHero120');header.append(e('small','✦ CROWN JEWEL OF THE KINGDOM ✦'),e('h2','魔導要塞'),e('p','― 三重の試練 ―'));
-  const back=button('戻る',()=>d.close(),'fortBack120');
+  const back=button('戻る',()=>{if(mayClose145())d.close()},'fortBack120');
   const chips=e('div','','fortChips120'),steps=F.names.slice(1).map((name,i)=>{const c=e('div','','fortChip120');c.append(e('small','第'+(i+1)+'関門'),e('strong',name));chips.append(c);return c});
   const board=e('section','','fortBoard120'),canvas=e('canvas');canvas.width=W*2;canvas.height=H*2;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','魔導要塞の試練盤。進行状況は下の表示でも確認できます。');
   const cap=e('div','魔力球を放て！','fortCaption120');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
   const meter=e('div','','fortMeter120'),label=e('label','発射位置：中央'),slider=e('input');slider.type='range';slider.min='0';slider.max='100';slider.step='5';slider.value=String(aim);slider.setAttribute('aria-label','発射位置');
   slider.oninput=()=>{if(busy)return;aim=Number(slider.value);label.textContent='発射位置：'+(aim<40?'左寄り':aim>60?'右寄り':'中央');render()};
   meter.append(label,slider);
-  const launch=button('✦ 魔力球を発射！ ✦',start,'fortLaunch120'),hint=e('p','発射位置を選んで魔力球を放ち、3つの関門を突破しよう。緑や金の光る部分が突破口。無料プレイ・景品やコインの増減はありません。','fortHint120');
-  board.append(canvas,cap);refs={canvas,ctx:canvas.getContext('2d'),steps,cap,slider,launch};
-  d.replaceChildren(header,back,chips,board,meter,launch,hint);
+  const wallet=e('div','','fortWallet145'),lastResult=e('div','','fortLast145'),payout=e('section','','fortPayout145');payout.hidden=true;
+  const launch=button('✦ 140 BPで魔力球を発射 ✦',()=>start(true),'fortLaunch120'),practice=button('無料練習（報酬なし）',()=>start(false),'fortPractice145'),hint=e('p','発射位置を選んで3関門を突破！ 1球140BP、完全攻略で2,000BP。途中敗退は報酬なし。無料練習はBP増減なし。発射確定時に精算され、終了・再読込でも取り消せません。','fortHint120');
+  board.append(canvas,cap);refs={canvas,ctx:canvas.getContext('2d'),steps,cap,slider,launch,practice,wallet,lastResult,payout};
+  d.replaceChildren(header,back,wallet,lastResult,chips,board,payout,meter,launch,practice,hint);
   d.scrollTop=0;
-  updateChips();render()
+  paintWallet145();updateChips();render()
  }
  function updateChips(){
   const s=game;refs.steps.forEach((c,i)=>{const n=i+1;c.classList.toggle('cleared',!!s&&n<=s.passed);c.classList.toggle('active',!s?n===1:n===s.stage&&s.phase!=='win'&&s.phase!=='fail');c.classList.toggle('failed',!!s&&n===s.stage&&s.phase==='fail')});
  }
- function start(){
+ function paintWallet145(){
+  const w=bpWallet70();refs.wallet.textContent='利用可能 '+w.balance.toLocaleString('ja-JP')+' BP ｜ 完全攻略 2,000 BP';refs.launch.disabled=busy||w.balance<FORT_PRICE145;refs.practice.disabled=busy;
+  const prior=state.fort145;refs.lastResult.textContent=prior?'前回の有料挑戦：'+(prior.won?'完全攻略！':'突破 '+prior.passed+'/3')+' ｜ '+(prior.net>=0?'+':'')+prior.net+' BP':'';
+ }
+ function start(paid){
   if(busy||!d.open)return;
-  game=F.start(aim);busy=true;trail=[];particles=[];processed=0;finishedAt=null;acc=0;last=performance.now();clock=0;refs.slider.disabled=true;refs.launch.disabled=true;refs.launch.textContent='試練に挑戦中…';
+  victorySound.stop();receipt=null;refs.payout.hidden=true;
+  try{
+   if(paid){
+    if(bpWallet70().balance<FORT_PRICE145)throw Error('140 BPに不足しています。無料練習はできます');
+    if(!confirm('140 BPで1球発射しますか？ 完全攻略で2,000 BP。発射後の取り消しはできません。'))return;
+    const seed=crypto.getRandomValues(new Uint32Array(1))[0],plan=fortPlan145(aim,seed);let saved=null;
+    bpCommit70((w,next)=>{saved=fortSettle145(w,plan);next.fort145=saved});
+    receipt=saved;game=plan.game;victorySound.prepare();refs.wallet.textContent='140 BPで挑戦中 ｜ 完全攻略 2,000 BP';refs.lastResult.textContent='';
+   }else{game=F.start(aim);refs.wallet.textContent='無料練習中 ｜ BP増減なし'}
+  }catch(err){refs.cap.textContent=err.message;paintWallet145();return}
+  busy=true;trail=[];particles=[];processed=0;finishedAt=null;acc=0;last=performance.now();clock=0;refs.slider.disabled=true;refs.launch.disabled=true;refs.practice.disabled=true;refs.launch.textContent='試練に挑戦中…';
   refs.cap.textContent='第1関門：鋼鉄の迷路';refs.cap.className='fortCaption120';updateChips();fx('bossGather83');
   const token=++epoch;
   const tick=now=>{
@@ -6494,7 +6530,7 @@ function createFortress120(onBack){
    particles=particles.filter(p=>p.life>0);
    render();
    if(game.phase==='win'||game.phase==='fail'){
-    if(finishedAt===null){finishedAt=clock;busy=false;refs.slider.disabled=false;refs.launch.disabled=false;refs.launch.textContent='もう一度挑戦（無料）';updateChips();}
+    if(finishedAt===null){finishedAt=clock;busy=false;refs.slider.disabled=false;refs.launch.textContent='✦ 140 BPで再挑戦 ✦';paintWallet145();updateChips();}
     if(clock-finishedAt>2.1){render();return}
    }
    frame=requestAnimationFrame(tick)
@@ -6503,8 +6539,8 @@ function createFortress120(onBack){
  function onEvent(ev){
   trail=[];
   if(ev.text==='関門突破！'){refs.cap.textContent='✦ 第'+ev.stage+'関門突破！ ✦';refs.cap.className='fortCaption120 pass';burst(180,190,70);fx('bossBurst83')}
-  else if(ev.text==='三重の封印を解放！'){refs.cap.textContent='✦ 完全攻略！ 魔導要塞を解放した！ ✦';refs.cap.className='fortCaption120 win';burst(180,190,145);fx('bossReveal83')}
-  else if(ev.text.includes('終了')){refs.cap.textContent=ev.text+' ／ 再挑戦できます';refs.cap.className='fortCaption120 fail';burst(game.ball.x,game.ball.y,16)}
+  else if(ev.text==='三重の封印を解放！'){refs.cap.textContent='✦ 完全攻略！ 魔導要塞を解放した！ ✦';refs.cap.className='fortCaption120 win';burst(180,190,145);if(receipt?.won){refs.payout.className='fortPayout145 hit';refs.payout.replaceChildren(e('h3','🏆 完全攻略報酬'),e('strong','+2,000 BP'),e('p','差し引き +1,860 BP ｜ 残高 '+receipt.after.toLocaleString('ja-JP')+' BP'));refs.payout.hidden=false;victorySound.play()}else fx('bossReveal83')}
+  else if(ev.text.includes('終了')){refs.cap.textContent=ev.text+(receipt?' ／ −140 BP':' ／ 無料練習終了')+' ／ 再挑戦できます';refs.cap.className='fortCaption120 fail';burst(game.ball.x,game.ball.y,16)}
   else {refs.cap.textContent='第'+game.stage+'関門：'+F.names[game.stage];refs.cap.className='fortCaption120';fx('bossGather83')}
   updateChips()
  }
@@ -8037,14 +8073,14 @@ function createRaceWin143(dialog){
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
-  const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
+  const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 140BPで挑戦！ 完全攻略2,000BP・無料練習あり',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
   const gunCard=lobbyActivity115('🔮','魔導ガンナー ～幻獣討伐作戦～','✦ 高難度・四属性ボス討伐 ✦ 障壁と弱点を見極めろ！ 食べ物でHP回復',openGun129);gunCard.classList.add('gunFeature129');list.append(gunCard);
   list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
   list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','CPUと3点先取！ 勝利で10%のSRカード獲得チャンス',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','出走表で6体の能力・オッズを確認！ 無料出走／最大50BP単勝予想',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','無料で役を揃えてBP獲得！ 1日最大'+SLOT_CAP138+' BP',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。その他のゲームはBP増減なし。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。魔導要塞は1球140BP・完全攻略2,000BP（無料練習あり）。その他のゲームはBP増減なし。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)raceWin143.stop()});
@@ -8216,5 +8252,15 @@ function createRaceWin143(dialog){
 #fortress120 .fortHint120{font-size:11px;color:#dce0e8;line-height:1.5;margin:8px 0}
 #casino115 .casinoActivity115.fortFeature120{min-height:112px;background:radial-gradient(ellipse at 25% 0,#bb8fde55,transparent 65%),linear-gradient(125deg,#53336c,#19444c,#64402f);border:2px solid #ffdc82;box-shadow:0 0 23px #e5b66ea0,inset 0 0 0 3px #edca6629}
 #casino115 .fortFeature120 .casinoActivityInfo115 strong{color:#fff0b6;font-size:clamp(18px,5vw,24px)}#casino115 .fortFeature120 .casinoStatus115{background:linear-gradient(120deg,#ffed93,#d9a548)}
+
+#fortress120 .fortWallet145{padding:10px;border:1px solid #d9b96f;border-radius:10px;background:linear-gradient(120deg,#3c2f49,#142638);font-weight:bold;color:#ffe6aa;text-align:center;margin:8px 0}
+#fortress120 .fortLast145{color:#d4e1f1;font-size:12px;text-align:center;margin:5px 0}
+#fortress120 .fortPractice145{min-height:44px;background:#24374b;color:#e7edf6;border:1px solid #9e9fb3;border-radius:10px;font-size:14px;width:100%;margin:4px 0}
+#fortress120 .fortPayout145{display:grid;gap:5px;text-align:center;background:linear-gradient(120deg,#574035,#202f48);border:2px solid #eccb78;box-shadow:0 0 21px #f6da7277;border-radius:13px;padding:15px;margin:8px 0;color:#ffe9a6}
+#fortress120 .fortPayout145 strong{font-size:clamp(26px,7vw,43px);color:#fff0a3;text-shadow:0 0 13px #fbc45d}
+#fortress120 .fortPayout145.hit{animation:fortPayout145 .7s ease-out both}
+#fortress120 .fortPayout145[hidden]{display:none!important}
+@keyframes fortPayout145{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#fortress120 .fortPayout145.hit{animation:none}}
 
 </style>
