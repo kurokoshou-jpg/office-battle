@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=111, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=112, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -5305,3 +5305,47 @@ function tagMode84(mode){
 #lecture76 .lectureTile111 ul{margin:0;padding-left:21px;line-height:1.5;font-size:13px}
 #lecture76 .lectureTile111 li{padding:3px 0}
 </style>
+
+<style id="navigation112">
+button.navBack112,button.navProxy112{background:linear-gradient(145deg,#385575,#233750)!important;color:#fff!important;border:2px solid #a9c9eb!important;border-radius:10px!important;min-height:44px;min-width:104px;padding:9px 14px!important;font-size:15px!important;font-weight:800!important;line-height:1.3;box-shadow:0 2px 6px #0005;touch-action:manipulation;white-space:normal;flex:0 0 auto}
+button.navBack112:focus-visible,button.navProxy112:focus-visible{outline:3px solid #ffdb81;outline-offset:2px}
+button.navBack112:disabled,button.navProxy112:disabled{opacity:.45;cursor:not-allowed}
+.navBar112{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-start;align-items:center;padding:5px 0 8px;background:#101521;flex:0 0 auto;grid-column:1/-1;width:100%;box-sizing:border-box}
+#gameMain>.navBar112{top:0;z-index:12}
+</style>
+<script id="navigationScript112">
+(()=>{
+ const label=b=>(b.textContent||'').trim().replace(/^[←‹◀⌂\s]+/u,'');
+ const isBack=b=>/^(戻る|閉じる|タイトル[へに]戻る|ホーム|メニュー[へに]戻る)$/.test(label(b));
+ const bars=new Map(); let pending=false;
+ function sync(){
+  pending=false;
+  const buttons=[...document.querySelectorAll('button:not(.navProxy112)')];
+  const targets=new Map();
+  for(const b of buttons){
+   if(!isBack(b))continue;
+   b.classList.add('navBack112');
+   if(!/^[←‹◀⌂]/u.test(b.textContent.trim())&&b.children.length===0)b.textContent='← '+b.textContent.trim();
+   if(b.closest('#gameNav,#exitScreen,#mainExit60'))continue;
+   let panel=b.closest('dialog');
+   if(!panel){for(let el=b.parentElement;el&&el!==document.body;el=el.parentElement){if(el.style.position==='fixed'&&el.style.inset==='0px'){panel=el;break}}}
+   if(!panel||panel.matches('.fusion81')||panel.hidden||!panel.getClientRects().length||!b.getClientRects().length)continue;
+   if(!targets.has(panel))targets.set(panel,b);
+  }
+  const main=document.getElementById('gameMain'),nav=document.getElementById('gameNav');
+  const home=nav&&[...nav.querySelectorAll('button')].find(b=>/^(ホーム|タイトル[へに]戻る)$/.test(label(b)));
+  if(main&&!main.hidden&&home)targets.set(main,home);
+  for(const [panel,bar] of bars){if(!targets.has(panel)||!bar.isConnected){bar.remove();bars.delete(panel)}}
+  for(const [panel,original] of targets){
+   let bar=bars.get(panel);
+   if(!bar){bar=document.createElement('div');bar.className='navBar112';const proxy=document.createElement('button');proxy.type='button';proxy.className='navProxy112';bar.append(proxy);panel.prepend(bar);bars.set(panel,bar)}
+   const proxy=bar.firstElementChild, title=panel===main?'← ホームへ戻る':'← 戻る';
+   if(proxy.textContent!==title)proxy.textContent=title;
+   proxy.disabled=original.disabled;proxy.onclick=()=>{if(original.isConnected&&!original.disabled)original.click()};
+  }
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(sync)}}
+ new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open','disabled']});
+ schedule();
+})();
+</script>
