@@ -1,4 +1,4 @@
-const RELEASE='office-battle-v81-stage147';
+const RELEASE='office-battle-v81-stage148';
 const CACHE=RELEASE+'-refresh';
 const CORE=['./index.html','./bgm-stage130.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./title-v34.webp'];
 const FILES=['./index.html','./bgm-stage130.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./title-v34.webp','./audio/attack.mp3','./audio/battle.mp3','./audio/click.mp3','./audio/collection.mp3','./audio/connect.mp3','./audio/damage.mp3','./audio/danger.mp3','./audio/edit.mp3','./audio/gacha.mp3','./audio/lose.mp3','./audio/magic.mp3','./audio/miss.mp3','./audio/pulse.mp3','./audio/summon.mp3','./audio/title.mp3','./audio/menu.mp3','./audio/ur.mp3','./audio/win.mp3','./audio/workshop.mp3','./audio/challenge.mp3','./audio/lan-battle.mp3','./audio/lan-danger.mp3','./audio/metal-win.mp3'];
@@ -8,7 +8,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  const url=new URL('./index.html',self.registration.scope);
  const r=await fetch(new Request(url,{cache:'reload'}));
- if(!r.ok||!(await r.clone().text()).includes("STAGE=147, BONUS_VERSION=VERSION+'.'+STAGE"))throw Error('Stage 147 index.html not deployed');
+ if(!r.ok||!(await r.clone().text()).includes("STAGE=148, BONUS_VERSION=VERSION+'.'+STAGE"))throw Error('Stage 148 index.html not deployed');
  await c.addAll(CORE.filter(f=>f!=='./index.html').map(f=>new Request(f,{cache:'reload'})));
  await c.put(url.href,r);
 })()));
