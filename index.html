@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=113, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=114, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3903,7 +3903,8 @@ function specData66(p=pool60,r=rules,now=new Date()){
    adventure:()=>[
     block111('召喚すごろく',grid111(card111('マップ','12マス × 2周','最終ボスへ'),card111('無料','5回 / 日','サイコロ'),card111('追加','10 BP / 回','購入分繰り越し'),card111('刻印','2個','クリア報酬・最大5個')),note111('当日終了・翌日リセット。魔物戦LP3000、最終ボスLP8000。')),
     block111('マスと経験値',table(['マス','効果'],[['魔物','勝利で150 XP'],['経験値','100 XP'],['BP','50〜200 BP'],['カード','R以上ランダム'],['ガチャ券','単品1枚'],['休み','次回1回消費・移動なし']]),table(['召喚Lv','累計XP','ATK/DEF補正'],[0,100,250,450,700].map((xp,i)=>[i+1,xp,'+'+i*5+'%'])),note111('補正はすごろく限定。ボス勝利または日付変更でレベルリセット。')),
-    block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。'))
+    block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
+    block111('召喚獣グランプリ',list111(['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -5445,3 +5446,260 @@ button.navBack112:disabled,button.navProxy112:disabled{opacity:.45;cursor:not-al
 #adv108 .advLegend113{font-size:10px;color:#dae6eb;line-height:1.5;margin-top:8px}
 @media(max-width:400px){#adv108 .advRoute113{padding:6px}#adv108 .advGrid113{gap:4px}#adv108 .advGrid113 .advTile108{min-height:56px}#adv108 .advDiceFace113{font-size:40px;min-width:40px}}
 </style>
+
+<style id="race-style114">
+#raceEntry114{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:98px;margin:10px 0;border:2px solid #efd07b!important;border-radius:16px!important;color:#fff6cd!important;background:radial-gradient(ellipse at 75% 15%,#bda05f55,transparent 45%),linear-gradient(125deg,#3b1b57,#142943 55%,#513159)!important;box-shadow:0 0 22px #e9c47155!important;text-shadow:0 2px 5px #000;font-weight:900}
+#raceEntry114 strong{font-size:23px}#raceEntry114 small{font-size:11px;letter-spacing:.035em}
+#race114{box-sizing:border-box;width:min(96vw,760px);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at 50% 0,#363047,#13233a 55%,#10192b);border:2px solid #e7c77a;color:#f4ebdf;border-radius:18px;box-shadow:0 0 32px #e4bd6b60;padding:12px}
+#race114::backdrop{background:#060711dd}#race114 h2,#race114 h3{color:#ffe4a0;margin:7px 0}#race114 h2{font-size:clamp(19px,5vw,26px)}#race114 h3{font-size:16px}#race114 p{margin:6px 0;font-size:13px}
+#race114 button,#race114 input,#race114 select{box-sizing:border-box;width:100%;margin:4px 0;min-height:44px;border:1px solid #9f8c65;border-radius:9px;background:#23344d;color:#fff5d7;padding:8px;font-size:14px}#race114 button:disabled{opacity:.45}
+#race114 .raceHead114{text-align:center;padding:10px 4px 6px;background:linear-gradient(130deg,#483557,#1c3048);border-radius:11px;border:1px solid #c5a266}
+#race114 .raceHead114 small{color:#e9c27e;font-size:10px;letter-spacing:.12em}
+#race114 .raceStats114{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:9px 0}
+#race114 .raceStats114>div{display:grid;gap:4px;justify-items:center;padding:8px 1px;border:1px solid #7a8497;border-radius:8px;background:#192b42;text-align:center}
+#race114 .raceStats114 small{font-size:10px;color:#c6d8e7}#race114 .raceStats114 strong{font-size:clamp(12px,3vw,16px);color:#ffe49e;white-space:nowrap}
+#race114 .raceCourses114{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#race114 .raceCourse114{display:grid;gap:4px;text-align:left;min-height:67px}
+#race114 .raceCourse114 strong{color:#ffe2a1;font-size:15px}#race114 .raceCourse114 small{font-size:11px;color:#d1dce9}#race114 .raceCourse114.chosen{border:2px solid #ffe09b;background:linear-gradient(125deg,#71512e,#283b52);box-shadow:0 0 9px #f7d57a77}
+#race114 .racePreview114{display:flex;gap:12px;align-items:center;background:#1c3048;border:1px solid #9d906d;border-radius:10px;padding:9px;margin:6px 0;min-height:100px}
+#race114 .racePreview114>div:last-child{min-width:0;overflow-wrap:anywhere}#race114 .racePreview114 .raceArt114{width:76px;height:100px;flex:none}#race114 .racePreview114 strong{color:#ffe3a1}
+#race114 .raceArt114{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,#637ca0,#192c46);border:1px solid #d4b86e;border-radius:5px;box-sizing:border-box}
+#race114 .raceArt114 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#race114 .raceArtFallback114{font-size:1.6em;color:#e9d597;text-shadow:0 0 10px #efc968}
+#race114 .raceStart114{background:linear-gradient(115deg,#a56d28,#ffe7a8,#ae7b30)!important;color:#31200c!important;font-weight:900!important;font-size:19px!important;min-height:54px!important;box-shadow:0 0 15px #f8cd6877}
+#race114 .raceHint114{font-size:11px;color:#cad9e6}#race114 .raceNotice114{color:#ffe19a;font-weight:800}
+#race114 .raceHud114{display:flex;justify-content:space-between;gap:6px;padding:8px;background:#16283d;border:1px solid #cfb574;border-radius:8px;color:#ffdf90;font-variant-numeric:tabular-nums}
+#race114 .raceHud114 span{max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+#race114 .raceCall114{margin:7px 0;padding:9px;background:linear-gradient(120deg,#544125,#22334c);border-left:3px solid #f9ce7d;border-radius:5px;min-height:36px;font-weight:800;color:#ffedb5;font-size:12px;display:flex;align-items:center}
+#race114 .raceTrack114{--track:#8f734c;--trackEdge:#c2a575;--trackDark:#51442f;display:grid;gap:5px;padding:6px;border:2px solid #d3b987;border-radius:12px;background:linear-gradient(#304e43,#182d39)}
+#race114 .raceTrack114.mountain{--track:#808d9f;--trackEdge:#c4d5e6;--trackDark:#495564;background:linear-gradient(#516377,#233243)}
+#race114 .raceTrack114.forest{--track:#66865b;--trackEdge:#b2c88e;--trackDark:#354e37;background:linear-gradient(#275337,#142d29)}
+#race114 .raceTrack114.abyss{--track:#735774;--trackEdge:#caa4dc;--trackDark:#45344d;background:linear-gradient(#4a2b59,#251c3d)}
+#race114 .raceLane114{position:relative;min-width:0;background:#15263b;border:1px solid #6e7f94;border-radius:7px;padding:3px}
+#race114 .raceLane114.player{border:2px solid #ffe091;box-shadow:0 0 7px #f6cc6c77}
+#race114 .raceLaneName114{display:flex;align-items:center;gap:5px;min-width:0;margin-bottom:2px;font-size:11px}
+#race114 .raceLaneName114 b{width:19px;height:19px;display:grid;place-items:center;background:#ecd198;color:#39250c;border-radius:50%;flex:none}
+#race114 .raceLaneName114 strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff1d5}#race114 .raceLaneName114 small{font-size:10px;color:#c9d7e2;white-space:nowrap}
+#race114 .raceRoad114{height:49px;position:relative;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#fff5 25%),linear-gradient(0deg,var(--trackDark),var(--track),var(--trackDark));border:1px solid var(--trackEdge);border-radius:4px;overflow:hidden}
+#race114 .raceRoad114::after{content:'';position:absolute;right:4px;top:0;bottom:0;width:6px;background:repeating-conic-gradient(#fff 0% 25%,#263040 0% 50%) 50% / 6px 6px;pointer-events:none}
+#race114 .raceGoal114{position:absolute;right:12px;top:1px;font-size:11px;opacity:.8}
+#race114 .racePiece114{position:absolute;z-index:1;left:0;top:1px;width:36px;height:45px;will-change:left,transform}
+#race114 .racePiece114 .raceArt114{width:36px;height:45px;box-shadow:0 1px 5px #0008}
+#race114 .player .racePiece114 .raceArt114{border:2px solid #ffdd62;box-shadow:0 0 10px #ffeb7e}
+#race114 .racePiece114.firing .raceArt114{outline:2px solid #fff5ac;box-shadow:0 0 18px #ffec80}
+#race114 .raceFx114{position:absolute;top:1px;left:0;transform:translateY(-1px);font-size:9px;white-space:nowrap;color:#fff5ac;text-shadow:1px 1px #261c0c;background:#281f1dc9;border-radius:3px;max-width:96px;overflow:hidden;padding:1px;pointer-events:none}
+#race114 .raceFx114:empty{display:none}#race114 .arrived .raceLaneName114 b{background:#8fd3a4}
+#race114 .racePodium114{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:end;margin:10px 0;text-align:center}
+#race114 .racePod114{display:grid;gap:5px;justify-items:center;border:1px solid #caad72;border-radius:10px;background:linear-gradient(#3f3b4e,#1c2c41);padding:8px 3px;overflow-wrap:anywhere;min-width:0}
+#race114 .racePod114.rank1{background:linear-gradient(#7c5c2c,#2c3045);border:2px solid #ffdc78;padding-top:18px;box-shadow:0 0 13px #f6ca6a}
+#race114 .racePod114 .raceArt114{width:62px;height:82px;max-width:100%}#race114 .racePod114 b,#race114 .racePod114 strong{font-size:12px;color:#fff0ba}
+#race114 .raceResultList114{display:grid;gap:4px}#race114 .raceResultRow114{display:flex;align-items:center;gap:6px;border:1px solid #70839c;border-radius:8px;padding:5px;background:#1b2d42}
+#race114 .raceResultRow114.yours{border:2px solid #ffdf80;background:#4b3b29}#race114 .raceResultRow114 b{min-width:30px;font-size:13px}#race114 .raceResultRow114 .raceArt114{width:30px;height:39px;flex:none}#race114 .raceResultRow114 strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}#race114 .raceResultRow114 span{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
+@media(max-width:400px){#race114{padding:8px}#race114 .raceTrack114{gap:3px;padding:4px}#race114 .raceRoad114{height:42px}#race114 .racePiece114,#race114 .racePiece114 .raceArt114{width:31px;height:38px}#race114 .raceLaneName114{font-size:10px}}
+
+</style>
+<script id="race-core114">
+// Stage 114: free, non-wagered card race. Simulation does not mutate any card.
+const Race114=(()=>{
+ const courses={
+  plain:{name:'天空平原',icon:'☀',desc:'加速力が活きる直線コース',speed:1.15,endurance:.65,skill:1,apt:['戦士族','幻獣族','竜族','英雄族','作業員族']},
+  mountain:{name:'白銀山岳',icon:'⛰',desc:'長い上り坂。持久力と守護が重要',speed:.65,endurance:1.2,skill:1,apt:['設備機械族','機神族','品質管理族','技術者族','管理職族']},
+  forest:{name:'精霊の森',icon:'🌿',desc:'起伏が多く、身軽な種族に有利',speed:.85,endurance:1,skill:1.1,apt:['精霊族','幻獣族','癒やし族','天使族','研究者族']},
+  abyss:{name:'魔界回廊',icon:'🌙',desc:'魔力が渦巻く特殊能力コース',speed:.75,endurance:.75,skill:1.45,apt:['悪魔族','魔王族','魔術師族','魔法族','禁術族','賢者族','創造族']}
+ };
+ const distance=1000,dt=.2,styles=['逃げ','先行','差し','追い込み'];
+ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+ const number=n=>clamp(Number.isFinite(Number(n))?Number(n):0,0,3000);
+ const actions=c=>[c?.action,c?.ability2?.action,...(Array.isArray(c?.skills)?c.skills.map(s=>s?.action):[])].filter(x=>typeof x==='string'&&x!=='なし');
+ function profile(c,courseId='plain'){
+  const course=courses[courseId]||courses.plain,atk=number(c.atk),def=number(c.def),act=actions(c);
+  const fast=act.some(x=>x.includes('疾走')),burst=act.some(x=>x.includes('突進')||x.includes('攻撃力上昇')),heal=act.some(x=>/回復|蘇生|復活/.test(x)),guard=act.some(x=>/守備|守護|防御力上昇/.test(x)),sweep=act.some(x=>x.includes('全体攻撃'));
+  const style=fast?'逃げ':atk-def>=450?'先行':def-atk>=450?'追い込み':atk>=def?'先行':'差し';
+  const ability=fast?'スタートダッシュ':burst?'中盤の急加速':heal?'スタミナ回復':guard?'鉄壁の走り':sweep?'衝撃波':'';
+  const skill=fast?'dash':burst?'burst':heal?'heal':guard?'guard':sweep?'sweep':'';
+  const phases={dash:.07,burst:.43,heal:.69,guard:.64,sweep:.52};
+  return {atk,def,style,ability,skill,phase:phases[skill]??0,apt:course.apt.includes(c.race),speed:course.speed,endurance:course.endurance,skillScale:course.skill};
+ }
+ function simulate(cards,courseId='plain',rng=Math.random){
+  if(cards.length!==6||!cards.every(c=>c?.type==='召喚'))throw Error('召喚カード6枚が必要です');
+  const racers=cards.map((c,i)=>{
+   const p=profile(c,courseId);return {id:i,p,pos:0,finish:null,form:(rng()-.5)*7.8,drift:0,boost:0,slow:0,fired:false,fireAt:clamp(p.phase+(rng()-.5)*.10,.02,.90)};
+  }),frames=[{time:0,positions:racers.map(()=>0),events:[],finished:[]}];
+  let tick=0;
+  for(;tick<250&&racers.some(r=>r.finish===null);tick++){
+   const t=tick*dt,events=[];
+   for(const r of racers){
+    if(r.finish!==null)continue;
+    const q=r.p,progress=r.pos/distance;
+    if(q.skill&&!r.fired&&progress>=r.fireAt){
+     r.fired=true;r.boost=q.skill==='dash'?9:q.skill==='burst'?10:q.skill==='heal'?8:q.skill==='guard'?7:5;
+     if(q.skill==='sweep'){for(const other of racers)if(other!==r&&other.finish===null&&Math.abs(other.pos-r.pos)<160)other.slow=Math.max(other.slow,4)}
+     events.push({id:r.id,text:q.ability});
+    }
+   }
+   for(const r of racers){
+    if(r.finish!==null)continue;
+    const q=r.p,progress=r.pos/distance;
+    // Small bounded stat advantage: luck and pacing can overcome large stat gaps.
+    const atk=(q.atk-1500)/1500,def=(q.def-1500)/1500;
+    const stat=2.0*atk*q.speed*(1.12-.4*progress)+1.65*def*q.endurance*(.45+.8*progress);
+    const pace=q.style==='逃げ'?3.2-6.2*progress:q.style==='先行'?1.5-2.0*progress:q.style==='差し'?-1.4+3.2*progress:-3.3+6.8*progress;
+    r.drift=clamp(r.drift*.78+(rng()-.5)*2.6,-3,3);
+    const rate=clamp(42+stat+pace+(q.apt?1.25:0)+r.form+r.drift+(r.boost>0?4.6*q.skillScale:0)-(r.slow>0?2.1:0),28,57);
+    const old=r.pos;r.pos+=rate*dt;
+    if(r.pos>=distance){r.finish=t+(distance-old)/rate;r.pos=distance;events.push({id:r.id,text:'ゴール！'});}
+    if(r.boost>0)r.boost--;if(r.slow>0)r.slow--;
+   }
+   frames.push({time:(tick+1)*dt,positions:racers.map(r=>r.pos/distance),events,finished:racers.filter(r=>r.finish!==null).sort((a,b)=>a.finish-b.finish||a.id-b.id).map(r=>r.id)});
+  }
+  if(racers.some(r=>r.finish===null))throw Error('レースが完走しませんでした');
+  const results=racers.map(r=>({id:r.id,time:r.finish})).sort((a,b)=>a.time-b.time||a.id-b.id);
+  return {frames,results,duration:results.at(-1).time};
+ }
+ const count=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+ function stats(raw){
+  const starts=count(raw?.starts),wins=Math.min(starts,count(raw?.wins)),podiums=Math.max(wins,Math.min(starts,count(raw?.podiums))),best={};
+  for(const k of Object.keys(courses)){const t=raw?.best?.[k];if(typeof t==='number'&&Number.isFinite(t)&&t>0&&t<60)best[k]=t}
+  return {starts,wins,podiums,best};
+ }
+ function record(raw,course,results){
+  const s=stats(raw),rank=results.findIndex(x=>x.id===0),t=results[rank]?.time;
+  if(!Object.hasOwn(courses,course)||rank<0||!Number.isFinite(t)||t<=0||s.starts===Number.MAX_SAFE_INTEGER)throw Error('レース結果が不正です');
+  s.starts++;if(rank===0)s.wins++;if(rank<3)s.podiums++;
+  s.best[course]=Math.min(t,s.best[course]??Infinity);return s;
+ }
+ return {courses,styles,profile,simulate,stats,record};
+})();
+
+</script>
+<script id="race-ui114">
+(()=>{
+ 'use strict';
+ const home=document.querySelector('.ui33home');if(!home)return;
+ const el=(tag,txt='',cls='')=>node(tag,txt,cls);
+ const d=el('dialog');d.id='race114';d.setAttribute('aria-label','召喚獣グランプリ');document.body.append(d);
+ let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
+ const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
+ const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
+ const cardArt=c=>{
+  const b=el('div','','raceArt114'),src=c.image||'';
+  const fallback=el('span','✦','raceArtFallback114');fallback.setAttribute('aria-hidden','true');b.append(fallback);
+  if(src){const im=el('img');im.alt=choose(c);im.decoding='async';im.onerror=()=>im.remove();im.src=src;b.append(im)}
+  return b;
+ };
+ const heading=text=>el('h2',text);
+ const statsLine=()=>{
+  const st=Race114.stats(state.race114),bar=el('div','','raceStats114');
+  for(const [k,v] of [['出走',st.starts+'回'],['勝利',st.wins+'回'],['勝率',st.starts?(st.wins/st.starts*100).toFixed(1)+'%':'—'],['最高記録',st.best[course]?st.best[course].toFixed(2)+'秒':'—']]){
+   const x=el('div');x.append(el('small',k),el('strong',v));bar.append(x);
+  }return bar;
+ };
+ function close(){if(running&&!confirm('今のレースを中止しますか？ 今回の戦績は記録されません。'))return;stop();d.close()}
+ function stop(){runToken++;cancelAnimationFrame(raf);running=false;}
+ d.addEventListener('cancel',e=>{if(running){e.preventDefault();close()}});
+ d.addEventListener('close',()=>{if(running)stop()});
+ function header(sub){const h=el('header','','raceHead114');h.append(el('small','✦ ROYAL SUMMON GRAND PRIX ✦'),heading('🏇 召喚獣グランプリ'),el('p',sub));return h}
+ function drawSelect(){
+  if(running)return;mode='select';
+  const rows=owned();if(!rows.some(c=>c.id===selected))selected=rows[0]?.id||'';
+  d.replaceChildren(header('自分の召喚カードで、栄光のゴールを目指せ！'),button('閉じる',close),statsLine());
+  if(notice)d.append(el('p',notice,'raceNotice114'));
+  const cs=el('div','','raceCourses114');
+  for(const [id,c] of Object.entries(Race114.courses)){
+   const b=button('',()=>{course=id;drawSelect()},'raceCourse114'+(course===id?' chosen':''));
+   b.setAttribute('aria-pressed',String(course===id));b.append(el('strong',c.icon+' '+c.name),el('small',c.desc));cs.append(b)
+  }
+  d.append(el('h3','コースを選ぶ'),cs,el('h3','出走カードを選ぶ'));
+  if(!rows.length){d.append(el('p','保有する召喚カードがありません。ガチャやカード工房から入手してください。'));return}
+  const filter=el('input');filter.type='search';filter.placeholder='カード名を検索';filter.setAttribute('aria-label','カード名を検索');filter.value=query;
+  const select=el('select');select.setAttribute('aria-label','保有召喚カード');
+  const preview=el('section','','racePreview114');
+  const start=button('🏁 無料でレース開始',begin,'raceStart114');
+  function updatePreview(){
+   const c=rows.find(c=>c.id===select.value);selected=c?.id||'';preview.replaceChildren();start.disabled=!c;if(!c)return;
+   const pr=Race114.profile(c,course),words=el('div');words.append(el('strong',choose(c)),el('p',(c.rarity||'—')+' ｜ '+(c.race||'種族なし')+' ｜ '+pr.style+'型'),el('p','ATK '+pr.atk+' ／ DEF '+pr.def),el('p',pr.apt?'✦ コース適性あり':'コース適性：標準'),el('p','レース能力：'+(pr.ability||'なし')));
+   preview.append(cardArt(c),words);
+  }
+  function fill(){
+   const match=rows.filter(c=>choose(c).toLowerCase().includes(query.trim().toLowerCase())||String(c.name||'').toLowerCase().includes(query.trim().toLowerCase()));
+   select.replaceChildren();for(const c of match)select.add(new Option(choose(c)+' ｜ '+(c.rarity||'—')+' ｜ '+c.atk+'/'+c.def,c.id));
+   if(match.some(c=>c.id===selected))select.value=selected;updatePreview();
+  }
+  filter.oninput=()=>{query=filter.value;fill()};select.onchange=updatePreview;fill();
+  d.append(filter,select,preview,start,el('p','参加費無料・CPU5体・約20〜30秒。戦績のみ保存。カード・BP・景品の増減はありません。','raceHint114'));
+ }
+ function opponents(player){
+  let pool=Array.isArray(pool60?.cards)?pool60.cards.filter(c=>c?.type==='召喚'):[];
+  if(pool.length<5)pool=pool.concat(STARTER.cards.filter(c=>c?.type==='召喚'));
+  const available=pool.filter(c=>c.id!==player.official60&&c.id!==player.id);
+  if(available.length>=5)pool=available;
+  // Select five distinct templates at random, rather than always using high-rarity cards.
+  const unique=[...new Map(pool.map(c=>[c.id,c])).values()];
+  if(unique.length<5)throw Error('CPU出走カードを用意できません');
+  for(let i=unique.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[unique[i],unique[j]]=[unique[j],unique[i]]}
+  return unique.slice(0,5).map(c=>({...c,image:c.image||resolveGachaArt64(c)||''}));
+ }
+ function begin(){
+  if(running)return;
+  const player=owned().find(c=>c.id===selected);if(!player){notice='保有召喚カードを選択してください';drawSelect();return}
+  try{
+   const cards=[player,...opponents(player)],race=Race114.simulate(cards,course);notice='';renderRace(cards,race);
+  }catch(e){notice='レースを開始できません：'+e.message;drawSelect()}
+ }
+ function recordResult(race){
+  try{
+   const raw=localStorage.getItem(key);
+   if(raw===null||JSON.stringify(unpackDefaultArt64(JSON.parse(raw)))!==JSON.stringify(state))throw Error('保存データが別画面で変更されました');
+   const next={...state,race114:Race114.record(state.race114,course,race.results)};
+   if(!commit(next))throw Error('戦績を保存できませんでした');
+   return '戦績を保存しました';
+  }catch(e){return '戦績は未保存：'+e.message}
+ }
+ function renderRace(cards,race){
+  mode='race';running=true;const token=++runToken;const c=Race114.courses[course];
+  d.replaceChildren(header(c.icon+' '+c.name+' ／ 6体出走'),button('レース中止',close,'raceCancel114'));
+  const hud=el('div','','raceHud114'),clock=el('strong','0.0 秒'),leader=el('span','スタート準備'),call=el('div','まもなくスタート！','raceCall114');call.setAttribute('role','status');call.setAttribute('aria-live','polite');hud.append(clock,leader);d.append(hud,call);
+  const lanes=el('div','','raceTrack114 '+course),items=[];
+  for(const [i,card] of cards.entries()){
+   const lane=el('div','','raceLane114'+(i===0?' player':'')),name=el('div','','raceLaneName114'),rank=el('b','—'),label=el('strong',(i===0?'★ あなた：':'CPU '+i+'：')+choose(card)),style=el('small',Race114.profile(card,course).style+'型');
+   name.append(rank,label,style);const road=el('div','','raceRoad114'),piece=el('div','','racePiece114');piece.append(cardArt(card));const goal=el('span','🏁','raceGoal114');goal.setAttribute('aria-hidden','true');
+   const fx=el('span','','raceFx114');piece.append(fx);road.append(goal,piece);lane.append(name,road);lanes.append(lane);items.push({piece,rank,fx,lane,lastFx:-100});
+  }d.append(lanes,el('p','ゴールまでの進行度はカード位置で表示されます。金枠はあなたのカード。','raceHint114'));
+  d.scrollTop=0;
+  const startAt=performance.now()+1650;let lastFrame=0,lastPhase=-1,lastAnnounce=-100,printedFinish=false;
+  const set=(element,text)=>{if(element.textContent!==text)element.textContent=text};
+  const announce=text=>set(call,text);
+  const step=now=>{
+   if(!running||token!==runToken||!d.open)return;
+   if(now<startAt){const n=Math.max(1,Math.ceil((startAt-now)/550));set(clock,'START '+n);announce(n+'…');raf=requestAnimationFrame(step);return}
+   const elapsed=(now-startAt)/1000,frames=race.frames;
+   const f=Math.min(frames.length-1,Math.floor(elapsed/.2)),lo=frames[f],hi=frames[Math.min(f+1,frames.length-1)],mix=Math.min(1,(elapsed-lo.time)/.2);
+   const positions=lo.positions.map((x,i)=>x+(hi.positions[i]-x)*Math.max(0,mix));
+   const finished=lo.finished;
+   const order=[...cards.keys()].sort((a,b)=>{const ra=finished.indexOf(a),rb=finished.indexOf(b);if(ra>=0||rb>=0)return (ra<0?99:ra)-(rb<0?99:rb);return positions[b]-positions[a]||a-b});
+   items.forEach((it,i)=>{const val=(positions[i]*100).toFixed(2);it.piece.style.left=val+'%';it.piece.style.transform='translateX(-'+val+'%)';set(it.rank,String(order.indexOf(i)+1));it.lane.classList.toggle('arrived',finished.includes(i));if(elapsed-it.lastFx>1.4){set(it.fx,'');it.piece.classList.remove('firing')}});
+   set(clock,Math.min(elapsed,race.duration).toFixed(1)+' 秒');set(leader,'先頭：'+choose(cards[order[0]]));
+   if(f!==lastFrame){for(let i=lastFrame+1;i<=f;i++){for(const ev of frames[i].events){const it=items[ev.id];it.lastFx=elapsed;it.fx.textContent=ev.text;it.piece.classList.add('firing');announce(choose(cards[ev.id])+'：'+ev.text);lastAnnounce=elapsed}}lastFrame=f}
+   const phase=Math.floor(Math.min(99.9,positions[order[0]]*100)/25);
+   if(phase>lastPhase&&elapsed-lastAnnounce>1.3){lastPhase=phase;announce(['スタート！ 一斉に飛び出した！','中盤戦、'+choose(cards[order[0]])+'が先頭！','第3区間、'+choose(cards[order[0]])+'を追う展開！','最終直線！ 最後まで勝敗はわからない！'][phase]);lastAnnounce=elapsed}
+   if(elapsed>=race.duration+.5){
+    if(!printedFinish){printedFinish=true;running=false;const saved=recordResult(race);showResults(cards,race,saved);}return
+   }raf=requestAnimationFrame(step)
+  };
+  raf=requestAnimationFrame(step);
+ }
+ function showResults(cards,race,saved){
+  mode='result';const rank=race.results.findIndex(x=>x.id===0)+1;
+  d.replaceChildren(header(rank===1?'🏆 優勝！ おめでとう！':'あなたの順位：第'+rank+'位'),button('閉じる',close),statsLine());
+  const podium=el('div','','racePodium114');
+  for(const i of [1,0,2]){const r=race.results[i],c=cards[r.id],p=el('div','','racePod114 rank'+(i+1));p.append(el('strong',['🥇 優勝','🥈 2位','🥉 3位'][i]),cardArt(c),el('b',choose(c)),el('small',r.time.toFixed(2)+'秒'));podium.append(p)}
+  d.append(podium,heading('全着順'));
+  const list=el('div','','raceResultList114');
+  race.results.forEach((r,i)=>{const x=el('div','','raceResultRow114'+(r.id===0?' yours':''));x.append(el('b',String(i+1)+'位'),cardArt(cards[r.id]),el('strong',choose(cards[r.id])+(r.id===0?'（あなた）':'')),el('span',r.time.toFixed(2)+'秒'));list.append(x)});
+  d.append(list,el('p',saved,'raceNotice114'),button('もう一度出走する',begin,'raceStart114'),button('カード・コースを選び直す',()=>{notice='';drawSelect();d.scrollTop=0}));d.scrollTop=0;
+ }
+ function open(){if(d.open)return;notice='';query='';drawSelect();d.showModal()}
+ const entry=button('',open,'raceEntry114');entry.id='raceEntry114';entry.append(el('small','✦ FREE MINI GAME ✦'),el('strong','🏇 召喚獣グランプリ'),el('small','保有カードで参加！　4つのコースでCPUと競走'));
+ const adv=document.querySelector('#advEntry108');if(adv)adv.after(entry);else home.prepend(entry);
+})();
+
+</script>
