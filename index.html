@@ -2234,7 +2234,7 @@ function sound(k,ui=false){let v=(ui?cfg.ui:cfg.battle)/100*.085;if(k==='bossGat
 if(k==='bossBurst83'){noise(.48,v*.75);[36,48,60,72,84].forEach((n,i)=>tone(n,.52,v*.55,'triangle',i*.035));return}
 if(k==='bossReveal83'){[60,64,67,72,76,79,84,88,91].forEach((n,i)=>{tone(n,.36,v*.75,'triangle',i*.105);tone(n-12,.4,v*.3,'sine',i*.105)});return}
 if(k==='attack'){tone(88,.045,v,'sine');tone(67,.095,v,'triangle',.035);return}if(k==='start'){rockInit();noise(.5,v*.7);[40,43,45,52].forEach((n,i)=>tone(n,.25,v*.6,'sawtooth',i*.09));return}let seq={click:[76],back:[72,64],ok:[72,76,84],error:[48,45],add:[67,79],remove:[76,55],draw:[72,79],summon:[55,60,67,72],tribute:[48,55,60],attack:[76,60,48],destroy:[55,43],damage:[48,36],heal:[60,64,67,76],magic:[60,67,72,79],trap:[48,54,60],defense:[55,67],reflect:[48,60,84],turn:[60,67],start:[60,67,72,79],win:[60,64,67,72,76,84],lose:[64,60,57,48],reroll:[60,65,62,69,64,72,84],炎:[48,55,36],水:[84,79,72],風:[84,72,60],地:[36,43,36],光:[72,84,91],闇:[48,42,36]}[k]||[72];seq.forEach((n,i)=>tone(n,.13,v,'square',i*.075));if(['attack','destroy','damage','炎','地','風','defense'].includes(k))noise(.16,v*.8)}
-window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open],#hockey122[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
+window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open],#hockey122[open],#pin123[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
 tunes.gacha=[48,55,60,55,50,57,62,57,53,60,65,60,55,62,67,71];let next=0, rockNoise, distortion, room;
 function rockInit(){if(distortion)return;distortion=new Float32Array(2048);for(let i=0;i<2048;i++){let x=i/1023.5-1;distortion[i]=Math.tanh(4*x)/Math.tanh(4)}rockNoise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.6),ac.sampleRate);let d=rockNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;room=ac.createConvolver();let impulse=ac.createBuffer(2,Math.floor(ac.sampleRate*1.2),ac.sampleRate);for(let c=0;c<2;c++){let a=impulse.getChannelData(c);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3)*.12}room.buffer=impulse;let wet=ac.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(music)}
 function guitar(n,d,v,pan){let t=ac.currentTime, mix=ac.createGain(), sh=ac.createWaveShaper(), f=ac.createBiquadFilter(), g=ac.createGain();sh.curve=distortion;sh.oversample='2x';f.type='lowpass';f.frequency.value=2400;mix.gain.value=.38;mix.connect(sh);sh.connect(f);f.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);let out=music;if(ac.createStereoPanner){let p=ac.createStereoPanner();p.pan.value=pan;p.connect(music);out=p}g.connect(out);for(let interval of [0,7,12]){let o=ac.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((n+interval-69)/12);o.detune.value=pan*9;o.connect(mix);o.start(t);o.stop(t+d+.02)}}
@@ -2519,7 +2519,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=122, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=123, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3910,6 +3910,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
+    block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','バンパー、ルーン、スターゲート、スリングショット、最大5倍コンボ'],['ボーナス','ルーン3つで12秒間2倍、スター3つで1球につき1回の落球救済'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['参加費','無料。使用カード・BP・コインの消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
    ],
@@ -6249,6 +6250,212 @@ const Hockey122=(()=>{
  return {dialog:d,open(){if(d.open)return;display();d.showModal();setArt(refs.select.value)}}
 }
 </script>
+<style id="pin-style123">#pin123{width:min(96vw,580px);max-width:580px;max-height:96dvh;background:radial-gradient(ellipse at top,#38264f,#0b1227 75%);color:#fff3d1;border:2px solid #d5ad60;border-radius:22px;padding:10px;box-shadow:0 0 38px #e2a75d66;overflow:auto;box-sizing:border-box}
+#pin123::backdrop{background:#080c1cdd;backdrop-filter:blur(4px)}
+.pinHero123{text-align:center;margin:0 0 6px;color:#ffe8ae}.pinHero123 small{font-size:10px;letter-spacing:2.4px;color:#bdf3ff}.pinHero123 h2{font-size:clamp(20px,5vw,30px);text-shadow:0 0 13px #f9ba69;margin:2px 0}
+.pinTop123{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:4px 0}.pinTop123 button{width:auto!important;min-height:32px!important;padding:4px 10px!important}.pinScore123{display:flex;gap:10px;flex:1;justify-content:center;align-items:center}.pinScore123>div{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#b4d9f1}.pinScore123 strong{font-size:clamp(17px,4.6vw,24px);color:#ffe7a1;font-variant-numeric:tabular-nums;letter-spacing:.4px}.pinScore123 strong.life{color:#8ceeff}
+.pinBoard123{display:flex;justify-content:center;max-width:100%;margin:0 auto;position:relative}.pinBoard123 canvas{width:min(100%,calc(53dvh * .679));height:auto;aspect-ratio:360/530;display:block;border:1px solid #d9a75c;border-radius:14px;touch-action:none;user-select:none;box-shadow:0 0 22px #ebc26655;background:#101629;box-sizing:border-box}
+.pinStatus123{text-align:center;font-size:12px;font-weight:800;color:#ffe7b1;margin:4px 0;min-height:18px;line-height:1.25}.pinStatus123.fever{color:#ffc6f9;text-shadow:0 0 10px #ed77f7}
+.pinCharge123{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}.pinCharge123 input{flex:1;margin:0;min-width:50px;accent-color:#eac266}.pinCharge123 strong{min-width:30px;color:#ffe6a2}.pinCharge123 button{font-size:13px;min-height:34px!important;width:auto!important;background:linear-gradient(105deg,#a9783d,#f1d480,#ffe7aa)!important;color:#2b1a2b!important;font-weight:900;border:1px solid #fff1b2!important}
+.pinFlips123{display:flex;gap:10px;margin-top:6px}.pinFlips123 button{flex:1;touch-action:none;user-select:none;min-height:48px!important;border:1px solid #d4b67a!important;font-weight:900;font-size:17px;background:linear-gradient(140deg,#1b416b,#12283d)!important;color:#bdf6ff!important;box-shadow:inset 0 0 14px #7ddfff33}.pinFlips123 button+button{background:linear-gradient(140deg,#623b77,#301b43)!important;color:#ffd1f7!important}.pinFlips123 button.held{box-shadow:inset 0 0 24px #fff5b3aa,0 0 14px #ffdb83aa!important;transform:translateY(1px)}
+.pinHint123{font-size:10px;color:#bfcee7;text-align:center;margin:7px 0 0;line-height:1.4}
+@media(max-height:640px){.pinHero123 small{display:none}.pinHero123 h2{font-size:19px}.pinBoard123 canvas{width:min(100%,calc(49dvh * .679))}.pinFlips123 button{min-height:40px!important}}
+</style>
+<script id="pin-core123">// Original fantasy pinball - fixed step collisions and actual ball/flipper physics.
+const Pin123=(()=>{
+ const W=360,H=530,R=8,dt=1/180,FL=65,FP=5;
+ const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+ const bumpers=[{x:94,y:153,r:26,n:100,c:'#80e8ff'},{x:180,y:116,r:30,n:200,c:'#ffcb69'},{x:259,y:167,r:25,n:150,c:'#e0a1ff'}];
+ const runes=[{x:54,y:228,r:15},{x:178,y:259,r:16},{x:267,y:244,r:15}];
+ const lanes=[{x:77,y:66,r:19},{x:165,y:48,r:19},{x:246,y:66,r:19}];
+ const rails=[
+  {a:[15,65],b:[42,26]},{a:[42,26],b:[275,26]},{a:[275,26],b:[345,79]},
+  {a:[15,65],b:[15,378]},{a:[345,79],b:[345,515]},
+  {a:[15,378],b:[97,452]},{a:[300,377],b:[259,452]},
+  {a:[300,120],b:[300,377]}, {a:[97,452],b:[97,514]},{a:[259,452],b:[259,514]},
+  {a:[15,378],b:[15,515]}, {a:[15,515],b:[97,515]},{a:[259,515],b:[300,515]},
+  {a:[300,377],b:[300,515]}
+ ];
+ const slings=[{a:[56,341],b:[111,388],c:'#91e8ff'},{a:[247,388],b:[282,341],c:'#e6a0ff'}];
+ function start(rng=Math.random){return {rng,phase:'ready',ball:{x:322,y:493,vx:0,vy:0},balls:3,score:0,combo:0,comboTime:0,frenzy:0,runeMask:0,laneMask:0,shield:false,shieldUsed:false,events:[],clock:0,flips:[{x:105,y:452,a:.42,w:0,down:false},{x:251,y:452,a:Math.PI-.42,w:0,down:false}],cool:{},stalled:0,ballTime:0}}
+ function emit(s,type,more={}){s.events.push({type,...more})}
+ function launch(s,power=75){if(s.phase!=='ready')return false;const v=clamp(Number(power)||75,55,100);s.ball={x:322,y:493,vx:(s.rng()-.5)*9,vy:-(610+(v-55)*4.5+(s.rng()-.5)*26)};s.phase='play';s.ballTime=0;s.entered=false;s.stalled=0;s.cool={};emit(s,'launch');return true}
+ function control(s,side,down){if(s.flips[side])s.flips[side].down=!!down}
+ function flippers(s){for(let i=0;i<2;i++){const f=s.flips[i],to=i===0?(f.down?-.60:.42):(f.down?Math.PI+.60:Math.PI-.42),delta=clamp(to-f.a,-20*dt,20*dt);f.a+=delta;f.w=delta/dt}}
+ function speed(b){const v=Math.hypot(b.vx,b.vy);if(v>850){b.vx*=850/v;b.vy*=850/v}}
+ function reward(s,n,x,y,key,type){
+  if((s.cool[key]||0)>s.clock)return false;
+  s.cool[key]=s.clock+.24;s.combo=s.comboTime>0?Math.min(5,s.combo+1):1;s.comboTime=1.85;
+  const pts=n*s.combo*(s.frenzy>0?2:1);s.score+=pts;emit(s,type,{x,y,pts,combo:s.combo});return true
+ }
+ function segment(b,a,d,r,wallV=[0,0],bounce=.78){
+  const ux=d[0]-a[0],uy=d[1]-a[1],len=ux*ux+uy*uy;
+  const t=clamp(((b.x-a[0])*ux+(b.y-a[1])*uy)/len,0,1),x=a[0]+ux*t,y=a[1]+uy*t,dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy),min=R+r;
+  if(dist>=min)return null;
+  const nx=dist>1e-6?dx/dist:-uy/Math.sqrt(len),ny=dist>1e-6?dy/dist:ux/Math.sqrt(len);
+  b.x=x+nx*(min+.05);b.y=y+ny*(min+.05);
+  const vx=typeof wallV==='function'?wallV(x,y):wallV,vn=(b.vx-vx[0])*nx+(b.vy-vx[1])*ny;
+  if(vn<0){b.vx-=vn*(1+bounce)*nx;b.vy-=vn*(1+bounce)*ny;return {nx,ny,impact:-vn,t}}
+  return null
+ }
+ function circle(b,x,y,r,boost){
+  const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy),min=R+r;
+  if(d>=min)return false;
+  const nx=d>1e-6?dx/d:0,ny=d>1e-6?dy/d:-1;b.x=x+nx*(min+.1);b.y=y+ny*(min+.1);
+  const v=b.vx*nx+b.vy*ny;if(v>=0)return false;
+  const out=Math.max(boost,-v*.94);b.vx+=(out-v)*nx;b.vy+=(out-v)*ny;return true
+ }
+ function drain(s){
+  if(s.shield){s.shield=false;s.shieldUsed=true;s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'save');return}
+  s.balls--;s.shieldUsed=false;s.combo=0;s.comboTime=0;s.frenzy=0;
+  s.ball={x:322,y:493,vx:0,vy:0};s.phase=s.balls?'ready':'over';emit(s,s.balls?'drain':'over')
+ }
+ function step(s){
+  flippers(s);if(s.phase!=='play')return s;
+  s.clock+=dt;s.ballTime+=dt;s.comboTime=Math.max(0,s.comboTime-dt);if(!s.comboTime)s.combo=0;s.frenzy=Math.max(0,s.frenzy-dt);
+  const b=s.ball,oldX=b.x,oldY=b.y;
+  b.vy+=365*dt;b.vx*=.9995;b.vy*=.9995;speed(b);b.x+=b.vx*dt;b.y+=b.vy*dt;
+  // One-way launcher exit: a fast rising ball kisses the sweep rail and enters the main table.
+  if(b.x>300&&b.y<99&&b.vy<0){b.vx=-Math.max(225,Math.abs(b.vx));b.vy=-Math.max(65,Math.abs(b.vy)*.55)}
+  if(b.x<295)s.entered=true;
+  for(const r of rails)segment(b,r.a,r.b,3);
+  for(let i=0;i<slings.length;i++){const r=slings[i],h=segment(b,r.a,r.b,5,[0,0],.95);if(h&&h.impact>35){b.vx+=h.nx*105;b.vy+=h.ny*110;reward(s,50,b.x,b.y,'s'+i,'sling')}}
+  for(let i=0;i<bumpers.length;i++){const p=bumpers[i];if(circle(b,p.x,p.y,p.r,265))reward(s,p.n,p.x,p.y,'b'+i,'bump')}
+  for(let i=0;i<runes.length;i++){const p=runes[i];if(circle(b,p.x,p.y,p.r,190)&&reward(s,250,p.x,p.y,'r'+i,'rune')){
+   s.runeMask|=1<<i;if(s.runeMask===7){s.runeMask=0;s.frenzy=12;s.score+=1000;emit(s,'frenzy',{pts:1000,x:180,y:235})}
+  }}
+  for(let i=0;i<lanes.length;i++){const p=lanes[i];if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+R&&!(s.laneMask&(1<<i))&&reward(s,150,p.x,p.y,'l'+i,'lane')){
+   s.laneMask|=1<<i;if(s.laneMask===7){s.laneMask=0;s.score+=600;if(!s.shieldUsed&&!s.shield){s.shield=true;emit(s,'shield',{pts:600,x:180,y:55})}else emit(s,'laneBonus',{pts:600,x:180,y:55})}
+  }}
+  for(let i=0;i<2;i++){
+   const f=s.flips[i],end=[f.x+Math.cos(f.a)*FL,f.y+Math.sin(f.a)*FL],hit=segment(b,[f.x,f.y],end,FP,(x,y)=>[-(y-f.y)*f.w,(x-f.x)*f.w],.86);
+   if(hit&&f.down&&Math.abs(f.w)>2&&hit.ny<.15){b.vy=Math.min(b.vy,-320);b.vx+=i===0?65:-65;emit(s,'flip',{x:b.x,y:b.y})}
+  }
+  speed(b);
+  // Reset an escaped or genuinely stuck ball without consuming a ball.
+  if(b.x<-20||b.x>W+20||b.y<-25){s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'rescue');return s}
+  if(b.y>H+R){drain(s);return s}
+  if(Math.hypot(b.x-oldX,b.y-oldY)<.18)s.stalled+=dt;else s.stalled=0;
+  // Ball that fell back into launch chute or rests on an obstacle can be relaunched.
+  if(b.x>307&&b.y>H-10&&b.vy>0&&s.entered){drain(s);return s}
+  if(s.stalled>2||(b.x>307&&b.y>H-10&&b.vy>0)){s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'rescue');return s}
+  return s
+ }
+ return {W,H,R,dt,FL,FP,bumpers,runes,lanes,rails,slings,start,launch,control,step}
+})();
+</script>
+<script id="pin-ui123">function createPin123(onBack){
+ 'use strict';
+ const P=Pin123,e=(tag,t='',cls='')=>node(tag,t,cls),d=e('dialog');d.id='pin123';d.setAttribute('aria-label','魔導ピンボール');document.body.append(d);
+ const button=(t,f,c)=>{const b=btn(t,f);b.type='button';b.className=c;return b};
+ const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function readBest(){try{return Math.max(0,Number(localStorage.getItem('pin123Best'))||0)}catch(_){return 0}}
+ let best=readBest(),s,refs,raf=0,epoch=0,last=0,acc=0,processed=0,clock=0,particles=[],floats=[],trail=[],flash=0,notice='',noticeUntil=0,glows=[],pressed=[new Set(),new Set()];
+ function stop(){epoch++;cancelAnimationFrame(raf);raf=0;pressed=[new Set(),new Set()];if(s){P.control(s,0,false);P.control(s,1,false)}}
+ d.addEventListener('close',()=>{stop();onBack()});
+ function fx(k){try{if(typeof sound==='function')sound(k,true)}catch(_){}}
+ function syncHeld(side){const down=pressed[side].size>0;P.control(s,side,down);refs.flips[side].classList.toggle('held',down)}
+ function hold(side,id,on){if(on)pressed[side].add(id);else pressed[side].delete(id);syncHeld(side)}
+ function clearHeld(){if(!refs)return;for(let i=0;i<2;i++){pressed[i].clear();syncHeld(i)}}
+ if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)clearHeld()});
+ if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('blur',()=>{if(d.open)clearHeld()});
+ function restart(){s=P.start();processed=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;clearHeld();refresh()}
+ function launch(){
+  if(!d.open||!refs)return;
+  if(s.phase==='over')restart();
+  if(P.launch(s,Number(refs.power.value))){trail=[];refresh();refs.canvas.focus?.({preventScroll:true})}
+ }
+ function display(){
+  stop();s=P.start();processed=0;clock=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;best=Math.max(best,readBest());
+  const hero=e('header','','pinHero123');hero.append(e('small','✦ DRAGON TEMPLE • ROYAL ARCADE ✦'),e('h2','魔導ピンボール'));
+  const top=e('div','','pinTop123'),score=e('div','','pinScore123'),scoreV=e('strong','0'),bestV=e('strong',String(best)),life=e('strong','● ● ●','life');
+  for(const [label,v] of [['SCORE',scoreV],['BEST',bestV],['BALL',life]]){const cell=e('div');cell.append(e('small',label),v);score.append(cell)}top.append(button('戻る',()=>d.close(),'pinBack123'),score);
+  const board=e('div','','pinBoard123'),canvas=e('canvas');canvas.width=P.W*2;canvas.height=P.H*2;canvas.tabIndex=0;canvas.setAttribute('aria-label','魔導ピンボール盤面。左右のボタンか盤面の左右を押してフリッパー、発射ボタンで開始');board.append(canvas);
+  const cap=e('div','','pinStatus123');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
+  const charge=e('div','','pinCharge123'),power=e('input');power.type='range';power.min='55';power.max='100';power.value='75';power.setAttribute('aria-label','発射の強さ');const val=e('strong','75%');power.oninput=()=>val.textContent=power.value+'%';const go=button('発射！',launch,'pinGo123');charge.append(e('label','発射力'),power,val,go);
+  const row=e('div','','pinFlips123'),flips=[button('◀ 左フリッパー',()=>{},'pinFlip123'),button('右フリッパー ▶',()=>{},'pinFlip123')];flips.forEach((b,i)=>{
+   b.setAttribute('aria-label',i?'右フリッパー':'左フリッパー');
+   b.addEventListener('pointerdown',ev=>{b.setPointerCapture?.(ev.pointerId);hold(i,'p'+ev.pointerId,true);ev.preventDefault()});
+   for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,ev=>hold(i,'p'+ev.pointerId,false));
+   b.addEventListener('keydown',ev=>{if(ev.key===' '||ev.key==='Enter'){hold(i,'button-key',true);ev.preventDefault()}});
+   b.addEventListener('keyup',ev=>{if(ev.key===' '||ev.key==='Enter')hold(i,'button-key',false)});
+   b.addEventListener('blur',()=>hold(i,'button-key',false));row.append(b);
+  });
+  const pointerSides=new Map();
+  canvas.addEventListener('pointerdown',ev=>{const r=canvas.getBoundingClientRect(),side=ev.clientX-r.left<r.width/2?0:1;pointerSides.set(ev.pointerId,side);canvas.setPointerCapture?.(ev.pointerId);hold(side,'c'+ev.pointerId,true);ev.preventDefault()});
+  for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,ev=>{const side=pointerSides.get(ev.pointerId);if(side!==undefined){hold(side,'c'+ev.pointerId,false);pointerSides.delete(ev.pointerId)}});
+  d.onkeydown=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0&&ev.target!==power){hold(side,'key'+side,true);ev.preventDefault()}};
+  d.onkeyup=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0){hold(side,'key'+side,false);ev.preventDefault()}};
+  refs={canvas,ctx:canvas.getContext('2d'),scoreV,bestV,life,cap,power,go,flips};
+  d.replaceChildren(hero,top,board,cap,charge,row,e('p','3球制｜左右を押し続けるとフリッパーが上がる。ルーン3個でフィーバー、スター3個で救済。無料・景品なし。','pinHint123'));d.scrollTop=0;refresh();render()
+ }
+ function refresh(){
+  const t=String(s.score);if(refs.scoreV.textContent!==t)refs.scoreV.textContent=t;
+  const b=String(Math.max(best,s.score)),l='● '.repeat(s.balls).trim()||'0';if(refs.bestV.textContent!==b)refs.bestV.textContent=b;if(refs.life.textContent!==l)refs.life.textContent=l;
+  refs.power.disabled=s.phase==='play';refs.go.disabled=s.phase==='play';refs.go.textContent=s.phase==='over'?'もう一度':'発射！';
+  const label=s.phase==='over'?'ゲーム終了！ スコア '+s.score:s.phase==='ready'?(notice&&clock<noticeUntil?notice:'発射力を選び、魔力球を発射！'):notice&&clock<noticeUntil?notice:s.frenzy>0?'✦ ドラゴン・フィーバー！ '+Math.ceil(s.frenzy)+'秒 ✦':s.shield?'✦ 守護の光 発動中 ✦':s.combo>1?'連続ヒット ×'+s.combo:'ルーンを光らせてフィーバーを狙おう！';
+  if(refs.cap.textContent!==label)refs.cap.textContent=label;refs.cap.className='pinStatus123'+(s.frenzy>0?' fever':'')
+ }
+ function burst(x,y,n,color){if(reduced())n=Math.min(10,n);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=32+Math.random()*180;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.65,r:1+Math.random()*3,color})}if(particles.length>230)particles.splice(0,particles.length-230)}
+ function handle(ev){
+  const colors={bump:'#ffe5a0',rune:'#dca1ff',lane:'#91f5ff',sling:'#a9f5ff',flip:'#ffefb3'};
+  if(colors[ev.type]){burst(ev.x,ev.y,ev.type==='bump'?19:12,colors[ev.type]);glows.push({x:ev.x,y:ev.y,life:.38,color:colors[ev.type]});if(ev.pts)floats.push({x:ev.x,y:ev.y,text:'+'+ev.pts,life:1,color:colors[ev.type]});if(ev.type==='bump'||ev.type==='rune')fx('magic');if(ev.type==='flip')fx('attack')}
+  if(ev.type==='frenzy'||ev.type==='shield'||ev.type==='laneBonus'){notice=ev.type==='frenzy'?'✦ ドラゴン・フィーバー！ 12秒間2倍 ✦':ev.type==='shield'?'✦ スターコンプリート！ 落球1回救済 ✦':'✦ スターコンプリート！ +600 ✦';noticeUntil=clock+2.5;burst(180,240,100,ev.type==='frenzy'?'#f3a0ff':'#ffe69a');flash=reduced()?.12:.6;fx('win')}
+  if(ev.type==='launch'){notice='魔力球、発射！';noticeUntil=clock+.9;fx('summon')}
+  if(ev.type==='drain'||ev.type==='save'||ev.type==='rescue'){trail=[];notice=ev.type==='save'?'守護の光が球を救った！ もう一度発射':ev.type==='rescue'?'魔力球を発射口に戻した！':'残り '+s.balls+' 球！';noticeUntil=clock+5;fx(ev.type==='save'?'magic':'click')}
+  if(ev.type==='over'){trail=[];if(s.score>best){best=s.score;try{localStorage.setItem('pin123Best',String(best))}catch(_){}}burst(180,250,65,'#ffdc8c');fx('win')}
+ }
+ function loop(){
+  const token=++epoch;last=performance.now();acc=0;
+  const tick=now=>{
+   if(token!==epoch||!d.open)return;
+   const elapsed=Math.max(0,Math.min(.095,(now-last)/1000));last=now;clock+=elapsed;acc+=elapsed;let n=0;
+   while(acc>=P.dt&&n++<20){P.step(s);acc-=P.dt}
+   while(processed<s.events.length)handle(s.events[processed++]);if(processed>128){s.events.splice(0,processed);processed=0}
+   if(s.phase==='play'){trail.push({x:s.ball.x,y:s.ball.y});if(trail.length>18)trail.shift()}
+   particles.forEach(p=>{p.x+=p.vx*elapsed;p.y+=p.vy*elapsed;p.life-=elapsed});particles=particles.filter(p=>p.life>0);
+   floats.forEach(p=>{p.y-=30*elapsed;p.life-=elapsed});floats=floats.filter(p=>p.life>0);
+   glows.forEach(p=>p.life-=elapsed);glows=glows.filter(p=>p.life>0);flash=Math.max(0,flash-elapsed);
+   refresh();render();raf=requestAnimationFrame(tick)
+  };raf=requestAnimationFrame(tick)
+ }
+ function circ(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function line(c,a,b,color,width){c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+ function render(){
+  const c=refs?.ctx;if(!c||!s)return;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,P.W,P.H);
+  const bg=c.createRadialGradient(180,210,12,180,250,330);bg.addColorStop(0,s.frenzy?'#57264f':'#244864');bg.addColorStop(.56,'#171e39');bg.addColorStop(1,'#080d20');c.fillStyle=bg;c.fillRect(0,0,P.W,P.H);
+  for(let i=0;i<46;i++){c.globalAlpha=.17+.10*Math.sin(clock*2+i);circ(c,20+(i*73)%320,22+(i*127)%472,i%5===0?1.7:1,'#fff3c0')}c.globalAlpha=1;
+  // Ornamental dragon wings and a concentric seal under the playfield.
+  c.save();c.translate(180,248);c.fillStyle='#bf80e52b';c.strokeStyle='#c993ef74';c.lineWidth=1.2;
+  for(const side of [-1,1]){c.save();c.scale(side,1);c.beginPath();c.moveTo(12,-45);c.quadraticCurveTo(66,-128,122,-75);c.quadraticCurveTo(90,-58,115,7);c.lineTo(63,-24);c.lineTo(39,18);c.closePath();c.fill();c.stroke();c.restore()}
+  for(let i=0;i<3;i++){c.strokeStyle='#ebc98455';c.beginPath();c.arc(0,0,66+i*12,0,Math.PI*2);c.stroke()}
+  c.font='900 38px sans-serif';c.textAlign='center';c.fillStyle='#e7cb8a66';c.fillText('竜',0,14);c.restore();
+  c.shadowColor='#dba55f';c.shadowBlur=7;for(const r of P.rails)line(c,r.a,r.b,'#aa8246',6);c.shadowBlur=0;for(const r of P.rails)line(c,r.a,r.b,'#ffe5ab',1.4)
+  c.fillStyle='#b9d7f255';c.fillRect(306,129,32,365);c.strokeStyle='#a3e5ff';c.lineWidth=1;c.strokeRect(307,130,30,363);
+  c.save();c.translate(325,315);c.rotate(-Math.PI/2);c.textAlign='center';c.font='700 10px sans-serif';c.fillStyle='#c5eaff';c.fillText('✦ MAGIC LAUNCH ✦',0,0);c.restore();
+  c.textAlign='center';c.font='900 11px sans-serif';
+  P.lanes.forEach((p,i)=>{const lit=s.laneMask&(1<<i),color=lit?'#fff4ac':'#7093bb';c.shadowColor=color;c.shadowBlur=lit?16:2;c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.stroke();c.shadowBlur=0;c.fillStyle=color;c.font='900 21px sans-serif';c.fillText('★',p.x,p.y+7)});
+  P.bumpers.forEach((p,i)=>{c.shadowColor=p.c;c.shadowBlur=13;circ(c,p.x,p.y,p.r+3,p.c);c.shadowBlur=0;circ(c,p.x,p.y,p.r,'#1c2847');c.strokeStyle=p.c;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r-5,0,Math.PI*2);c.stroke();c.fillStyle=p.c;c.font='900 17px sans-serif';c.fillText(i===1?'竜':'✦',p.x,p.y+2);c.fillStyle='#fff0c5';c.font='900 10px sans-serif';c.fillText(String(p.n),p.x,p.y+14)});
+  P.runes.forEach((p,i)=>{const lit=s.runeMask&(1<<i),color=lit?'#ffc8ff':'#9a77d7';c.shadowColor=color;c.shadowBlur=lit?18:3;circ(c,p.x,p.y,p.r,color);c.shadowBlur=0;circ(c,p.x,p.y,p.r-3,'#281c45');c.fillStyle=color;c.font='900 18px sans-serif';c.fillText(['ᛟ','ᚱ','ᛉ'][i],p.x,p.y+6)});
+  P.slings.forEach(r=>{c.shadowColor=r.c;c.shadowBlur=8;line(c,r.a,r.b,r.c,11);c.shadowBlur=0;line(c,r.a,r.b,'#f7efda',2)});
+  c.font='800 11px sans-serif';c.fillStyle='#c9d9f3';c.fillText('STAR 3個 → 守護の光',180,87);c.fillText('RUNE 3個 → FEVER',180,295);
+  if(s.frenzy>0){c.globalAlpha=.75;c.strokeStyle='#ff8ee5';c.lineWidth=3;c.strokeRect(10,10,340,510);c.globalAlpha=1;c.fillStyle='#ffc9fa';c.font='900 14px sans-serif';c.fillText('✦ FEVER ×2 ✦',180,320)}
+  if(s.shield){c.shadowColor='#79f6ff';c.shadowBlur=18;line(c,[115,499],[241,499],'#a1efff',4);c.shadowBlur=0;c.fillStyle='#a9faff';c.font='800 10px sans-serif';c.fillText('GUARD',178,512)}
+  for(const f of s.flips){const endpoint=[f.x+Math.cos(f.a)*P.FL,f.y+Math.sin(f.a)*P.FL];c.shadowColor=f.down?'#fff9cb':'#ddad5e';c.shadowBlur=f.down?18:8;line(c,[f.x,f.y],endpoint,'#ffe09b',13);c.shadowBlur=0;line(c,[f.x,f.y],endpoint,'#fff5d9',3);circ(c,f.x,f.y,6,'#80552f')}
+  for(let i=0;i<trail.length;i++){const p=trail[i];c.globalAlpha=.47*(i+1)/trail.length;circ(c,p.x,p.y,2+5*i/trail.length,'#ffeea6')}c.globalAlpha=1;
+  const b=s.ball,g=c.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,P.R+1);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#fff0b0');g.addColorStop(1,'#bc7d2d');c.shadowColor='#ffe18a';c.shadowBlur=15;circ(c,b.x,b.y,P.R,g);c.shadowBlur=0;
+  for(const p of glows){c.globalAlpha=p.life/.38;c.strokeStyle=p.color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,10+(1-p.life/.38)*42,0,Math.PI*2);c.stroke()}c.globalAlpha=1;
+  for(const p of particles){c.globalAlpha=Math.min(1,p.life*2);circ(c,p.x,p.y,p.r,p.color)}c.globalAlpha=1;
+  for(const p of floats){c.globalAlpha=Math.min(1,p.life*2);c.font='900 14px sans-serif';c.fillStyle=p.color;c.fillText(p.text,p.x,p.y-9)}c.globalAlpha=1;
+  if(s.combo>1&&s.phase==='play'){c.font='900 18px sans-serif';c.fillStyle='#ffebae';c.shadowColor='#f5bc5b';c.shadowBlur=8;c.fillText('COMBO ×'+s.combo,180,338);c.shadowBlur=0}
+  if(flash>0){c.fillStyle='rgba(255,229,173,'+Math.min(.17,flash*.24)+')';c.fillRect(0,0,P.W,P.H)}
+  if(s.phase!=='play'){
+   c.fillStyle='#0b1228d9';c.fillRect(30,321,300,70);c.fillStyle='#ffe8a4';c.font='900 23px sans-serif';c.shadowColor='#f4ad57';c.shadowBlur=10;c.fillText(s.phase==='over'?'GAME OVER':'READY TO LAUNCH',180,350);c.shadowBlur=0;c.font='800 12px sans-serif';c.fillText(s.phase==='over'?'SCORE '+s.score:'発射力を選んでスタート',180,372);
+  }
+ }
+ return {dialog:d,open(){if(d.open)return;display();d.showModal();loop()}}
+}
+</script>
 <script id="race-ui114">
 (()=>{
  'use strict';
@@ -6261,6 +6468,7 @@ const Hockey122=(()=>{
  const blackjack=createBlackjack119(()=>openCasino115());
  const fortress=createFortress120(()=>openCasino115());
  const hockey=createHockey122(()=>openCasino115());
+ const pin=createPin123(()=>openCasino115());
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -6410,16 +6618,21 @@ const Hockey122=(()=>{
   if(!casino.open||hockey.dialog.open)return;casino.close();
   try{hockey.open()}catch(e){openCasino115()}
  }
+ function openPin123(){
+  if(!casino.open||pin.dialog.open)return;casino.close();
+  try{pin.open()}catch(e){openCasino115()}
+ }
  function openCasino115(){
-  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open||fortress.dialog.open||hockey.dialog.open)return;
+  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open||fortress.dialog.open||hockey.dialog.open||pin.dialog.open)return;
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
+  list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ルーン・フィーバー・守護の光',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カードホッケー・召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・魔導ピンボール・カードホッケー・召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
