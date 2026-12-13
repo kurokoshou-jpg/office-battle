@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=114, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=115, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3904,7 +3904,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚すごろく',grid111(card111('マップ','12マス × 2周','最終ボスへ'),card111('無料','5回 / 日','サイコロ'),card111('追加','10 BP / 回','購入分繰り越し'),card111('刻印','2個','クリア報酬・最大5個')),note111('当日終了・翌日リセット。魔物戦LP3000、最終ボスLP8000。')),
     block111('マスと経験値',table(['マス','効果'],[['魔物','勝利で150 XP'],['経験値','100 XP'],['BP','50〜200 BP'],['カード','R以上ランダム'],['ガチャ券','単品1枚'],['休み','次回1回消費・移動なし']]),table(['召喚Lv','累計XP','ATK/DEF補正'],[0,100,250,450,700].map((xp,i)=>[i+1,xp,'+'+i*5+'%'])),note111('補正はすごろく限定。ボス勝利または日付変更でレベルリセット。')),
     block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
-    block111('召喚獣グランプリ',list111(['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし']))
+    block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -5577,6 +5577,8 @@ const Race114=(()=>{
  const home=document.querySelector('.ui33home');if(!home)return;
  const el=(tag,txt='',cls='')=>node(tag,txt,cls);
  const d=el('dialog');d.id='race114';d.setAttribute('aria-label','召喚獣グランプリ');document.body.append(d);
+ const casino=el('dialog');casino.id='casino115';casino.setAttribute('aria-label','カジノ');document.body.append(casino);
+ let casinoReturn=false;
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -5596,12 +5598,12 @@ const Race114=(()=>{
  function close(){if(running&&!confirm('今のレースを中止しますか？ 今回の戦績は記録されません。'))return;stop();d.close()}
  function stop(){runToken++;cancelAnimationFrame(raf);running=false;}
  d.addEventListener('cancel',e=>{if(running){e.preventDefault();close()}});
- d.addEventListener('close',()=>{if(running)stop()});
+ d.addEventListener('close',()=>{if(running)stop();if(casinoReturn){casinoReturn=false;openCasino115()}});
  function header(sub){const h=el('header','','raceHead114');h.append(el('small','✦ ROYAL SUMMON GRAND PRIX ✦'),heading('🏇 召喚獣グランプリ'),el('p',sub));return h}
  function drawSelect(){
   if(running)return;mode='select';
   const rows=owned();if(!rows.some(c=>c.id===selected))selected=rows[0]?.id||'';
-  d.replaceChildren(header('自分の召喚カードで、栄光のゴールを目指せ！'),button('閉じる',close),statsLine());
+  d.replaceChildren(header('自分の召喚カードで、栄光のゴールを目指せ！'),button('戻る',close),statsLine());
   if(notice)d.append(el('p',notice,'raceNotice114'));
   const cs=el('div','','raceCourses114');
   for(const [id,c] of Object.entries(Race114.courses)){
@@ -5689,7 +5691,7 @@ const Race114=(()=>{
  }
  function showResults(cards,race,saved){
   mode='result';const rank=race.results.findIndex(x=>x.id===0)+1;
-  d.replaceChildren(header(rank===1?'🏆 優勝！ おめでとう！':'あなたの順位：第'+rank+'位'),button('閉じる',close),statsLine());
+  d.replaceChildren(header(rank===1?'🏆 優勝！ おめでとう！':'あなたの順位：第'+rank+'位'),button('戻る',close),statsLine());
   const podium=el('div','','racePodium114');
   for(const i of [1,0,2]){const r=race.results[i],c=cards[r.id],p=el('div','','racePod114 rank'+(i+1));p.append(el('strong',['🥇 優勝','🥈 2位','🥉 3位'][i]),cardArt(c),el('b',choose(c)),el('small',r.time.toFixed(2)+'秒'));podium.append(p)}
   d.append(podium,heading('全着順'));
@@ -5697,9 +5699,52 @@ const Race114=(()=>{
   race.results.forEach((r,i)=>{const x=el('div','','raceResultRow114'+(r.id===0?' yours':''));x.append(el('b',String(i+1)+'位'),cardArt(cards[r.id]),el('strong',choose(cards[r.id])+(r.id===0?'（あなた）':'')),el('span',r.time.toFixed(2)+'秒'));list.append(x)});
   d.append(list,el('p',saved,'raceNotice114'),button('もう一度出走する',begin,'raceStart114'),button('カード・コースを選び直す',()=>{notice='';drawSelect();d.scrollTop=0}));d.scrollTop=0;
  }
- function open(){if(d.open)return;notice='';query='';drawSelect();d.showModal()}
- const entry=button('',open,'raceEntry114');entry.id='raceEntry114';entry.append(el('small','✦ FREE MINI GAME ✦'),el('strong','🏇 召喚獣グランプリ'),el('small','保有カードで参加！　4つのコースでCPUと競走'));
+ function openRace115(){
+  if(d.open||!casino.open)return;
+  notice='';query='';drawSelect();
+  casinoReturn=true;casino.close();
+  try{d.showModal();d.scrollTop=0}catch(e){casinoReturn=false;openCasino115()}
+ }
+ // The lobby owns the activity list, so future games can be registered here.
+ function lobbyActivity115(icon,title,desc,launch){
+  const card=launch?button('',launch,'casinoActivity115 live'):el('article','','casinoActivity115 soon');
+  card.append(el('span',icon,'casinoIcon115'));
+  const info=el('div','','casinoActivityInfo115');
+  info.append(el('strong',title),el('small',desc));card.append(info,el('span',launch?'遊ぶ ›':'準備中','casinoStatus115'));return card;
+ }
+ function openCasino115(){
+  if(casino.open||d.open)return;
+  const hero=el('header','','casinoHero115');
+  hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
+  const list=el('div','','casinoGames115');
+  list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
+  list.append(lobbyActivity115('🎰','魔法のスロット','今後追加予定',null),lobbyActivity115('🃏','ブラックジャック','今後追加予定',null));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','現在は召喚獣グランプリを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  casino.showModal();casino.scrollTop=0;
+ }
+ const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
+ entry.append(el('small','✦ ROYAL CASINO ✦'),el('strong','♠ カジノ ♣'),el('small','召喚獣グランプリ・ミニゲーム'));
  const adv=document.querySelector('#advEntry108');if(adv)adv.after(entry);else home.prepend(entry);
 })();
 
 </script>
+
+<style id="casino-style115">
+#casinoEntry115{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:104px;margin:10px 0;color:#fff7da!important;border:2px solid #edcf77!important;border-radius:16px!important;font-weight:900;text-shadow:0 2px 6px #000;background:radial-gradient(ellipse at 50% 0,#b8964c80,transparent 52%),repeating-linear-gradient(130deg,#ffffff0b 0 2px,transparent 2px 26px),linear-gradient(120deg,#321a4d,#123e3d 52%,#4e285a)!important;box-shadow:0 0 22px #f4c96c66,inset 0 0 0 3px #f5d58131!important}
+#casinoEntry115 strong{font-size:26px;letter-spacing:.09em}#casinoEntry115 small{font-size:11px;color:#ffebbe;letter-spacing:.04em}
+#casino115{box-sizing:border-box;width:min(95vw,690px);max-height:90dvh;overflow:auto;background:radial-gradient(ellipse at top,#425238,#192b35 48%,#241b39 92%);color:#fff4d8;border:2px solid #e9c572;border-radius:19px;box-shadow:0 0 38px #e7c16b77;padding:13px}
+#casino115::backdrop{background:#080610de}
+#casino115 .casinoHero115{position:relative;text-align:center;padding:24px 10px;background:radial-gradient(ellipse at center top,#c3a35a60,transparent 65%),linear-gradient(130deg,#4d2955,#183f39 55%,#4e2b46);border:1px solid #f0cb7b;border-radius:12px;box-shadow:inset 0 0 0 4px #edca6920}
+#casino115 .casinoHero115 h2{font-size:clamp(25px,7vw,36px);color:#ffe1a0;margin:7px 0;text-shadow:0 0 16px #f3c66d66;font-weight:900}
+#casino115 .casinoHero115 small{font-size:11px;letter-spacing:.18em;color:#f6d780}#casino115 .casinoHero115 p{margin:4px 0;color:#fff1cb;font-size:13px}
+#casino115 h3{color:#ffe4a4;font-size:17px;margin:14px 0 8px}
+#casino115 .casinoGames115{display:grid;gap:9px}
+#casino115 .casinoActivity115{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:13px 10px;width:100%;min-height:92px;text-align:left;border:1px solid #b7a07b;border-radius:12px;color:#f3ead6;background:#273349}
+#casino115 .casinoActivity115.live{border:2px solid #ffdb88;background:radial-gradient(ellipse at 10% 10%,#ba894e55,transparent 60%),linear-gradient(120deg,#654b28,#244838);box-shadow:0 0 16px #edc66c77;cursor:pointer}
+#casino115 .casinoIcon115{font-size:clamp(25px,8vw,40px);flex:0 0 auto;width:49px;text-align:center}
+#casino115 .casinoActivityInfo115{flex:1;min-width:0;display:grid;gap:4px}#casino115 .casinoActivityInfo115 strong{font-size:clamp(15px,4.3vw,20px);color:#fff0c7;overflow-wrap:anywhere}#casino115 .casinoActivityInfo115 small{font-size:11px;color:#dedbd0;line-height:1.5}
+#casino115 .casinoStatus115{font-size:11px;border-radius:12px;border:1px solid #d8b875;background:#edcd81;color:#3b260b;font-weight:850;padding:5px 7px;white-space:nowrap}
+#casino115 .casinoActivity115.soon{opacity:.72;background:#1c283a;min-height:78px}#casino115 .soon .casinoStatus115{background:#36475d;color:#e0e7ef;border-color:#8592a3}
+#casino115 .casinoHint115{color:#e0d9c9;font-size:12px;line-height:1.5;margin:12px 2px}
+#casino115 .casinoBack115{margin:8px 0;min-height:44px;width:100%;touch-action:manipulation}
+</style>
