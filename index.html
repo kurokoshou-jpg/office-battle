@@ -2596,7 +2596,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=145, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=146, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -4247,7 +4247,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効、BPの消費なし'],['BP報酬','777 '+SLOT_BP138.jackpot+'／スイカ '+SLOT_BP138.watermelon+'／チェリー '+SLOT_BP138.cherry+'／同数字3つ '+SLOT_BP138.triple+'／ストレート '+SLOT_BP138.straight+'／ペア '+SLOT_BP138.pair+' BP'],['上限','1スピン最高配当の1役のみ・1日最大'+SLOT_CAP138+' BP。日本時間0時更新。上限後も無料で遊べる。カジノでBP報酬があるのはスロットのみ'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
     block111('魔導ガンナー',list111(['入口','カジノ → 魔導ガンナー'],['操作','敵のカード画像を直接タップして射撃。食べ物はタップで回復。障壁を押し続けると攻撃を防ぐ（射撃不可）'],['攻略','炎獄の火山・氷晶の神殿・雷鳴の天空城・大地の古代神殿の4エリア。初期HP100。リンゴ+15、パン+22、魔法の果実+30'],['ボス','高難度版：炎皇イグニスHP20・氷帝グレイスHP24・雷神ヴォルトHP28・地帝ガイアHP34。ボスは障壁中に通常弾を無効化。動く弱点は常時2ダメージ。氷は射撃遅延、雷は高速攻撃、土は高耐久・高威力。後半は増援あり。回復アイテムは5.5秒で消滅、出現頻度低下。通常戦とボス戦でBGM切替'],['記録','スコア・命中率・最大コンボ。無料、保有画像のみ使用しカードやBPの増減なし'])),
-    block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['演出','火球の炎の尾・光るバナナと注意表示、画面右上に自分の発射済みアイテムの前方／後方位置、命中エフェクト'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
+    block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['演出','火球の炎の尾・光るバナナと注意表示、画面右上に自分の発射済みアイテムの前方／後方位置、命中エフェクト'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カードは消費しない'],['入賞報酬','1位100BP・2位80BP・3位50BP。1日2回まで報酬対象（出走開始時に消費）。一度入賞報酬を獲得すると同日の報酬終了。以降は無料で遊べる。日本時間0時に更新'])),
     block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['勝利報酬','勝つたびに10%で有効な公式SRカードから1枚をランダム獲得（召喚・魔法・罠）。当選時はカード出現演出と祝勝曲。敗北・中断は対象外'],['参加費','無料。使用カード・BP・コイン・ガチャ回数の消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','有料挑戦は1球140BP。完全攻略で2,000BP（純増1,860BP）、途中終了は報酬なし。発射時に精算し取り消し不可。無料練習はBP増減なし']))
@@ -7135,6 +7135,11 @@ const Pin123=(()=>{
 .gpControls124{display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;gap:5px}.gpControls124 button{width:100%!important;min-width:0!important;min-height:51px!important;padding:5px 2px!important;font-weight:900;touch-action:none;user-select:none;color:#d8f5ff!important;background:linear-gradient(140deg,#2c4e7b,#132746)!important;border:1px solid #90b8d1!important;font-size:clamp(11px,3.3vw,16px)}.gpControls124 button.gpItem124{color:#21152f!important;background:linear-gradient(120deg,#bc8548,#fff0a2)!important}.gpControls124 button.held{box-shadow:inset 0 0 17px #ffed9a99,0 0 8px #ffe99d77!important;transform:translateY(1px)}.gpControls124 button:disabled{opacity:.55}
 .gpGuide124{font-size:11px;color:#bbcee8;text-align:center;line-height:1.4;margin:6px 0}.gpAuto124{display:flex;align-items:center;justify-content:center;gap:5px;margin:5px 0;font-size:11px}.gpAuto124 input{width:auto!important}.gpPod124{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.gpPod124 div{min-width:0;padding:9px 4px;border:1px solid #d4ab6a;border-radius:10px;background:#253657;text-align:center}.gpPod124 div:first-child{background:linear-gradient(140deg,#8b6238,#34456b);border:2px solid #ffe1a0}.gpPod124 strong{display:block;color:#ffe6a5;overflow-wrap:anywhere}.gpResults124{display:grid;gap:5px;margin:9px 0}.gpResultRow124{display:flex;justify-content:space-between;gap:7px;padding:8px;background:#162743;border-radius:8px;border:1px solid #506381;font-size:12px}.gpResultRow124.you{border-color:#7beaff;color:#a9f5ff}.gpArt124{display:flex;align-items:center;gap:10px;color:#ccedff;font-size:12px}.gpArt124 img{height:70px;width:50px;object-fit:cover;border-radius:6px;border:1px solid #cfac62}
 @media(max-height:640px){.gpHero124 small{display:none}.gpHero124 h2{font-size:19px}.gpView124 canvas{width:min(100%,calc(44dvh * 1.273))}.gpControls124 button{min-height:40px!important}}
+#gp124 .gpDaily146{box-sizing:border-box;padding:11px;border:1px solid #e2bd76;border-radius:10px;background:linear-gradient(135deg,#493650,#20364c);color:#ffe5a5;font-weight:bold;font-size:13px;margin:8px 0;text-align:center}
+#gp124 .gpAward146{box-sizing:border-box;padding:13px;margin:8px 0;border:2px solid #f8d77d;border-radius:10px;text-align:center;background:linear-gradient(135deg,#725126,#243d50);color:#fff0b7;box-shadow:0 0 18px #ffd87a66}
+#gp124 .gpAward146 strong{display:block;font-size:clamp(24px,6vw,38px);text-shadow:0 0 10px #fcca67}
+#gp124 .gpAward146 p{margin:4px 0;font-size:12px}
+
 </style>
 <style id="gp-style125">/* Stage 125: wide, low-latency lane controls for touch play. */
 .gpControls125{grid-template-columns:1.35fr .82fr 1.35fr;gap:8px;align-items:stretch}
@@ -7289,25 +7294,70 @@ const GP124=(()=>{
  return {dt,L,LAPS,TOTAL,courses,items,gatePositions,gateLanes,profile,curve,relative,rank,start,step,control,steering,autoDecision,autoUse,use,give,hit}
 })();
 </script>
-<script id="gp-ui124">function createGP124(onBack){
+<script id="gp-ui124">// Stage146: at most two reward-eligible starts per JST day, stop on first podium.
+const GP_MAX146=2,GP_AWARDS146=Object.freeze({1:100,2:80,3:50});
+function gpDaily146(raw,day=bpDay70()){
+ const date=econDate107(raw?.day)&&raw.day>day?raw.day:day;
+ const g={day:date,attempts:0,paid:0,place:0,active:''};
+ if(raw?.day!==date)return g;
+ g.attempts=Number.isSafeInteger(raw.attempts)?Math.max(0,Math.min(GP_MAX146,raw.attempts)):0;
+ if(Object.hasOwn(GP_AWARDS146,raw.place)&&raw.paid===GP_AWARDS146[raw.place]){g.place=Number(raw.place);g.paid=raw.paid;g.attempts=Math.max(1,g.attempts)}
+ if(!g.paid&&g.attempts>0&&bpId70(raw.active))g.active=raw.active;
+ return g;
+}
+function gpRemaining146(s=state,day=bpDay70()){
+ const r=gpDaily146(s.gp146,day);return r.day===day&&!r.paid?Math.max(0,GP_MAX146-r.attempts):0;
+}
+function gpReserve146(){
+ const day=bpDay70();if(!gpRemaining146(state,day))return null;
+ let ticket=null;
+ bpCommit70((w,next)=>{
+  const r=gpDaily146(next.gp146,day);
+  if(r.day!==day||r.paid||r.attempts>=GP_MAX146)return;
+  r.attempts++;r.active=crypto.randomUUID();next.gp146=r;ticket={day,id:r.active};
+ });return ticket;
+}
+function gpClaim146(ticket,place,finished){
+ if(!ticket||state.gp146?.day!==ticket.day||state.gp146?.active!==ticket.id)return 0;
+ let award=0;
+ bpCommit70((w,next)=>{
+  const r=gpDaily146(next.gp146,ticket.day);
+  if(r.day!==ticket.day||r.active!==ticket.id||r.paid)return;
+  r.active='';
+  const points=finished===true&&Number.isInteger(place)?GP_AWARDS146[place]||0:0;
+  if(points){
+   if(!Number.isSafeInteger(w.balance+points))throw Error('BP上限');
+   w.balance+=points;r.paid=points;r.place=place;award=points;
+  }
+  next.gp146=r;
+ });return award;
+}
+function gpStatus146(){
+ const day=bpDay70(),r=gpDaily146(state.gp146,day),left=gpRemaining146(state,day);
+ return r.day!==day?'本日の報酬対象外（端末の日付を確認）':r.paid?'本日 '+r.place+'位で '+r.paid+' BP 獲得済み ｜ 以降は無料レース':left?'本日のBP報酬対象：残り '+left+' / '+GP_MAX146+' 回':'本日の報酬対象2回終了 ｜ 以降は無料レース';
+}
+
+function createGP124(onBack){
  'use strict';
  const G=GP124,e=(tag,txt='',cls='')=>node(tag,txt,cls),d=e('dialog');d.id='gp124';d.setAttribute('aria-label','CARD-1 GRAND PRIX');document.body.append(d);
  const button=(txt,fn,cls='')=>{const b=btn(txt,fn);b.type='button';b.className=cls;return b};
  const name=c=>typeof displayName77==='function'?displayName77(c):c.name;
  const owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
- let engine=null,chosen='',course='city',refs=null,s=null,raf=0,epoch=0,last=0,acc=0,clock=0,processed=0,images=[],particles=[],impacts=[],weaponNews=null,flash=0,note='',noteUntil=0,laneTarget=0,drag=null,holdElapsed=0,holdDir=0,held={left:new Set(),right:new Set(),brake:new Set()},resultShown=false;
+ let engine=null,chosen='',course='city',refs=null,s=null,raf=0,epoch=0,last=0,acc=0,clock=0,processed=0,images=[],particles=[],impacts=[],weaponNews=null,flash=0,note='',noteUntil=0,laneTarget=0,drag=null,holdElapsed=0,holdDir=0,held={left:new Set(),right:new Set(),brake:new Set()},resultShown=false,ticket146=null,notice146='';
  function fx(k){try{if(typeof sound==='function')sound(k,true)}catch(_){}}
  function engineStop(){if(engine){try{engine.osc.stop();engine.ctx.close().catch(()=>{})}catch(_){}engine=null}}
  function engineStart(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.value=42;filter.type='lowpass';filter.frequency.value=220;gain.gain.value=0;osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start();ctx.resume().catch(()=>{});engine={ctx,osc,filter,gain}}catch(_){}}
  function engineUpdate(){if(!engine)return;try{let v=50;try{v=Number(JSON.parse(localStorage.getItem('officeAV25')||'{}').ui??50)}catch(_){}const sp=s.player.speed;const t=engine.ctx.currentTime;engine.osc.frequency.setTargetAtTime(40+sp*.5,t,.07);engine.filter.frequency.setTargetAtTime(140+sp*1.25,t,.08);engine.gain.gain.setTargetAtTime(document.hidden||s.phase!=='race'||s.player.finish!==null?0:Math.max(0,Math.min(100,v))/100*(.012+sp*.00004),t,.07)}catch(_){}}
  function stop(){engineStop();epoch++;cancelAnimationFrame(raf);raf=0;for(const k of Object.keys(held))held[k].clear();drag=null}
  d.addEventListener('close',()=>{stop();s=null;onBack()});
- function close(){d.close()}
+ function mayClose146(){return !ticket146||confirm(resultShown?'未保存の報酬結果があります。終了しますか？':'報酬対象の挑戦回数は消費済みです。中断しますか？')}
+ function close(){if(mayClose146())d.close()}
+ d.addEventListener('cancel',ev=>{if(!mayClose146())ev.preventDefault()});
  function header(){const h=e('header','','gpHero124');h.append(e('small','✦ ROYAL ARCADE • CARD-1 GRAND PRIX ✦'),e('h2','🏁 カード1グランプリ'));return h}
  function back(){return button('戻る',close,'gpBack124')}
  function music(phase){if(d.dataset.gpPhase!==phase){d.dataset.gpPhase=phase;if(typeof window!=='undefined')window.casinoMusicSync121?.()}}
  function select(){
-  stop();s=null;d.onkeydown=null;d.onkeyup=null;music('menu');const cards=owned();if(!cards.some(c=>c.id===chosen))chosen=cards[0]?.id||'';
+  stop();s=null;ticket146=null;d.onkeydown=null;d.onkeyup=null;music('menu');const cards=owned();if(!cards.some(c=>c.id===chosen))chosen=cards[0]?.id||'';
   const top=e('div','','gpTop124');top.append(back(),e('small','3周・6体・無料プレイ'));
   const content=e('div','','gpSelect124'),picker=e('select');picker.setAttribute('aria-label','出走する召喚カード');
   if(!cards.length)picker.append(new Option('召喚カードがありません',''));else for(const c of cards)picker.append(new Option(name(c),c.id));picker.value=chosen;
@@ -7318,7 +7368,7 @@ const GP124=(()=>{
   }
   for(const [id,c] of Object.entries(G.courses)){const b=button('',()=>{course=id;update()});b.append(e('strong',c.icon+' '+c.name),e('small',c.desc));options.push([id,b]);list.append(b)}
   const go=button('🏁 レーススタート！',begin,'gpGo124');picker.onchange=update;
-  content.append(e('label','出走カードを選択'),picker,art,e('label','コースを選択'),list,go,e('p','アクセル操作は不要。左右をタップ、または画面を横になぞって操縦。カーブ補助・アイテム自動発射付き。カードは消費されません。','gpGuide124'));
+  content.append(e('div',gpStatus146(),'gpDaily146'));if(notice146)content.append(e('p',notice146,'gpGuide124'));content.append(e('label','出走カードを選択'),picker,art,e('label','コースを選択'),list,go,e('p','アクセル操作は不要。左右をタップ、または画面を横になぞって操縦。カーブ補助・アイテム自動発射付き。カードは消費されません。1位100BP・2位80BP・3位50BP。報酬対象は1日2回（出走開始時に消費）、1度入賞するとその日は終了。','gpGuide124'));
   d.replaceChildren(header(),top,content);d.scrollTop=0;update()
  }
  function pool(card){let src=[];try{src=(pool60?.cards||[]).filter(c=>c?.type==='召喚'&&c.id!==card.id)}catch(_){}if(!src.length)return [];const a=[...src];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
@@ -7327,10 +7377,10 @@ const GP124=(()=>{
  if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(d.open&&document.hidden)clearHeld()});
  if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('blur',()=>{if(d.open)clearHeld()});
  function begin(){
-  const card=owned().find(c=>c.id===chosen);if(!card)return;stop();s=G.start(card,course,pool(card));images=[];particles=[];impacts=[];weaponNews=null;flash=0;note='';noteUntil=0;processed=0;clock=0;resultShown=false;laneTarget=s.player.x;drag=null;holdElapsed=0;holdDir=0;music('race');engineStart();
+  const card=owned().find(c=>c.id===chosen);if(!card||s&&!resultShown)return;stop();let next;try{next=G.start(card,course,pool(card));ticket146=gpReserve146();notice146=''}catch(err){notice146='報酬対象の出走を開始できません：'+err.message;select();return}s=next;images=[];particles=[];impacts=[];weaponNews=null;flash=0;note='';noteUntil=0;processed=0;clock=0;resultShown=false;laneTarget=s.player.x;drag=null;holdElapsed=0;holdDir=0;music('race');engineStart();
   for(const r of s.racers){if(r.card.image&&typeof Image!=='undefined'){const im=new Image();im.src=r.card.image;images[r.id]=im}}
   const top=e('div','','gpTop124'),hud=e('div','','gpHud124'),rank=e('strong','1/6'),lap=e('strong','1/3'),speed=e('strong','0');
-  for(const [t,v] of [['RANK',rank],['LAP',lap],['SPEED',speed]]){const x=e('div');x.append(e('small',t),v);hud.append(x)}top.append(back(),hud);
+  for(const [t,v] of [['RANK',rank],['LAP',lap],['SPEED',speed]]){const x=e('div');x.append(e('small',t),v);hud.append(x)}top.append(back(),hud,e('small',ticket146?'BP報酬対象レース':'無料レース・報酬なし'));
   const view=e('div','','gpView124'),canvas=e('canvas');canvas.width=840;canvas.height=660;canvas.tabIndex=0;canvas.setAttribute('aria-label','レース画面。指で横になぞると操縦できます。アイテムは自動発射されます。');view.append(canvas);
   const prog=e('div','','gpProg124'),bar=e('div');bar.style.width='0%';prog.append(bar);
   const status=e('div','スタートまで…','gpStatus124');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -7512,7 +7562,18 @@ const GP124=(()=>{
   const top=e('div','','gpTop124');top.append(back(),e('strong',place===1?'🏆 優勝！':'🏁 レース結果：'+place+'位'));
   const pod=e('div','','gpPod124');for(let i=0;i<3;i++){const r=order[i],a=e('div');a.append(e('small',['🥇 1位','🥈 2位','🥉 3位'][i]),e('strong',name(r.card)),e('small',r.finish===null?'走行中':r.finish.toFixed(2)+'秒'));pod.append(a)}
   const rows=e('div','','gpResults124');for(let i=0;i<order.length;i++){const r=order[i],a=e('div','','gpResultRow124'+(r.id===0?' you':''));a.append(e('strong',(i+1)+'位 '+name(r.card)+(r.id===0?'（YOU）':'')),e('span',r.finish===null?'未ゴール':r.finish.toFixed(2)+'秒'));rows.append(a)}
-  d.replaceChildren(header(),top,pod,rows,button('もう一度出走',begin,'gpGo124'),button('カード・コースを選び直す',select,'gpBack124'),e('p','無料レース・所持カードやBPの増減なし','gpGuide124'));d.scrollTop=0
+  const rewards=e('section','','gpDaily146'),daily=e('div','','gpDaily146'),retry=button('報酬結果を再保存',settle,'gpGo124');retry.hidden=true;
+  function settle(){
+   if(!ticket146){rewards.textContent='報酬なし（本日の対象終了・無料レース）';daily.textContent=gpStatus146();return}
+   try{
+    const award=gpClaim146(ticket146,place,s.player.finish!==null);ticket146=null;retry.hidden=true;
+    if(award){rewards.className='gpAward146';rewards.replaceChildren(e('h3','🏆 入賞報酬'),e('strong','+'+award+' BP'),e('p','本日のBP報酬獲得は終了しました'))}
+    else rewards.textContent='入賞報酬なし';
+   }catch(err){rewards.textContent='報酬結果の保存に失敗：'+err.message;retry.hidden=false}
+   daily.textContent=gpStatus146();
+  }
+  settle();
+  d.replaceChildren(header(),top,pod,rewards,daily,retry,rows,button('もう一度出走',()=>{if(ticket146&&!retry.hidden&&!confirm('未保存の報酬結果があります。再保存せず次のレースに進みますか？'))return;begin()},'gpGo124'),button('カード・コースを選び直す',()=>{if(ticket146&&!retry.hidden&&!confirm('未保存の報酬結果があります。再保存せず戻りますか？'))return;select()},'gpBack124'),e('p','レースは無料。所持カードは消費しません。','gpGuide124'));d.scrollTop=0
  }
  return {dialog:d,open(){if(d.open)return;select();d.showModal()}}
 }
@@ -8075,12 +8136,12 @@ function createRaceWin143(dialog){
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 140BPで挑戦！ 完全攻略2,000BP・無料練習あり',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
   const gunCard=lobbyActivity115('🔮','魔導ガンナー ～幻獣討伐作戦～','✦ 高難度・四属性ボス討伐 ✦ 障壁と弱点を見極めろ！ 食べ物でHP回復',openGun129);gunCard.classList.add('gunFeature129');list.append(gunCard);
-  list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
+  list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 入賞で最大100BP！ 1日2回まで、一度入賞で終了',openGP124));
   list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','CPUと3点先取！ 勝利で10%のSRカード獲得チャンス',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','出走表で6体の能力・オッズを確認！ 無料出走／最大50BP単勝予想',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','無料で役を揃えてBP獲得！ 1日最大'+SLOT_CAP138+' BP',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。魔導要塞は1球140BP・完全攻略2,000BP（無料練習あり）。その他のゲームはBP増減なし。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。魔導要塞は1球140BP・完全攻略2,000BP（無料練習あり）。カード1グランプリは入賞で100/80/50BP、1日2回まで・入賞1回で終了。その他のゲームはBP増減なし。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)raceWin143.stop()});
