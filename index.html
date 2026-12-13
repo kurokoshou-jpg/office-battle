@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=115, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=117, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3904,7 +3904,8 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚すごろく',grid111(card111('マップ','12マス × 2周','最終ボスへ'),card111('無料','5回 / 日','サイコロ'),card111('追加','10 BP / 回','購入分繰り越し'),card111('刻印','2個','クリア報酬・最大5個')),note111('当日終了・翌日リセット。魔物戦LP3000、最終ボスLP8000。')),
     block111('マスと経験値',table(['マス','効果'],[['魔物','勝利で150 XP'],['経験値','100 XP'],['BP','50〜200 BP'],['カード','R以上ランダム'],['ガチャ券','単品1枚'],['休み','次回1回消費・移動なし']]),table(['召喚Lv','累計XP','ATK/DEF補正'],[0,100,250,450,700].map((xp,i)=>[i+1,xp,'+'+i*5+'%'])),note111('補正はすごろく限定。ボス勝利または日付変更でレベルリセット。')),
     block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
-    block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし']))
+    block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
+    block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -5571,6 +5572,165 @@ const Race114=(()=>{
 })();
 
 </script>
+<script id="slot-core116">
+// Stage 117 – five paylines, free play. Wagering and prize systems are not implemented.
+const Slot116=(()=>{
+ const roles={
+  jackpot:{name:'魔法の777',desc:'7・7・7',count:1},
+  triple:{name:'スリーカード',desc:'777以外の同じ数字3つ',count:8},
+  straight:{name:'ストレート',desc:'連続した3数字（昇順・降順）',count:14},
+  pair:{name:'ワンペア',desc:'同じ数字が2つ',count:216},
+  miss:{name:'役なし',desc:'役が揃わない',count:490}
+ };
+ // Matrix is row-major: grid[row][column]. Future virtual-coin tiers: center, three rows, all five.
+ const lines=[
+  {id:'middle',name:'中段',tier:1,cells:[[1,0],[1,1],[1,2]]},
+  {id:'top',name:'上段',tier:2,cells:[[0,0],[0,1],[0,2]]},
+  {id:'bottom',name:'下段',tier:2,cells:[[2,0],[2,1],[2,2]]},
+  {id:'down',name:'右下がり',tier:3,cells:[[0,0],[1,1],[2,2]]},
+  {id:'up',name:'右上がり',tier:3,cells:[[2,0],[1,1],[0,2]]}
+ ];
+ const linesForTier=tier=>{if(!Number.isInteger(tier)||tier<1||tier>3)throw Error('ライン設定不正');return lines.filter(l=>l.tier<=tier)};
+ const pick=(a,rng)=>a[Math.floor(rng()*a.length)];
+ function classify(nums){
+  if(!Array.isArray(nums)||nums.length!==3||nums.some(n=>!Number.isInteger(n)||n<1||n>9))throw Error('数字が不正です');
+  const [a,b,c]=nums;
+  if(a===7&&b===7&&c===7)return 'jackpot';
+  if(a===b&&b===c)return 'triple';
+  if((b-a===1&&c-b===1)||(b-a===-1&&c-b===-1))return 'straight';
+  if(a===b||b===c||a===c)return 'pair';
+  return 'miss';
+ }
+ function evaluate(grid,tier=3){
+  if(!Array.isArray(grid)||grid.length!==3||grid.some(row=>!Array.isArray(row)||row.length!==3||row.some(n=>!Number.isInteger(n)||n<1||n>9)))throw Error('盤面不正');
+  return linesForTier(tier).map(l=>{const digits=l.cells.map(([r,c])=>grid[r][c]);return {...l,digits,role:classify(digits)}}).filter(l=>l.role!=='miss');
+ }
+ function groups(cards){
+  const seen=new Set,owned=cards.filter(c=>c&&typeof c.id==='string'&&!seen.has(c.id)&&seen.add(c.id)).slice().sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const out=Array.from({length:9},()=>[]);
+  if(!owned.length)return out;
+  owned.forEach((c,i)=>out[i%9].push(c));
+  for(let i=0;i<9;i++)if(!out[i].length)out[i].push(owned[i%owned.length]);
+  return out;
+ }
+ function spin(cards,rng=Math.random,tier=3){
+  const g=groups(cards);if(g.some(a=>!a.length))throw Error('保有カードがありません');
+  const grid=Array.from({length:3},()=>Array.from({length:3},()=>1+Math.floor(rng()*9)));
+  const symbols=g.map(a=>pick(a,rng));
+  return {grid,symbols,wins:evaluate(grid,tier),tier};
+ }
+ return {roles,lines,linesForTier,groups,classify,evaluate,spin};
+})();
+
+</script>
+<script id="slot-ui116">
+function createSlot116(onBack){
+ 'use strict';
+ const e=(tag,text='',cls='')=>node(tag,text,cls),d=e('dialog');d.id='slot116';d.setAttribute('aria-label','魔法のスロット');document.body.append(d);
+ const button=(text,action,cls='')=>{const b=btn(text,action);b.type='button';if(cls)b.className=cls;return b};
+ const FREE_TIER=3; // No coin wallet exists yet; all lines are always active.
+ let running=false,timer=0,generation=0,refs=null;
+ const owned=()=>Array.isArray(state.cards)?state.cards:[];
+ function stop(){running=false;generation++;clearTimeout(timer)}
+ d.addEventListener('close',()=>{stop();onBack()});
+ function cell(row,col){
+  const wrap=e('div','','slotCell117');wrap.dataset.row=String(row);wrap.dataset.col=String(col);wrap.setAttribute('role','img');
+  const face=e('div','','slotFace116'),art=e('div','','slotArt116'),im=e('img'),number=e('strong','','slotNumber116'),name=e('small','','slotName116');
+  im.hidden=true;im.decoding='async';im.onerror=()=>{im.hidden=true};number.setAttribute('aria-hidden','true');
+  art.append(e('span','✦','slotFallback116'),im);face.append(art,number,name);wrap.append(face);
+  return {wrap,im,number,name,n:0,src:''};
+ }
+ function paintCell(c,n,symbols){
+  const card=symbols[n-1],src=card?.image||'';
+  if(src!==c.src){c.src=src;if(src){c.im.src=src;c.im.hidden=false}else{c.im.removeAttribute('src');c.im.hidden=true}}
+  const title=card?displayName77(card):'カードなし';
+  if(c.number.textContent!==String(n))c.number.textContent=String(n);
+  if(c.name.textContent!==title)c.name.textContent=title;
+  c.im.alt=title;c.n=n;c.wrap.setAttribute('aria-label','数字 '+n+'：'+title);
+ }
+ function drawColumn(ref,col,nums,symbols){
+  nums.forEach((n,row)=>paintCell(ref.reels[col].cells[row],n,symbols));
+  ref.reels[col].digits=nums.slice();
+ }
+ function resetBoard(ref){
+  ref.lines.replaceChildren();
+  ref.winning.replaceChildren();
+  ref.reels.forEach(r=>r.cells.forEach(c=>c.wrap.classList.remove('slotWinning117','slotJackpot117')));
+ }
+ function paintWins(ref,wins){
+  const ns='http://www.w3.org/2000/svg';
+  for(const win of wins){
+   const points=win.cells.map(([r,c])=>[50+c*100,50+r*100]);
+   const line=document.createElementNS(ns,'polyline');line.setAttribute('points',points.map(p=>p.join(',')).join(' '));line.setAttribute('class','slotPayline117'+(win.role==='jackpot'?' jackpot':''));
+   ref.lines.append(line);
+   for(const [r,c] of win.cells){const wrap=ref.reels[c].cells[r].wrap;wrap.classList.add('slotWinning117');if(win.role==='jackpot')wrap.classList.add('slotJackpot117')}
+   const row=e('div','','slotHitRow117'+(win.role==='jackpot'?' jackpot':''));
+   row.append(e('strong',win.name),e('span',win.digits.join('・')),e('b',Slot116.roles[win.role].name));ref.winning.append(row)
+  }
+ }
+ function show(){
+  stop();
+  const hero=e('header','','slotHero116');hero.append(e('small','✦ ENCHANTED CARD SLOTS ✦'),e('h2','🎰 魔法のスロット'),e('p','3×3のカードで5ラインの役を揃えよう！'));
+  const stage=e('section','','slotCabinet116'),board=e('div','','slotBoard117'),reelsBox=e('div','','slotReels116'),reels=[];
+  for(let c=0;c<3;c++){const wrap=e('div','','slotReel116'),cells=[];wrap.setAttribute('aria-label','リール '+(c+1));for(let r=0;r<3;r++){const x=cell(r,c);wrap.append(x.wrap);cells.push(x)}reelsBox.append(wrap);reels.push({wrap,cells,digits:[c+1,c+4,c+7]})}
+  const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');lines.setAttribute('viewBox','0 0 300 300');lines.setAttribute('preserveAspectRatio','none');lines.setAttribute('class','slotLineOverlay117');lines.setAttribute('aria-hidden','true');
+  board.append(reelsBox,lines);
+  const result=e('div','スピンを押してスタート！','slotResult116');result.setAttribute('role','status');result.setAttribute('aria-live','polite');
+  const winning=e('div','','slotWinningList117');
+  const go=button('✦ スピン（無料） ✦',start,'slotSpin116');
+  const back=button('戻る',()=>d.close(),'slotBack116');
+  stage.append(e('div','✦　5ライン有効・無料　✦','slotMarquee116'),board,result,winning,go);
+  const rules=e('details','','slotRules116');rules.open=true;rules.append(e('summary','役一覧・1ラインあたりの確率'));
+  const list=e('div','','slotRoleList116');
+  for(const [k,x] of Object.entries(Slot116.roles)){
+   const row=e('div','','slotRole116 '+k);
+   row.append(e('strong',x.name),e('span',x.desc),e('small',(x.count/729*100).toFixed(2)+'%'));list.append(row)
+  }
+  rules.append(list,e('p','有効ライン：中段・上段・下段・右下がり・右上がり。複数ラインの当たりも全て表示します。確率は1ラインあたりで、5ライン全体の当たり確率とは異なります。'));
+  const note=e('p','数字はスロット専用。カードが9枚未満の場合は一部画像を共用します。現在は無料で5ライン有効。将来のコイン設定は1・2・3枚に応じて1・3・5ラインを有効化できる設計です。現時点ではコイン・BP・景品の増減はありません。','slotHint116');
+  refs={stage,reels,result,go,lines,winning};
+  d.replaceChildren(hero,back,stage,rules,note);
+  const g=Slot116.groups(owned()),has=g.every(a=>a.length),symbols=has?g.map(a=>a[0]):Array(9).fill(null);
+  reels.forEach((r,c)=>drawColumn(refs,c,r.digits,symbols));
+  if(!has){go.disabled=true;result.textContent='保有カードを入手すると遊べます。'}
+  d.scrollTop=0;
+ }
+ function start(){
+  if(running||!d.open)return;
+  let draw;
+  try{draw=Slot116.spin(owned(),Math.random,FREE_TIER)}catch(err){refs.result.textContent=err.message;return}
+  const u=refs,token=++generation;
+  running=true;u.go.disabled=true;u.result.className='slotResult116';u.result.textContent='抽選中…';u.stage.classList.remove('isWin','isJackpot');resetBoard(u);
+  const stops=[12,19,26],reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  u.reels.forEach((r,c)=>{drawColumn(u,c,r.digits,draw.symbols);r.wrap.classList.remove('landed');r.wrap.classList.add('spinning')});
+  let tick=0;
+  const advance=()=>{
+   if(!running||token!==generation||!d.open)return;
+   tick++;
+   for(const [c,r] of u.reels.entries()){
+    if(tick>stops[c])continue;
+    // Real rolling sequence: down one cell per tick; final bottom/middle/top enter
+    // in the last three ticks, so each column reaches its pre-drawn outcome naturally.
+    const remain=stops[c]-tick;
+    const incoming=remain<3?draw.grid[remain][c]:(tick*(c+1)+c)%9+1;
+    drawColumn(u,c,[incoming,r.digits[0],r.digits[1]],draw.symbols);
+    if(tick===stops[c]){r.wrap.classList.remove('spinning');r.wrap.classList.add('landed')}
+   }
+   if(tick>=stops[2]){
+    running=false;u.go.disabled=false;
+    const wins=draw.wins,jackpot=wins.some(x=>x.role==='jackpot');
+    u.result.textContent=!wins.length?'役なし':jackpot?'✦ 大当たり！ 777 ／ '+wins.length+'ライン当選 ✦':'✦ '+wins.length+'ライン当選！ ✦';
+    u.result.classList.toggle('hit',wins.length>0);u.stage.classList.toggle('isWin',wins.length>0);u.stage.classList.toggle('isJackpot',jackpot);
+    paintWins(u,wins);return
+   }
+   timer=setTimeout(advance,reduced?8:85)
+  };
+  timer=setTimeout(advance,reduced?8:85);
+ }
+ return {dialog:d,open(){if(d.open)return;show();d.showModal()}};
+}
+
+</script>
 <script id="race-ui114">
 (()=>{
  'use strict';
@@ -5579,6 +5739,7 @@ const Race114=(()=>{
  const d=el('dialog');d.id='race114';d.setAttribute('aria-label','召喚獣グランプリ');document.body.append(d);
  const casino=el('dialog');casino.id='casino115';casino.setAttribute('aria-label','カジノ');document.body.append(casino);
  let casinoReturn=false;
+ const slot=createSlot116(()=>openCasino115());
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -5712,14 +5873,18 @@ const Race114=(()=>{
   const info=el('div','','casinoActivityInfo115');
   info.append(el('strong',title),el('small',desc));card.append(info,el('span',launch?'遊ぶ ›':'準備中','casinoStatus115'));return card;
  }
+ function openSlot116(){
+  if(!casino.open||slot.dialog.open)return;casino.close();
+  try{slot.open()}catch(e){openCasino115()}
+ }
  function openCasino115(){
-  if(casino.open||d.open)return;
+  if(casino.open||d.open||slot.dialog.open)return;
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
-  list.append(lobbyActivity115('🎰','魔法のスロット','今後追加予定',null),lobbyActivity115('🃏','ブラックジャック','今後追加予定',null));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','現在は召喚獣グランプリを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','今後追加予定',null));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','現在は召喚獣グランプリと魔法のスロットを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
@@ -5747,4 +5912,71 @@ const Race114=(()=>{
 #casino115 .casinoActivity115.soon{opacity:.72;background:#1c283a;min-height:78px}#casino115 .soon .casinoStatus115{background:#36475d;color:#e0e7ef;border-color:#8592a3}
 #casino115 .casinoHint115{color:#e0d9c9;font-size:12px;line-height:1.5;margin:12px 2px}
 #casino115 .casinoBack115{margin:8px 0;min-height:44px;width:100%;touch-action:manipulation}
+</style>
+
+<style id="slot-style116">
+#slot116{box-sizing:border-box;width:min(95vw,680px);max-height:91dvh;overflow:auto;color:#fff3da;background:radial-gradient(ellipse at top,#50346e,#18283a 47%,#201830);border:2px solid #ecc56e;border-radius:18px;padding:12px;box-shadow:0 0 38px #d7a2f263}
+#slot116::backdrop{background:#090613df}
+#slot116 .slotHero116{text-align:center;background:linear-gradient(145deg,#5d346f,#172d45 58%,#653e43);border:1px solid #e8c36d;border-radius:12px;padding:13px 5px}
+#slot116 .slotHero116 h2{font-size:clamp(23px,6vw,33px);color:#ffe0a0;margin:6px 0;text-shadow:0 0 13px #ffcb7b66}#slot116 .slotHero116 small{font-size:10px;letter-spacing:.15em;color:#e9c98b}
+#slot116 .slotHero116 p{margin:5px 0;font-size:12px;color:#e9e2f5}
+#slot116 .slotBack116{margin:7px 0;min-height:44px;width:100%}
+#slot116 .slotCabinet116{padding:10px;border:2px solid #dbb05b;border-radius:15px;background:radial-gradient(ellipse at top,#9e6a5866,transparent 60%),linear-gradient(140deg,#452447,#272e4a,#572b43);box-shadow:inset 0 0 0 4px #f6d47a25,0 0 23px #e0af6950;transition:box-shadow .35s,border-color .35s}
+#slot116 .slotCabinet116.isWin{box-shadow:0 0 20px #f3ce657f,inset 0 0 13px #f9d98650;border-color:#ffea94}
+#slot116 .slotCabinet116.isJackpot{box-shadow:0 0 34px #ffd85d,inset 0 0 20px #ffdf8190;border-color:#fff1b6}
+#slot116 .slotMarquee116{text-align:center;color:#ffdb8b;font-weight:900;letter-spacing:.2em;padding:6px 0 10px;font-size:14px}
+#slot116 .slotReels116{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#slot116 .slotReel116{min-width:0;height:clamp(124px,36vw,206px);position:relative;border:2px solid #ae8b54;border-radius:9px;background:#101c2c;overflow:hidden;box-shadow:inset 0 0 12px #0009}
+#slot116 .slotReel116.landed{border-color:#ffdf80;box-shadow:0 0 10px #f5ce637b}
+#slot116 .slotFace116{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+#slot116 .slotFace116[hidden]{display:none!important}
+#slot116 .slotArt116{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#6e6995,#18253e);overflow:hidden}
+#slot116 .slotArt116 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#slot116 .slotFallback116{font-size:35px;color:#e8c87e;text-shadow:0 0 13px #fbdb89}
+#slot116 .slotFace116:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0b1633 0,transparent 45%,#080811c9 100%);pointer-events:none}
+#slot116 .slotNumber116{position:absolute;z-index:2;top:5%;left:50%;transform:translateX(-50%);font-size:clamp(42px,12vw,79px);line-height:1;font-weight:1000;color:#fff4ce;letter-spacing:-.05em;-webkit-text-stroke:1px #6b441e;text-shadow:0 3px 0 #39240b,0 0 13px #000,0 0 6px #ffe28f}
+#slot116 .slotName116{z-index:2;padding:4px 3px;width:100%;text-align:center;color:#fff1c5;font-size:clamp(10px,2.65vw,14px);font-weight:800;text-shadow:0 2px 3px black;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+#slot116 .spinning .slotArt116{filter:blur(1px);transform:scale(1.04)}#slot116 .spinning .slotNumber116{opacity:.85}
+#slot116 .slotDigits116{text-align:center;margin:10px 0 6px;color:#ffe0a3;font-size:clamp(20px,7vw,34px);font-weight:900;letter-spacing:.08em}
+#slot116 .slotResult116{min-height:43px;text-align:center;display:grid;place-items:center;font-size:clamp(13px,3.8vw,19px);font-weight:800;color:#f5e8d3;background:#1c243a;border-radius:8px;border:1px solid #b38c64;padding:5px}
+#slot116 .slotResult116.hit{color:#ffe49c;background:#51402c;border-color:#ffe3a0}
+#slot116 .slotSpin116{min-height:55px;width:100%;margin:10px 0 0;color:#342008!important;background:linear-gradient(115deg,#b5802e,#ffeab0,#b77c25)!important;border:1px solid #fff0ac!important;border-radius:12px!important;font-size:20px;font-weight:900;box-shadow:0 0 12px #edc66c99}
+#slot116 .slotSpin116:disabled{opacity:.58}
+#slot116 .slotRules116{margin:12px 0;background:#1c2940;border:1px solid #a89168;border-radius:9px;padding:8px;color:#f0e5d1}
+#slot116 .slotRules116 summary{cursor:pointer;font-weight:800;color:#ffe0a2;min-height:30px}
+#slot116 .slotRules116 p,#slot116 .slotHint116{font-size:11px;color:#dcd7de;line-height:1.5;margin:7px 0}
+#slot116 .slotRoleList116{display:grid;gap:4px}
+#slot116 .slotRole116{display:grid;grid-template-columns:minmax(80px,1fr) minmax(80px,1.2fr) auto;align-items:center;gap:5px;padding:6px 5px;border-radius:6px;background:#26374c;font-size:11px}
+#slot116 .slotRole116 strong{color:#ffe2a8;font-size:12px}#slot116 .slotRole116 small{text-align:right;font-variant-numeric:tabular-nums;font-size:11px}#slot116 .slotRole116.jackpot{border:1px solid #dfbc65;background:#4b372a}
+@media(max-width:370px){#slot116{padding:8px}#slot116 .slotCabinet116{padding:6px}#slot116 .slotReels116{gap:4px}#slot116 .slotRole116{grid-template-columns:1fr 1fr auto}}
+@media(prefers-reduced-motion:reduce){#slot116 .slotCabinet116{transition:none}}
+
+</style>
+
+<style id="slot-style117">
+/* Stage 117: three vertical reels, each showing three owned card images. */
+#slot116 .slotBoard117{position:relative;overflow:hidden;border:1px solid #c6a76c;background:#151825;border-radius:9px}
+#slot116 .slotReels116{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px}
+#slot116 .slotReel116{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;height:auto;border:0;border-radius:5px;overflow:visible;background:transparent;box-shadow:none}
+#slot116 .slotReel116.landed{box-shadow:none}
+#slot116 .slotCell117{position:relative;min-width:0;height:clamp(74px,22vw,142px);border:2px solid #ac8b58;border-radius:6px;background:#152134;overflow:hidden;box-sizing:border-box;transition:border-color .18s,box-shadow .25s}
+#slot116 .slotFace116{display:flex!important}
+#slot116 .slotArt116 img[hidden]{display:none!important}
+#slot116 .slotNumber116{font-size:clamp(32px,10vw,61px);top:3%;z-index:3}
+#slot116 .slotName116{font-size:clamp(8px,2.2vw,12px);padding:2px}
+#slot116 .slotReel116.spinning .slotCell117 .slotArt116{filter:blur(.8px)}
+#slot116 .slotReel116.landed .slotCell117{border-color:#cfb174}
+#slot116 .slotCell117.slotWinning117{border-color:#ffe67e;box-shadow:inset 0 0 13px #fff0a777,0 0 11px #ffe06c}
+#slot116 .slotCell117.slotJackpot117{border-color:#fff7c3;box-shadow:inset 0 0 12px #fff0a8a0,0 0 14px #ffd954}
+#slot116 .slotLineOverlay117{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+#slot116 .slotPayline117{fill:none;stroke:#ffe25f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #e5aa31) drop-shadow(0 0 4px #ffdf68);opacity:.93}
+#slot116 .slotPayline117.jackpot{stroke:#fff9c8;stroke-width:5;filter:drop-shadow(0 0 4px #ffde40) drop-shadow(0 0 5px #fff398)}
+#slot116 .slotResult116{margin-top:8px}
+#slot116 .slotWinningList117{display:grid;gap:4px;margin-top:6px}
+#slot116 .slotWinningList117:empty{display:none}
+#slot116 .slotHitRow117{display:grid;grid-template-columns:minmax(68px,1fr) auto minmax(70px,1.15fr);align-items:center;gap:5px;border:1px solid #d3ae62;padding:6px;border-radius:7px;background:#493b2d;color:#ffedc2;font-size:12px}
+#slot116 .slotHitRow117 span{font-variant-numeric:tabular-nums;font-weight:800;color:#ffe7a5;white-space:nowrap}
+#slot116 .slotHitRow117 b{text-align:right;font-size:11px}#slot116 .slotHitRow117.jackpot{background:#66502d;border-color:#fff3a0}
+@media(max-width:370px){#slot116 .slotReels116{gap:2px;padding:2px}#slot116 .slotReel116{gap:2px}#slot116 .slotHitRow117{font-size:10px}}
+
 </style>
