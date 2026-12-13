@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=119, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=120, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3906,7 +3906,8 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
-    block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし']))
+    block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
+    block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -5880,6 +5881,201 @@ function createBlackjack119(onBack){
 }
 
 </script>
+<script id="fortress-core120">
+// Stage 120 – original arcade physics challenge. No bets, wallet, or prizes.
+const Fortress120=(()=>{
+ const W=360,H=384,R=7,dt=1/120,TAU=Math.PI*2;
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ const rand=(rng,a,b)=>a+(b-a)*rng();
+ const pins=Array.from({length:7},(_,r)=>Array.from({length:r%2?7:8},(_,i)=>({x:43+i*39+(r%2?19.5:0),y:76+r*29,r:4.8}))).flat();
+ const gates={left:105,right:255};
+ const configs={2:{name:'星環の回廊',radius:128,inner:57,gates:[0,TAU/3,TAU*2/3],width:.46,speed:.66,time:[5.0,6.1]},3:{name:'竜紋の封印',radius:132,inner:43,gates:[0,Math.PI],width:.43,speed:-.99,time:[5.6,7.0]}};
+ const names=['','鋼鉄の迷路','星環の回廊','竜紋の封印'];
+ function start(aim=50,rng=Math.random){
+  return {stage:1,phase:'play',t:0,total:0,passed:0,aim:clamp(Number(aim)||0,0,100),ball:{x:48+clamp(Number(aim)||0,0,100)*2.64,y:36,vx:rand(rng,-34,34),vy:20},ring:null,events:[],rng};
+ }
+ function event(s,text){s.events.push({stage:s.stage,text})}
+ function enterRing(s,stage){
+  const c=configs[stage],rng=s.rng;
+  s.stage=stage;s.phase='play';s.t=0;
+  s.ring={a:Math.atan2(s.ball.y-192,s.ball.x-180),r:c.radius,angle:rand(rng,0,TAU),duration:rand(rng,...c.time),spin:c.speed,va:rand(rng,1.9,2.6),hit:false};
+  ringBall(s);
+  event(s,'第'+stage+'関門');
+ }
+ function ringBall(s){
+  const a=s.ring;
+  s.ball.x=180+Math.cos(a.a)*a.r;s.ball.y=190+Math.sin(a.a)*a.r;
+ }
+ const diff=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+ function resolve(s,pass){
+  if(pass){s.passed=s.stage;if(s.stage===3){s.phase='win';event(s,'三重の封印を解放！');return}s.phase='pass';s.t=0;event(s,'関門突破！')}
+  else{s.phase='fail';event(s,'第'+s.stage+'関門で終了')}
+ }
+ function pinStep(s){
+  const b=s.ball;
+  b.vy=Math.min(280,b.vy+410*dt);b.vx*=.999;
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  const L=26+R,U=334-R;
+  if(b.x<L){b.x=L;b.vx=Math.abs(b.vx)*.82}if(b.x>U){b.x=U;b.vx=-Math.abs(b.vx)*.82}
+  for(const p of pins){
+   const dx=b.x-p.x,dy=b.y-p.y,dist=Math.hypot(dx,dy),min=R+p.r;
+   if(dist<min){
+    const nx=dist>1e-5?dx/dist:1,ny=dist>1e-5?dy/dist:0;
+    b.x=p.x+nx*(min+.08);b.y=p.y+ny*(min+.08);
+    const vn=b.vx*nx+b.vy*ny;
+    if(vn<0){b.vx-=(1+.68)*vn*nx;b.vy-=(1+.68)*vn*ny;b.vx=clamp(b.vx+rand(s.rng,-12,12),-210,210)}
+    if(Math.abs(b.vx)<12&&b.y<p.y&&Math.abs(nx)<.18)b.vx+=s.rng()<.5?-22:22;
+   }
+  }
+  // Resolve wall overlap again after a pin pushes the ball toward an edge.
+  if(b.x<L){b.x=L;b.vx=Math.abs(b.vx)*.82}if(b.x>U){b.x=U;b.vx=-Math.abs(b.vx)*.82}
+  if(b.y>=313){b.y=313;resolve(s,b.x>=gates.left&&b.x<=gates.right)}
+  else if(s.t>12){resolve(s,false)}
+ }
+ function ringStep(s){
+  const c=configs[s.stage],r=s.ring,p=clamp(s.t/r.duration,0,1);
+  r.angle+=r.spin*dt;
+  r.a+=r.va*(1-.49*p)*dt;
+  r.r=c.radius-(c.radius-c.inner)*Math.pow(p,1.45);
+  ringBall(s);
+  if(p>=1){
+   r.hit=c.gates.some(a=>diff(r.a,r.angle+a)<=c.width);
+   resolve(s,r.hit);
+  }
+ }
+ function step(s){
+  if(s.phase==='win'||s.phase==='fail')return s;
+  s.total+=dt;s.t+=dt;
+  if(s.phase==='pass'){if(s.t>=1.1)enterRing(s,s.stage+1);return s}
+  if(s.stage===1)pinStep(s);else ringStep(s);
+  return s
+ }
+ return {W,H,R,dt,TAU,pins,gates,configs,names,start,step,diff};
+})();
+
+</script>
+<script id="fortress-ui120">
+function createFortress120(onBack){
+ 'use strict';
+ const e=(tag,text='',cls='')=>node(tag,text,cls),d=e('dialog');d.id='fortress120';d.setAttribute('aria-label','魔導要塞 三重の試練');document.body.append(d);
+ const button=(t,f,c='')=>{const b=btn(t,f);b.type='button';if(c)b.className=c;return b};
+ const F=Fortress120,W=F.W,H=F.H;
+ let refs=null,game=null,busy=false,frame=0,epoch=0,last=0,acc=0,clock=0,trail=[],particles=[],processed=0,finishedAt=null,aim=50;
+ const mutedMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fx=name=>{try{if(typeof sound==='function')sound(name,true)}catch(_){}};
+ function stop(){epoch++;cancelAnimationFrame(frame);busy=false;game=null;trail=[];particles=[];}
+ d.addEventListener('close',()=>{stop();onBack()});
+ function show(){
+  stop();
+  const header=e('header','','fortHero120');header.append(e('small','✦ CROWN JEWEL OF THE KINGDOM ✦'),e('h2','魔導要塞'),e('p','― 三重の試練 ―'));
+  const back=button('戻る',()=>d.close(),'fortBack120');
+  const chips=e('div','','fortChips120'),steps=F.names.slice(1).map((name,i)=>{const c=e('div','','fortChip120');c.append(e('small','第'+(i+1)+'関門'),e('strong',name));chips.append(c);return c});
+  const board=e('section','','fortBoard120'),canvas=e('canvas');canvas.width=W*2;canvas.height=H*2;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','魔導要塞の試練盤。進行状況は下の表示でも確認できます。');
+  const cap=e('div','魔力球を放て！','fortCaption120');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
+  const meter=e('div','','fortMeter120'),label=e('label','発射位置：中央'),slider=e('input');slider.type='range';slider.min='0';slider.max='100';slider.step='5';slider.value=String(aim);slider.setAttribute('aria-label','発射位置');
+  slider.oninput=()=>{if(busy)return;aim=Number(slider.value);label.textContent='発射位置：'+(aim<40?'左寄り':aim>60?'右寄り':'中央');render()};
+  meter.append(label,slider);
+  const launch=button('✦ 魔力球を発射！ ✦',start,'fortLaunch120'),hint=e('p','発射位置を選んで魔力球を放ち、3つの関門を突破しよう。緑や金の光る部分が突破口。無料プレイ・景品やコインの増減はありません。','fortHint120');
+  board.append(canvas,cap);refs={canvas,ctx:canvas.getContext('2d'),steps,cap,slider,launch};
+  d.replaceChildren(header,back,chips,board,meter,launch,hint);
+  d.scrollTop=0;
+  updateChips();render()
+ }
+ function updateChips(){
+  const s=game;refs.steps.forEach((c,i)=>{const n=i+1;c.classList.toggle('cleared',!!s&&n<=s.passed);c.classList.toggle('active',!s?n===1:n===s.stage&&s.phase!=='win'&&s.phase!=='fail');c.classList.toggle('failed',!!s&&n===s.stage&&s.phase==='fail')});
+ }
+ function start(){
+  if(busy||!d.open)return;
+  game=F.start(aim);busy=true;trail=[];particles=[];processed=0;finishedAt=null;acc=0;last=performance.now();clock=0;refs.slider.disabled=true;refs.launch.disabled=true;refs.launch.textContent='試練に挑戦中…';
+  refs.cap.textContent='第1関門：鋼鉄の迷路';refs.cap.className='fortCaption120';updateChips();fx('bossGather83');
+  const token=++epoch;
+  const tick=now=>{
+   if(token!==epoch||!d.open||!game)return;
+   const elapsed=Math.max(0,Math.min(.12,(now-last)/1000));last=now;clock+=elapsed;acc+=elapsed;
+   let n=0;while(acc>=F.dt&&n++<20){F.step(game);acc-=F.dt;}
+   while(processed<game.events.length){const ev=game.events[processed++];onEvent(ev)}
+   if(game.phase==='play'){const b=game.ball;trail.push({x:b.x,y:b.y});if(trail.length>(mutedMotion()?8:22))trail.shift()}
+   for(const p of particles){p.x+=p.vx*elapsed;p.y+=p.vy*elapsed;p.vy+=45*elapsed;p.life-=elapsed;}
+   particles=particles.filter(p=>p.life>0);
+   render();
+   if(game.phase==='win'||game.phase==='fail'){
+    if(finishedAt===null){finishedAt=clock;busy=false;refs.slider.disabled=false;refs.launch.disabled=false;refs.launch.textContent='もう一度挑戦（無料）';updateChips();}
+    if(clock-finishedAt>2.1){render();return}
+   }
+   frame=requestAnimationFrame(tick)
+  };frame=requestAnimationFrame(tick)
+ }
+ function onEvent(ev){
+  trail=[];
+  if(ev.text==='関門突破！'){refs.cap.textContent='✦ 第'+ev.stage+'関門突破！ ✦';refs.cap.className='fortCaption120 pass';burst(180,190,70);fx('bossBurst83')}
+  else if(ev.text==='三重の封印を解放！'){refs.cap.textContent='✦ 完全攻略！ 魔導要塞を解放した！ ✦';refs.cap.className='fortCaption120 win';burst(180,190,145);fx('bossReveal83')}
+  else if(ev.text.includes('終了')){refs.cap.textContent=ev.text+' ／ 再挑戦できます';refs.cap.className='fortCaption120 fail';burst(game.ball.x,game.ball.y,16)}
+  else {refs.cap.textContent='第'+game.stage+'関門：'+F.names[game.stage];refs.cap.className='fortCaption120';fx('bossGather83')}
+  updateChips()
+ }
+ function burst(x,y,n){
+  if(mutedMotion())n=Math.min(n,16);
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=35+Math.random()*160;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.55+Math.random()*1.4,max:2,color:['#fff5c0','#ffd46a','#9de7ff','#e7aaff','#ffffff'][i%5],r:1+Math.random()*3})}
+ }
+ function render(){
+  if(!refs?.ctx)return;
+  const c=refs.ctx,s=game,stage=s?.stage||1,time=clock||0;
+  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+  const bg=c.createRadialGradient(180,140,12,180,190,260);bg.addColorStop(0,stage===3?'#37204f':stage===2?'#143d57':'#233f4c');bg.addColorStop(.6,'#111e33');bg.addColorStop(1,'#080a19');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // Original animated constellation field, enclosed by a double gold frame.
+  for(let i=0;i<38;i++){const x=(i*79+17)%W,y=(i*113+29)%H;c.globalAlpha=.23+.19*Math.sin(time*1.8+i);c.fillStyle=i%4?'#b5d9f2':'#ffdf8d';c.beginPath();c.arc(x,y,i%5===0?1.8:1,0,F.TAU);c.fill()}c.globalAlpha=1;
+  c.strokeStyle='#d4ab61';c.lineWidth=2;c.strokeRect(8,8,344,368);c.strokeStyle='#8e7352';c.lineWidth=.7;c.strokeRect(13,13,334,358);
+  if(stage===1)drawPins(c,s);else drawRing(c,s,stage,time);
+  if(s){
+   for(let i=0;i<trail.length;i++){const p=trail[i];c.globalAlpha=(i+1)/trail.length*.58;c.fillStyle=stage===3?'#e3b5ff':'#fff2a5';c.beginPath();c.arc(p.x,p.y,2+(i/trail.length)*4,0,F.TAU);c.fill()}
+   c.globalAlpha=1;drawBall(c,s.ball.x,s.ball.y)
+  }else{drawBall(c,48+aim*2.64,36)}
+  for(const p of particles){c.globalAlpha=Math.min(1,p.life);c.fillStyle=p.color;c.beginPath();c.arc(p.x,p.y,p.r,0,F.TAU);c.fill()}c.globalAlpha=1;
+  if(s&&s.phase!=='play'){
+   c.fillStyle=s.phase==='fail'?'#1011228c':'#271c3066';c.fillRect(16,146,328,84);
+   c.textAlign='center';c.font='900 26px sans-serif';c.fillStyle=s.phase==='fail'?'#dfc9cb':'#fff0a0';c.shadowColor=s.phase==='fail'?'#101020':'#ffbd42';c.shadowBlur=s.phase==='fail'?2:16;const t=s.phase==='win'?'完全攻略！':s.phase==='pass'?'関門突破！':'試練終了';c.fillText(t,180,194);c.shadowBlur=0;c.font='700 12px sans-serif';c.fillStyle='#fff1d1';c.fillText(s.phase==='win'?'✦ THE FORTRESS IS OPEN ✦':s.phase==='pass'?'✦ NEXT TRIAL ✦':'RETRY AVAILABLE',180,215)
+  }
+ }
+ function drawBall(c,x,y){
+  const g=c.createRadialGradient(x-2,y-3,1,x,y,9);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#fff2a5');g.addColorStop(1,'#aa6d19');c.shadowColor='#ffd85c';c.shadowBlur=16;c.fillStyle=g;c.beginPath();c.arc(x,y,7,0,F.TAU);c.fill();c.shadowBlur=0;c.strokeStyle='#fff4bb';c.lineWidth=1;c.stroke()
+ }
+ function drawPins(c,s){
+  c.textAlign='center';c.font='800 11px sans-serif';c.fillStyle='#f8df9a';c.fillText('✦ STEEL LABYRINTH ✦',180,23);
+  c.fillStyle='#233f49';c.fillRect(25,55,310,249);c.strokeStyle='#9e865b';c.lineWidth=1;c.strokeRect(25,55,310,249);
+  for(const p of F.pins){const g=c.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,6);g.addColorStop(0,'#f9deb1');g.addColorStop(.6,'#b58f59');g.addColorStop(1,'#594d3e');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r,0,F.TAU);c.fill()}
+  c.fillStyle='#5b3946';c.fillRect(26,307,F.gates.left-26,36);c.fillRect(F.gates.right,307,334-F.gates.right,36);
+  const gate=c.createLinearGradient(0,306,0,346);gate.addColorStop(0,'#f3e7a6');gate.addColorStop(.3,'#4ba982');gate.addColorStop(1,'#1d5e59');c.fillStyle=gate;c.shadowColor='#8dfbc0';c.shadowBlur=10;c.fillRect(F.gates.left,307,F.gates.right-F.gates.left,36);c.shadowBlur=0;
+  c.font='900 15px sans-serif';c.fillStyle='#f7ffdc';c.textAlign='center';c.fillText('突破口',180,330);c.fillStyle='#d2a0a8';c.font='10px sans-serif';c.fillText('終了',65,330);c.fillText('終了',295,330);
+  c.strokeStyle='#f6d580';c.beginPath();c.moveTo(48,46);c.lineTo(312,46);c.stroke();
+  if(!s){c.fillStyle='#fce8b2';c.font='11px sans-serif';c.fillText('発射位置を選択',180,360)}
+ }
+ function drawRing(c,s,stage,time){
+  const conf=F.configs[stage],r=s.ring,outer=conf.radius,inner=conf.inner;
+  const x=180,y=190,p=stage===3?'#e5a2ff':'#9ae7fd',base=stage===3?'#4a294e':'#16445d';
+  c.textAlign='center';c.font='900 12px sans-serif';c.fillStyle='#f8df9a';c.fillText(stage===3?'✦ DRAGON SEAL ✦':'✦ ASTRAL CORRIDOR ✦',180,26);
+  c.save();c.translate(x,y);
+  if(stage===3){
+   // A pair of wing-shaped energy crests, distinct from the rotating disk itself.
+   c.fillStyle='#824ba85c';c.strokeStyle='#c386e7';c.lineWidth=1.5;
+   for(const mirror of [-1,1]){c.save();c.scale(mirror,1);c.beginPath();c.moveTo(22,-65);c.quadraticCurveTo(87,-155,151,-112);c.quadraticCurveTo(103,-90,116,-29);c.lineTo(77,-54);c.lineTo(62,-10);c.closePath();c.fill();c.stroke();c.restore()}
+  }
+  for(let i=0;i<5;i++){c.strokeStyle=i%2?'#b78b55':p;c.globalAlpha=.42;c.lineWidth=1;c.beginPath();c.arc(0,0,outer+8+i*4,0,F.TAU);c.stroke()}c.globalAlpha=1;
+  const grad=c.createRadialGradient(0,0,inner,0,0,outer);grad.addColorStop(0,'#11132c');grad.addColorStop(.5,base);grad.addColorStop(1,'#111424');c.fillStyle=grad;c.beginPath();c.arc(0,0,outer,0,F.TAU);c.fill();
+  c.strokeStyle='#a9a0ad';c.lineWidth=2;c.beginPath();c.arc(0,0,outer,0,F.TAU);c.stroke();
+  c.rotate(r.angle);
+  for(let i=0;i<24;i++){c.rotate(F.TAU/24);c.strokeStyle=p;c.globalAlpha=.6;c.lineWidth=i%3===0?2:1;c.beginPath();c.moveTo(outer-8,0);c.lineTo(outer-22,0);c.stroke();c.globalAlpha=1}
+  c.strokeStyle='#816f93';c.lineWidth=2;c.beginPath();c.arc(0,0,inner,0,F.TAU);c.stroke();
+  for(const a of conf.gates){c.beginPath();c.moveTo(0,0);c.arc(0,0,inner+9,a-conf.width,a+conf.width);c.closePath();c.fillStyle=stage===3?'#be8d3999':'#4cae8499';c.fill();c.lineWidth=4;c.strokeStyle=stage===3?'#ffdf75':'#99ffd0';c.shadowColor=c.strokeStyle;c.shadowBlur=10;c.beginPath();c.arc(0,0,inner,a-conf.width,a+conf.width);c.stroke();c.shadowBlur=0}
+  c.rotate(-r.angle);c.strokeStyle=p;c.globalAlpha=.25;c.lineWidth=1;c.beginPath();c.arc(0,0,s.ring.r,0,F.TAU);c.stroke();c.globalAlpha=1;
+  c.fillStyle='#0d1326';c.beginPath();c.arc(0,0,inner-12,0,F.TAU);c.fill();c.strokeStyle='#e2c487';c.lineWidth=1;c.stroke();
+  c.fillStyle='#ffdf90';c.font='900 23px sans-serif';c.fillText(stage===3?'竜':'✦',0,8);c.restore();
+  c.fillStyle='#c5d8e1';c.font='11px sans-serif';c.fillText('光る突破口と魔力球の軌道に注目！',180,354);
+  c.fillStyle='#28384c';c.fillRect(33,364,294,5);c.fillStyle=stage===3?'#e7bdff':'#9ff5dd';c.fillRect(33,364,294*Math.min(1,s.t/r.duration),5)
+ }
+ return {dialog:d,open(){if(d.open)return;show();d.showModal()}};
+}
+
+</script>
 <script id="race-ui114">
 (()=>{
  'use strict';
@@ -5890,6 +6086,7 @@ function createBlackjack119(onBack){
  let casinoReturn=false;
  const slot=createSlot116(()=>openCasino115());
  const blackjack=createBlackjack119(()=>openCasino115());
+ const fortress=createFortress120(()=>openCasino115());
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -6031,14 +6228,19 @@ function createBlackjack119(onBack){
   if(!casino.open||blackjack.dialog.open)return;casino.close();
   try{blackjack.open()}catch(e){openCasino115()}
  }
+ function openFortress120(){
+  if(!casino.open||fortress.dialog.open)return;casino.close();
+  try{fortress.open()}catch(e){openCasino115()}
+ }
  function openCasino115(){
-  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open)return;
+  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open||fortress.dialog.open)return;
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
+  const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
@@ -6178,5 +6380,29 @@ function createBlackjack119(onBack){
 #bj119 .bjRules119 p{margin:6px 0}
 @media(max-width:370px){#bj119{padding:8px}#bj119 .bjTable119{padding:6px}#bj119 .bjCards119{gap:4px;min-height:85px}}
 @media(prefers-reduced-motion:reduce){#bj119 .bjCard119.dealing{animation:none}}
+
+</style>
+
+<style id="fortress-style120">
+#fortress120{box-sizing:border-box;width:min(96vw,640px);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at top,#493354,#172942 55%,#17192e);border:2px solid #f2ca75;border-radius:18px;padding:10px;color:#fff1d1;box-shadow:0 0 34px #efd08a88}
+#fortress120::backdrop{background:#050612e8}
+#fortress120 .fortHero120{text-align:center;border:1px solid #ebc777;background:radial-gradient(ellipse at top,#c39a6066,transparent 60%),linear-gradient(140deg,#563262,#203c51,#492838);border-radius:12px;padding:10px 5px}
+#fortress120 .fortHero120 small{font-size:9px;letter-spacing:.16em;color:#f9d58c}#fortress120 .fortHero120 h2{font-size:clamp(27px,8vw,40px);margin:4px 0;letter-spacing:.08em;color:#ffe3a4;text-shadow:0 0 15px #ffb858;font-weight:950}#fortress120 .fortHero120 p{font-size:14px;margin:2px;color:#ffeec4;letter-spacing:.11em}
+#fortress120 .fortBack120{min-height:44px;margin:6px 0;width:100%}
+#fortress120 .fortChips120{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}
+#fortress120 .fortChip120{display:grid;gap:3px;background:#243349;border:1px solid #7d8ca2;border-radius:6px;padding:6px 2px;text-align:center;font-size:10px}#fortress120 .fortChip120 strong{font-size:clamp(11px,3vw,15px);color:#d9dbe9}#fortress120 .fortChip120 small{color:#c2cbdc;font-size:10px}
+#fortress120 .fortChip120.active{border-color:#ffe0a0;background:#6a4f2c;box-shadow:0 0 11px #edc46c88}#fortress120 .fortChip120.active strong{color:#ffefc3}
+#fortress120 .fortChip120.cleared{border-color:#a1e4b3;background:#28533b}#fortress120 .fortChip120.cleared strong{color:#d0f8d3}#fortress120 .fortChip120.failed{background:#4d293d;border-color:#de9da6}
+#fortress120 .fortBoard120{margin:auto;background:linear-gradient(140deg,#6e4b39,#262d4b,#6b444a);border:2px solid #eac36e;border-radius:12px;padding:5px;box-shadow:inset 0 0 0 2px #ffdc7c26,0 0 16px #f6cf6c55}
+#fortress120 .fortBoard120 canvas{display:block;width:100%;height:auto;max-height:58dvh;aspect-ratio:360/384;object-fit:contain;border-radius:7px}
+#fortress120 .fortCaption120{display:grid;place-items:center;min-height:35px;margin:5px 1px 1px;background:#16243a;border:1px solid #bda16b;border-radius:7px;font-size:clamp(12px,3.8vw,17px);font-weight:800;color:#ffe8b3;text-align:center;padding:5px}
+#fortress120 .fortCaption120.pass,#fortress120 .fortCaption120.win{background:#544027;border-color:#ffe484;box-shadow:0 0 13px #ffd55f81}
+#fortress120 .fortCaption120.fail{background:#393142;border-color:#ad8ba0;color:#efdae3}
+#fortress120 .fortMeter120{display:grid;gap:4px;margin:8px 0;color:#f3dcaa;font-size:12px}#fortress120 .fortMeter120 input{width:100%;accent-color:#edbe66;min-height:30px;margin:0}
+#fortress120 .fortLaunch120{width:100%;min-height:53px;border:1px solid #ffefac!important;background:linear-gradient(115deg,#a66c2e,#fff0af,#b77c30)!important;color:#31200d!important;font-weight:950;font-size:19px;border-radius:10px;box-shadow:0 0 14px #edc56788}
+#fortress120 .fortLaunch120:disabled{opacity:.62;box-shadow:none}
+#fortress120 .fortHint120{font-size:11px;color:#dce0e8;line-height:1.5;margin:8px 0}
+#casino115 .casinoActivity115.fortFeature120{min-height:112px;background:radial-gradient(ellipse at 25% 0,#bb8fde55,transparent 65%),linear-gradient(125deg,#53336c,#19444c,#64402f);border:2px solid #ffdc82;box-shadow:0 0 23px #e5b66ea0,inset 0 0 0 3px #edca6629}
+#casino115 .fortFeature120 .casinoActivityInfo115 strong{color:#fff0b6;font-size:clamp(18px,5vw,24px)}#casino115 .fortFeature120 .casinoStatus115{background:linear-gradient(120deg,#ffed93,#d9a548)}
 
 </style>
