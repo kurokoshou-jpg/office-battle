@@ -2581,7 +2581,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=139, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=140, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -2664,6 +2664,22 @@ const sec=document.querySelectorAll('.ui33actions')[2];if(sec)sec.prepend(btn('�
 })();
 
 </script>
+<style id="gacha-battle140">
+.gc140{max-width:850px;margin:auto;color:#f1f5ff;padding-bottom:30px}
+.gc140 .gcHead140{position:sticky;top:-18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #ab8553;border-radius:14px;background:linear-gradient(120deg,#122747,#40254b);box-shadow:0 8px 25px #0008}
+.gc140 .gcHead140 small{color:#f2c778;font-size:11px;font-weight:900}.gc140 .gcHead140 h2{margin:3px 0;color:#fff0c5;font-size:clamp(20px,5vw,30px)}.gc140 .gcHead140 button{width:auto!important;white-space:nowrap}
+.gc140 .gcSync140{font-size:12px;color:#adc5e5;margin:8px 0 12px}
+.gc140 .gcAuto140{border:2px solid #d6b671;background:radial-gradient(ellipse at 70% 0,#54436a,#192a45 65%);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 0 20px #cf9e383d}
+.gc140 .gcAuto140 h3{color:#ffdfa1;margin:0 0 10px}.gc140 .gcAuto140 p{font-size:13px;line-height:1.5}
+.gc140 button.gcAutoBtn140,.gc140 button.gcStart140{width:100%!important;font-weight:900!important;font-size:clamp(16px,4.5vw,22px)!important;min-height:54px;background:linear-gradient(130deg,#f7d87a,#bc7b2e,#764742)!important;color:#fffbea!important;border:1px solid #ffe7a5!important;box-shadow:0 0 15px #e2b95f77!important;border-radius:12px!important}
+.gc140 button.gcStart140{background:linear-gradient(135deg,#307d61,#235647)!important;border-color:#a5efb5!important;box-shadow:0 0 14px #71e7a844!important}
+.gc140 .gcResult140:not(:empty){margin-top:13px;padding:12px;border:1px solid #7187a5;border-radius:12px;background:#0e1b2e99}
+.gc140 .gcCounts140{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gc140 .gcCounts140>div{background:#182d45;border:1px solid #52778c;border-radius:9px;text-align:center;padding:8px 3px;display:grid;gap:4px}.gc140 .gcCounts140 strong{font-size:clamp(15px,4vw,23px);color:#ffe1a3;font-variant-numeric:tabular-nums}.gc140 .gcCounts140 small{font-size:11px}
+.gc140 .gcCards140{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;padding:8px 0}.gc140 .gcCard140{border:1px solid #536886;border-radius:7px;padding:5px;overflow:hidden;display:grid;gap:4px;background:#1a2940;font-size:11px;overflow-wrap:anywhere}.gc140 .gcCard140 img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0c1526}.gc140 .gcCard140 small{color:#b4c9e8}
+.gc140 details{background:#17263b;border:1px solid #425b7a;border-radius:9px;padding:8px;margin:7px 0}.gc140 summary{cursor:pointer;font-weight:800;color:#d8e6ff}.gc140 details p{font-size:12px;margin:6px 0}
+.gc140 .gcDeck140{border:1px solid #527390;border-radius:12px;padding:12px;margin:8px 0;background:#151f34}.gc140 .gcDeck140.ok{border-color:#69ad8e}.gc140 .gcDeckHead140{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center}.gc140 .gcStatus140{font-size:12px;color:#e7bd75}.gc140 .ok .gcStatus140{color:#9ce6bd}.gc140 .gcWarn140{color:#ffd490;white-space:pre-line}
+</style>
+
 <style id="effect-guide134">
 /* Visual Effect Archives, scoped to the new guide only */
 .eg134{max-width:1050px;margin:0 auto;color:#edf5ff;padding:0 0 22px;--egGold:#f3cc88;--egMuted:#b7cde8;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
@@ -2821,7 +2837,96 @@ function guide(){
  tools.append(searchRow,tabs,cat,count);root.append(top,tools,grid);panel.append(root);paint();
 }
 
-async function choose(mode){try{await refresh60()}catch(e){alert(e.message);return}panel.hidden=false;panel.replaceChildren(node('h2','ガチャバトル'),node('p','40枚：召喚24・魔法8・罠8。UR・USR合計2、USR1、SR5、R15まで。融合カード使用可。同一個体の重複不可。'),btn('閉じる',()=>panel.hidden=true));let fixed={...RULE_DEFAULT};let choices=[{name:'現在のデッキ',deck:state.deck},...(state.myDecks||[]),...(state.bestDecks||[]),...(state.gachaDecks||[]).map(d=>({name:d.name,deck:Object.fromEntries(d.ids.map(id=>[id,1]))}))].filter(d=>d.mode87!=='free');for(let d of choices){let cards=pile({cards:state.cards,deck:d.deck});let errs=gachaErrors58(cards);if(!errs.length)errs=rulesErrors(cards,fixed);let b=btn(d.name+(errs.length?'（不適合）':'（対戦可能）'),()=>{if(errs.length)return alert(errs.join('\n'));panel.hidden=true;let old=rules;rules=fixed;try{if(mode==='cpu'){gachaCPU58=starterCards60();randomDeck=cards;window.startRaw58(false);enterGame('battle')}else{lanGacha58=true;let prev=state.deck;state.deck=d.deck;try{window.lanRaw58(mode)}finally{state.deck=prev}}}catch(e){alert(e.message)}finally{rules=old;gachaCPU58=null;randomDeck=null}});panel.append(b)}}
+// Stage 140: battle entry can build a legal deck without modifying the current deck.
+let chooseEpoch140=0;
+function gachaDeckInfo140(map){
+ const cards=[],owned=new Map((state.cards||[]).map(c=>[c.id,c])),errors=[];
+ let total=0;
+ if(!map||typeof map!=='object'||Array.isArray(map))errors.push('デッキ情報がありません');
+ else for(const [id,n] of Object.entries(map)){
+  if(!Number.isInteger(n)||n<1||n>200||total+n>200){errors.push('枚数の設定が不正');continue}
+  total+=n;const c=owned.get(id);if(!c){errors.push('現在は保有していないカードが含まれています');continue}
+  for(let i=0;i<n;i++)cards.push(c);
+ }
+ try{errors.push(...gachaErrors58(cards),...rulesErrors(cards,RULE_DEFAULT))}catch(e){errors.push('カードの内容を確認してください：'+e.message)}
+ return {cards,total,errors:[...new Set(errors)]}
+}
+function gachaSavedChoices140(){return [{name:'現在のデッキ',deck:state.deck},...(state.myDecks||[]),...(state.bestDecks||[]),...(state.gachaDecks||[]).map(d=>({name:d.name,deck:Object.fromEntries((d.ids||[]).map(id=>[id,1]))}))].filter(d=>d.mode87!=='free')}
+function launchGacha140(mode,map){
+ const result=gachaDeckInfo140(map);
+ if(result.errors.length)throw Error(result.errors.join('\n'));
+ const fixed={...RULE_DEFAULT},old=rules;rules=fixed;
+ try{
+  if(mode==='cpu'){
+   gachaCPU58=starterCards60();randomDeck=pile({cards:state.cards,deck:map});
+   const before=game;window.startRaw58(false);if(!game||game===before)throw Error('対戦を開始できませんでした。カードと設定を確認してください。');
+   panel.hidden=true;enterGame('battle');
+  }else{lanGacha58=true;let prev=state.deck;state.deck=map;try{window.lanRaw58(mode);panel.hidden=true}finally{state.deck=prev}}
+ }finally{rules=old;gachaCPU58=null;randomDeck=null}
+}
+function saveGachaAuto140(map){
+ const info=gachaDeckInfo140(map);if(info.errors.length)throw Error(info.errors.join(' / '));
+ const rows=state.myDecks||[],keys=Object.keys(map).sort(),same=rows.find(d=>{const k=Object.keys(d.deck||{}).sort();return k.length===keys.length&&k.every((id,i)=>id===keys[i]&&d.deck[id]===1)});
+ if(same)return same.name+'（保存済み）';
+ if(rows.length>=30)throw Error('マイデッキ保存枠が30件に達しています。対戦は保存しなくても開始できます。');
+ const raw=localStorage.getItem(key);if(!raw||JSON.stringify(unpackDefaultArt64(JSON.parse(raw)))!==JSON.stringify(state))throw Error('別画面で保存データが変更されました。再読み込みしてください。');
+ let name='ガチャCPU自動編成',n=2;while(rows.some(d=>d.name===name))name='ガチャCPU自動編成 '+n++;
+ const next=structuredClone(state);next.myDecks=[...rows.map(d=>structuredClone(d)),{id:crypto.randomUUID(),name,deck:{...map},mode87:'gacha'}];
+ if(!commit(next))throw Error('保存できませんでした。元のデッキは変更していません。');return name+' に保存しました';
+}
+async function choose(mode){
+ const gen=++chooseEpoch140;panel.hidden=false;panel.scrollTop=0;
+ const root=node('div','','gc140'),head=node('div','','gcHead140'),headText=node('div'),close=btn('戻る',()=>{chooseEpoch140++;panel.hidden=true});
+ headText.append(node('small','✦ GACHA BATTLE ✦'),node('h2',mode==='cpu'?'ガチャバトル：CPU':'ガチャバトル'));head.append(headText,close);
+ const sync=node('p','カード情報を確認中…','gcSync140');
+ root.append(head,sync);panel.replaceChildren(root);
+ let warning='',controller=typeof AbortController==='function'?new AbortController():null,timer=controller?setTimeout(()=>controller.abort(),4500):null;
+ try{await refresh60(controller?.signal)}catch(e){warning='最新のカード情報を取得できなかったため、端末内のカード情報で判定します。'}finally{if(timer!==null)clearTimeout(timer)}
+ if(gen!==chooseEpoch140||panel.hidden)return;
+ sync.textContent=warning||'カード情報確認済み';
+ const fixed=FusionBattle80.deckSpec(),types=Object.keys(fixed.types);
+ const rulesHint=node('details','','gcRules140');rulesHint.append(node('summary','ガチャ戦の参加条件'),node('p','40枚：召喚24・魔法8・罠8。UR・USR合計2、USR1、SR5、R15まで。公式ガチャ・適格融合カードのみ。同一個体の重複、公式カード個別の投入制限も確認します。'));
+ const autoBox=node('section','','gcAuto140'),intro=node('p','保有する参加資格のあるカードから、戦力と召喚のしやすさを考慮して40枚を自動編成します。既存のデッキは変更しません。'),result=node('div','','gcResult140');
+ const list=node('section','','gcDecks140');
+ function go(map){try{launchGacha140(mode,map)}catch(e){alert(e.message)}}
+ function paintSaved(){
+  list.replaceChildren(node('h3','保存済みデッキから選ぶ'));
+  let valid=0;
+  for(const d of gachaSavedChoices140()){
+   const info=gachaDeckInfo140(d.deck),ok=!info.errors.length,row=node('article','','gcDeck140 '+(ok?'ok':'ng'));
+   const top=node('div','','gcDeckHead140');top.append(node('strong',d.name),node('span',(ok?'✓ 対戦可能':'要修正')+' ｜ '+info.cards.length+'枚','gcStatus140'));row.append(top);
+   if(ok){valid++;row.append(btn('このデッキで対戦',()=>go(d.deck)))}
+   else{const details=node('details');details.append(node('summary','参加できない理由'),...info.errors.map(x=>node('p',x)));row.append(details)}
+   list.append(row);
+  }
+  if(!valid)list.prepend(node('p','対戦可能な保存デッキがありません。上の自動編成をお試しください。','gcWarn140'));
+ }
+ const autoBtn=btn('✨ おすすめ自動編成（40枚）',()=>{
+  autoBtn.disabled=true;result.replaceChildren(node('p','適格カードを確認し編成中…'));
+  // Let the loading state paint before the existing constrained optimizer runs.
+  setTimeout(()=>{
+   if(gen!==chooseEpoch140||panel.hidden)return;
+   try{
+    const built=autoVaultBuild87(state,'gacha'),map=built.deck,info=gachaDeckInfo140(map);
+    if(info.errors.length)throw Error(info.errors.join(' / '));
+    const tallies=node('div','','gcCounts140');
+    for(const t of types){const tile=node('div');tile.append(node('small',t),node('strong',String(built.types[t])+' / '+fixed.types[t]));tallies.append(tile)}
+    result.replaceChildren(node('h3','✓ ガチャ戦適格デッキ完成！'),tallies,node('p','下級召喚 '+built.low+'枚 ／ UR・USR '+info.cards.filter(c=>['UR','USR'].includes(gRarity(c))).length+'枚'),node('p','保存せずにすぐ対戦できます。'));
+    const cards=node('details','','gcPreview140');cards.append(node('summary','編成カード40枚を確認'));
+    const grid=node('div','','gcCards140');for(const t of types)for(const c of info.cards.filter(x=>x.type===t)){const tile=node('div','','gcCard140');if(c.image){const img=document.createElement('img');img.src=c.image;img.alt=displayName77(c);img.loading='lazy';tile.append(img)}tile.append(node('strong',displayName77(c)),node('small',gRarity(c)+' ／ '+c.type+(c.type==='召喚'?' ☆'+c.level:'')));grid.append(tile)}cards.append(grid);result.append(cards);
+    const start=btn('⚔ この自動編成で対戦開始',()=>go(map));start.className='gcStart140';result.append(start);
+    const save=btn('＋ マイデッキに保存（任意）',()=>{try{save.textContent='✓ '+saveGachaAuto140(map);save.disabled=true;paintSaved()}catch(e){alert(e.message)}});result.append(save);
+   }catch(e){
+    result.replaceChildren(node('h3','編成に必要なカードが不足しています'),node('p',e.message,'gcWarn140'));
+    if(e.candidates140){const counts=node('div','','gcCounts140');for(const t of types){const available=e.candidates140[t],need=fixed.types[t],missing=Math.max(0,need-available),tile=node('div');tile.append(node('small',t),node('strong',available+' / '+need),node('small',missing?'あと '+missing+'枚':'種類の枚数は足りています'));counts.append(tile)}result.append(counts);if(types.every(t=>e.candidates140[t]>=fixed.types[t]))result.append(node('p','枚数が足りても、レア度上限・同名・公式カード個別の投入上限などが重なると編成できません。'))}
+    result.append(node('p','公式ガチャ等で不足するカードを集めてから再編成してください。自作カードや不適格カードで穴埋めはしません。'));
+   }finally{autoBtn.disabled=false}
+  },20);
+ });autoBtn.className='gcAutoBtn140';
+ autoBox.append(node('h3','⚔ すぐに対戦したい方へ'),intro,autoBtn,result);
+ if(mode==='cpu')root.append(autoBox);root.append(rulesHint,list);paintSaved();
+}
+
 let groups=document.querySelectorAll('.ui33actions');groups[0].append(btn('ガチャバトル：CPU',()=>choose('cpu')));for(let i of [0,3,4])groups[i].append(btn('カード効果図鑑',guide));$('gameNav').append(btn('効果図鑑',guide));$('form').prepend(Object.assign(btn('カード効果図鑑',guide),{type:'button'}));
 const old=lanAction;lanAction=function(a){if(['host','guest'].includes(a))lanGacha58=false;return old(a)};
 })();</script><script>
@@ -3421,7 +3526,7 @@ function autoVaultBuild87(s,mode){
   // Improve legal same-type substitutions without losing summonability.
   if(best)for(let pass=0;pass<3;pass++){let change=false;for(let i=0;i<best.length;i++){const old=best[i],rest=best.filter((_,j)=>j!==i);for(const x of by[old.c.type]){if(x.score+65<old.score)break;if(!validAdd(rest,x))continue;const trial=[...rest,x];if(merit(trial)>merit(best)&&!errors(trial.map(y=>y.c)).length){best=trial;change=true;break}}}if(!change)break}
  }
- if(!best){const detail=types.map(t=>t+' '+by[t].length+'枚（目安'+targets[t]+'枚）').join('・');throw Error((isG?'ガチャ戦の全条件に適合する40枚を編成できませんでした。':'保有カードが40枚に不足しています。')+'\n候補：'+detail+'\n既存の保存デッキは変更していません。')}
+ if(!best){const detail=types.map(t=>t+' '+by[t].length+'枚（必要'+targets[t]+'枚）').join('・');const err=Error((isG?'ガチャ戦の全条件に適合する40枚を編成できませんでした。':'保有カードが40枚に不足しています。')+'\n候補：'+detail+'\n既存の保存デッキは変更していません。');err.candidates140=Object.fromEntries(types.map(t=>[t,by[t].length]));throw err}
  const cards=best.map(x=>x.c),deck=Object.fromEntries(cards.map(c=>[c.id,1]));
  return {deck,cards,low:best.filter(x=>x.low).length,score:Math.round(merit(best)),types:Object.fromEntries(types.map(t=>[t,cards.filter(c=>c.type===t).length])),weak:best.filter(x=>x.score<0).length};
 }
@@ -4102,7 +4207,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
    ],
    deck:()=>[
     block111('ガチャ戦用デッキ',grid111(card111('総枚数',g.total+'枚','必要枚数'),...Object.entries(g.types).map(([k,v])=>card111(k,v+'枚','必要枚数'))),table(['レア度','投入上限'],[...Object.entries(g.rarity),['UR・USR合計',g.high]]),note111('同じカード個体の重複は禁止。公式カードの同名投入制限はGM設定（0〜'+c.copies+'枚）。自作カードは自由戦用。')),
-    block111('使えるカード',list111(['ガチャ戦','条件に適合する公式ガチャカード・融合カード・神カード'],['自由戦','自作カードなども使用可能'],['スターター','単品ガチャとは別の配布機能']))
+    block111('使えるカード',list111(['ガチャ戦','条件に適合する公式ガチャカード・融合カード・神カード。ガチャバトルCPUの入口でおすすめ自動編成→そのまま対戦可能。保有不足・不適格理由も表示。'],['自由戦','自作カードなども使用可能'],['スターター','単品ガチャとは別の配布機能']))
    ],
    fusion:()=>[
     block111('召喚融合（GM連動）',flow111(['素材を選ぶ','保有公式カード2枚'],['召喚融合','抽選'],['新カード','1枚誕生']),grid111(card111('合体事故','USR','神カード '+d.gods+'種類','gold'),card111('N融合','能力なし','特殊能力0個'))),
