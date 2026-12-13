@@ -2521,7 +2521,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=126, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=127, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3913,7 +3913,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
     block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
-    block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','バンパー、ルーン、スターゲート、スリングショット、最大5倍コンボ'],['ボーナス','ルーン3つで12秒間2倍、スター3つで1球につき1回の落球救済'],['記録','最高スコアを端末に保存。無料・景品なし'])),
+    block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['参加費','無料。使用カード・BP・コインの消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
    ],
@@ -6264,87 +6264,139 @@ const Hockey122=(()=>{
 .pinHint123{font-size:10px;color:#bfcee7;text-align:center;margin:7px 0 0;line-height:1.4}
 @media(max-height:640px){.pinHero123 small{display:none}.pinHero123 h2{font-size:19px}.pinBoard123 canvas{width:min(100%,calc(49dvh * .679))}.pinFlips123 button{min-height:40px!important}}
 </style>
-<script id="pin-core123">// Original fantasy pinball - fixed step collisions and actual ball/flipper physics.
+<style id="pin-style127">.pinMission127{text-align:center;color:#d2edfa;font-size:10px;font-weight:900;line-height:1.35;padding:4px 3px;margin:3px 0;background:#293451;border:1px solid #9e9669;border-radius:6px;font-variant-numeric:tabular-nums}
+#pin123 .pinBoard123 canvas{width:min(100%,calc(54dvh * .679))}
+@media(max-height:640px){#pin123 .pinBoard123 canvas{width:min(100%,calc(46dvh * .679))}.pinMission127{font-size:9px;padding:3px 1px}}
+</style>
+<script id="pin-core123">// Original magical pinball: shooter latch, physical flippers, ramps, targets, multiball.
 const Pin123=(()=>{
  const W=360,H=530,R=8,dt=1/180,FL=65,FP=5;
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
  const bumpers=[{x:94,y:153,r:26,n:100,c:'#80e8ff'},{x:180,y:116,r:30,n:200,c:'#ffcb69'},{x:259,y:167,r:25,n:150,c:'#e0a1ff'}];
- const runes=[{x:54,y:228,r:15},{x:178,y:259,r:16},{x:267,y:244,r:15}];
+ const runes=[{x:54,y:228,r:15},{x:178,y:256,r:16},{x:267,y:244,r:15}];
  const lanes=[{x:77,y:66,r:19},{x:165,y:48,r:19},{x:246,y:66,r:19}];
+ const drops=[{x:112,y:319,r:10},{x:143,y:319,r:10},{x:174,y:319,r:10}];
+ const spinner={x:150,y:196,w:38};const scoop={x:220,y:324,r:13};
+ const ramps=[
+  {name:'月光ランプ',c:'#7be9ff',entry:[44,301],path:[[44,301],[32,231],[37,135],[57,89],[68,155],[72,248],[82,351],[105,421]]},
+  {name:'紅蓮ランプ',c:'#ffa0dc',entry:[276,301],path:[[276,301],[284,230],[281,138],[264,92],[246,155],[244,245],[250,350],[251,421]]}
+ ];
  const rails=[
   {a:[15,65],b:[42,26]},{a:[42,26],b:[275,26]},{a:[275,26],b:[345,79]},
-  {a:[15,65],b:[15,378]},{a:[345,79],b:[345,515]},
-  {a:[15,378],b:[97,452]},{a:[300,377],b:[259,452]},
-  {a:[300,120],b:[300,377]}, {a:[97,452],b:[97,514]},{a:[259,452],b:[259,514]},
-  {a:[15,378],b:[15,515]}, {a:[15,515],b:[97,515]},{a:[259,515],b:[300,515]},
-  {a:[300,377],b:[300,515]}
+  {a:[15,65],b:[15,515]},{a:[345,79],b:[345,515]},
+  {a:[42,378],b:[97,452]},{a:[274,377],b:[259,452]},
+  {a:[300,120],b:[300,515]},{a:[97,452],b:[97,514]},{a:[259,452],b:[259,514]},
+  {a:[42,378],b:[42,514]},{a:[274,377],b:[274,514]},
+  {a:[42,515],b:[97,515]},{a:[259,515],b:[274,515]}
  ];
  const slings=[{a:[56,341],b:[111,388],c:'#91e8ff'},{a:[247,388],b:[282,341],c:'#e6a0ff'}];
- function start(rng=Math.random){return {rng,phase:'ready',ball:{x:322,y:493,vx:0,vy:0},balls:3,score:0,combo:0,comboTime:0,frenzy:0,runeMask:0,laneMask:0,shield:false,shieldUsed:false,events:[],clock:0,flips:[{x:105,y:452,a:.42,w:0,down:false},{x:251,y:452,a:Math.PI-.42,w:0,down:false}],cool:{},stalled:0,ballTime:0}}
+ function ball(x=322,y=493,vx=0,vy=0){return {x,y,vx,vy,stalled:0,ramp:null}}
+ function start(rng=Math.random){return {rng,phase:'ready',ball:ball(),extra:[],balls:3,score:0,combo:0,comboTime:0,frenzy:0,runeMask:0,laneMask:0,shield:false,shieldUsed:false,events:[],clock:0,flips:[{x:105,y:452,a:.42,w:0,down:false},{x:251,y:452,a:Math.PI-.42,w:0,down:false}],cool:{},ballTime:0,gateClosed:false,dropMask:0,dropReset:0,kickback:false,kickUsed:false,rampMask:0,lockLit:false,multiball:false,multiUsed:false,jackpot:0,spin:0,spinAngle:0,spinValue:25,skillTarget:-1,skillUntil:0,bonus:0}}
  function emit(s,type,more={}){s.events.push({type,...more})}
- function launch(s,power=75){if(s.phase!=='ready')return false;const v=clamp(Number(power)||75,55,100);s.ball={x:322,y:493,vx:(s.rng()-.5)*9,vy:-(610+(v-55)*4.5+(s.rng()-.5)*26)};s.phase='play';s.ballTime=0;s.entered=false;s.stalled=0;s.cool={};emit(s,'launch');return true}
+ function launch(s,power=75){
+  if(s.phase!=='ready')return false;const v=clamp(Number(power)||75,55,100);
+  s.ball=ball(322,493,(s.rng()-.5)*9,-(610+(v-55)*4.5+(s.rng()-.5)*26));s.extra=[];s.phase='play';s.ballTime=0;s.gateClosed=false;s.cool={};s.skillTarget=Math.floor(s.rng()*3);s.skillUntil=s.clock+4.5;
+  emit(s,'launch');return true
+ }
  function control(s,side,down){if(s.flips[side])s.flips[side].down=!!down}
  function flippers(s){for(let i=0;i<2;i++){const f=s.flips[i],to=i===0?(f.down?-.60:.42):(f.down?Math.PI+.60:Math.PI-.42),delta=clamp(to-f.a,-20*dt,20*dt);f.a+=delta;f.w=delta/dt}}
  function speed(b){const v=Math.hypot(b.vx,b.vy);if(v>850){b.vx*=850/v;b.vy*=850/v}}
+ function add(s,pts,type,x,y,more={}){s.score+=pts;emit(s,type,{x,y,pts,...more})}
  function reward(s,n,x,y,key,type){
-  if((s.cool[key]||0)>s.clock)return false;
-  s.cool[key]=s.clock+.24;s.combo=s.comboTime>0?Math.min(5,s.combo+1):1;s.comboTime=1.85;
-  const pts=n*s.combo*(s.frenzy>0?2:1);s.score+=pts;emit(s,type,{x,y,pts,combo:s.combo});return true
+  if((s.cool[key]||0)>s.clock)return false;s.cool[key]=s.clock+.24;s.combo=s.comboTime>0?Math.min(5,s.combo+1):1;s.comboTime=1.85;
+  add(s,n*s.combo*(s.frenzy>0?2:1),type,x,y,{combo:s.combo});return true
  }
  function segment(b,a,d,r,wallV=[0,0],bounce=.78){
-  const ux=d[0]-a[0],uy=d[1]-a[1],len=ux*ux+uy*uy;
-  const t=clamp(((b.x-a[0])*ux+(b.y-a[1])*uy)/len,0,1),x=a[0]+ux*t,y=a[1]+uy*t,dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy),min=R+r;
-  if(dist>=min)return null;
-  const nx=dist>1e-6?dx/dist:-uy/Math.sqrt(len),ny=dist>1e-6?dy/dist:ux/Math.sqrt(len);
+  const ux=d[0]-a[0],uy=d[1]-a[1],len=ux*ux+uy*uy,t=clamp(((b.x-a[0])*ux+(b.y-a[1])*uy)/len,0,1),x=a[0]+ux*t,y=a[1]+uy*t,dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy),min=R+r;
+  if(dist>=min)return null;const nx=dist>1e-6?dx/dist:-uy/Math.sqrt(len),ny=dist>1e-6?dy/dist:ux/Math.sqrt(len);
   b.x=x+nx*(min+.05);b.y=y+ny*(min+.05);
   const vx=typeof wallV==='function'?wallV(x,y):wallV,vn=(b.vx-vx[0])*nx+(b.vy-vx[1])*ny;
-  if(vn<0){b.vx-=vn*(1+bounce)*nx;b.vy-=vn*(1+bounce)*ny;return {nx,ny,impact:-vn,t}}
-  return null
+  if(vn<0){b.vx-=vn*(1+bounce)*nx;b.vy-=vn*(1+bounce)*ny;return {nx,ny,impact:-vn,t}}return null
  }
  function circle(b,x,y,r,boost){
-  const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy),min=R+r;
-  if(d>=min)return false;
+  const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy),min=R+r;if(d>=min)return false;
   const nx=d>1e-6?dx/d:0,ny=d>1e-6?dy/d:-1;b.x=x+nx*(min+.1);b.y=y+ny*(min+.1);
   const v=b.vx*nx+b.vy*ny;if(v>=0)return false;
   const out=Math.max(boost,-v*.94);b.vx+=(out-v)*nx;b.vy+=(out-v)*ny;return true
  }
+ function closeGate(s){if(!s.gateClosed){s.gateClosed=true;emit(s,'gate',{x:300,y:90})}}
+ function resetReady(s){s.ball=ball();s.extra=[];s.multiball=false;s.skillTarget=-1}
  function drain(s){
-  if(s.shield){s.shield=false;s.shieldUsed=true;s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'save');return}
-  s.balls--;s.shieldUsed=false;s.combo=0;s.comboTime=0;s.frenzy=0;
-  s.ball={x:322,y:493,vx:0,vy:0};s.phase=s.balls?'ready':'over';emit(s,s.balls?'drain':'over')
+  if(s.shield){s.shield=false;s.shieldUsed=true;s.phase='ready';resetReady(s);emit(s,'save');return}
+  if(s.bonus){add(s,s.bonus,'bonus',180,480);s.bonus=0}
+  s.balls--;s.shieldUsed=false;s.kickUsed=false;s.multiUsed=false;s.combo=0;s.comboTime=0;s.frenzy=0;s.phase=s.balls?'ready':'over';resetReady(s);emit(s,s.balls?'drain':'over');
  }
- function step(s){
-  flippers(s);if(s.phase!=='play')return s;
-  s.clock+=dt;s.ballTime+=dt;s.comboTime=Math.max(0,s.comboTime-dt);if(!s.comboTime)s.combo=0;s.frenzy=Math.max(0,s.frenzy-dt);
-  const b=s.ball,oldX=b.x,oldY=b.y;
+ function rampStep(s,b){
+  const m=b.ramp,p=ramps[m.i].path; m.t+=dt;const f=clamp(m.t/1.15,0,1)*(p.length-1),i=Math.min(p.length-2,Math.floor(f)),u=f-i;
+  b.x=p[i][0]+(p[i+1][0]-p[i][0])*u;b.y=p[i][1]+(p[i+1][1]-p[i][1])*u;
+  if(m.t>=1.15){b.ramp=null;b.vx=m.i===0?45:-45;b.vy=112;b.stalled=0;reward(s,450,b.x,b.y,'ramp'+m.i,'ramp');s.bonus+=100;
+   if(s.multiball){s.jackpot++;add(s,2500+s.jackpot*500,'jackpot',180,230)}
+   else{s.rampMask|=1<<m.i;if(s.rampMask===3&&!s.lockLit&&!s.multiUsed){s.lockLit=true;add(s,800,'lock',scoop.x,scoop.y)}}
+  }
+ }
+ function processBall(s,b,newBalls){
+  if(b.ramp){rampStep(s,b);return true}
+  const oldX=b.x,oldY=b.y;
   b.vy+=365*dt;b.vx*=.9995;b.vy*=.9995;speed(b);b.x+=b.vx*dt;b.y+=b.vy*dt;
-  // One-way launcher exit: a fast rising ball kisses the sweep rail and enters the main table.
-  if(b.x>300&&b.y<99&&b.vy<0){b.vx=-Math.max(225,Math.abs(b.vx));b.vy=-Math.max(65,Math.abs(b.vy)*.55)}
-  if(b.x<295)s.entered=true;
+  // Shooter gate is open only for the outgoing plunge, then stays positively locked until a new ball.
+  if(!s.gateClosed){if(b.x>300&&b.y<99&&b.vy<0){b.vx=-Math.max(225,Math.abs(b.vx));b.vy=-Math.max(65,Math.abs(b.vy)*.55)}if(b.x<=289)closeGate(s)}
   for(const r of rails)segment(b,r.a,r.b,3);
+  if(s.gateClosed&&b.x>289){b.x=289;b.vx=-Math.abs(b.vx)*.85}
+  // Ramps are elevated paths: only an upward shot crossing the mouth at speed enters.
+  if(s.gateClosed&&b.vy<-155&&oldY>=305&&b.y<305){
+   for(let i=0;i<ramps.length;i++){if(Math.abs(b.x-ramps[i].entry[0])<20){b.ramp={i,t:0};b.x=ramps[i].entry[0];b.y=ramps[i].entry[1];emit(s,'rampEnter',{x:b.x,y:b.y,index:i});return true}}
+  }
   for(let i=0;i<slings.length;i++){const r=slings[i],h=segment(b,r.a,r.b,5,[0,0],.95);if(h&&h.impact>35){b.vx+=h.nx*105;b.vy+=h.ny*110;reward(s,50,b.x,b.y,'s'+i,'sling')}}
   for(let i=0;i<bumpers.length;i++){const p=bumpers[i];if(circle(b,p.x,p.y,p.r,265))reward(s,p.n,p.x,p.y,'b'+i,'bump')}
   for(let i=0;i<runes.length;i++){const p=runes[i];if(circle(b,p.x,p.y,p.r,190)&&reward(s,250,p.x,p.y,'r'+i,'rune')){
-   s.runeMask|=1<<i;if(s.runeMask===7){s.runeMask=0;s.frenzy=12;s.score+=1000;emit(s,'frenzy',{pts:1000,x:180,y:235})}
+   s.runeMask|=1<<i;if(s.runeMask===7){s.runeMask=0;s.frenzy=12;add(s,1000,'frenzy',180,235)}
   }}
-  for(let i=0;i<lanes.length;i++){const p=lanes[i];if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+R&&!(s.laneMask&(1<<i))&&reward(s,150,p.x,p.y,'l'+i,'lane')){
-   s.laneMask|=1<<i;if(s.laneMask===7){s.laneMask=0;s.score+=600;if(!s.shieldUsed&&!s.shield){s.shield=true;emit(s,'shield',{pts:600,x:180,y:55})}else emit(s,'laneBonus',{pts:600,x:180,y:55})}
+  for(let i=0;i<lanes.length;i++){const p=lanes[i];if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+R){
+   if(s.skillTarget===i&&s.clock<=s.skillUntil){s.skillTarget=-1;add(s,900,'skill',p.x,p.y)}
+   if(!(s.laneMask&(1<<i))&&reward(s,150,p.x,p.y,'l'+i,'lane')){s.laneMask|=1<<i;if(s.laneMask===7){s.laneMask=0;if(!s.shieldUsed&&!s.shield){s.shield=true;add(s,600,'shield',180,55)}else add(s,600,'laneBonus',180,55)}}
   }}
-  for(let i=0;i<2;i++){
-   const f=s.flips[i],end=[f.x+Math.cos(f.a)*FL,f.y+Math.sin(f.a)*FL],hit=segment(b,[f.x,f.y],end,FP,(x,y)=>[-(y-f.y)*f.w,(x-f.x)*f.w],.86);
-   if(hit&&f.down&&Math.abs(f.w)>2&&hit.ny<.15){b.vy=Math.min(b.vy,-320);b.vx+=i===0?65:-65;emit(s,'flip',{x:b.x,y:b.y})}
+  for(let i=0;i<drops.length;i++){const p=drops[i];if(!(s.dropMask&(1<<i))&&circle(b,p.x,p.y,p.r,120)&&reward(s,300,p.x,p.y,'drop'+i,'drop')){
+   s.dropMask|=1<<i;s.bonus+=50;if(s.dropMask===7){s.dropReset=s.clock+3;if(!s.kickUsed)s.kickback=true;s.spinValue=Math.min(100,s.spinValue+25);add(s,1200,'dropSet',143,319,{kickback:s.kickback})}
+  }}
+  if((oldY-spinner.y)*(b.y-spinner.y)<=0&&Math.abs(b.x-spinner.x)<spinner.w/2&&Math.abs(b.vy)>100&&Math.abs(oldY-b.y)>.2){
+   const turns=clamp(Math.floor(Math.abs(b.vy)/90),1,7);if(reward(s,s.spinValue*turns,spinner.x,spinner.y,'spinner','spinner')){s.spin=turns*8;s.bonus+=turns*15}
   }
+  // A lit central scoop locks the first ball and releases two additional physical balls.
+  if(s.lockLit&&!s.multiball&&Math.hypot(b.x-scoop.x,b.y-scoop.y)<scoop.r+R&&Math.hypot(b.vx,b.vy)>90){
+   s.lockLit=false;s.rampMask=0;s.multiball=true;s.multiUsed=true;s.jackpot=0;b.x=scoop.x;b.y=scoop.y-25;b.vx=-100;b.vy=-330;
+   newBalls.push(ball(105,273,155,-260),ball(255,271,-150,-300));add(s,3000,'multi',scoop.x,scoop.y);
+  }else if(!s.lockLit&&circle(b,scoop.x,scoop.y,scoop.r,135))reward(s,100,scoop.x,scoop.y,'scoop','scoop')
+  if(oldY<420&&b.y>=420&&((b.x>62&&b.x<111)||(b.x>244&&b.x<269)))reward(s,60,b.x,b.y,'inlane','inlane');
+  for(let i=0;i<2;i++){const f=s.flips[i],end=[f.x+Math.cos(f.a)*FL,f.y+Math.sin(f.a)*FL],hit=segment(b,[f.x,f.y],end,FP,(x,y)=>[-(y-f.y)*f.w,(x-f.x)*f.w],.86);
+   if(hit&&f.down&&Math.abs(f.w)>2&&hit.ny<.15){b.vy=Math.min(b.vy,-320);b.vx+=i===0?65:-65;emit(s,'flip',{x:b.x,y:b.y})}}
   speed(b);
-  // Reset an escaped or genuinely stuck ball without consuming a ball.
-  if(b.x<-20||b.x>W+20||b.y<-25){s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'rescue');return s}
-  if(b.y>H+R){drain(s);return s}
-  if(Math.hypot(b.x-oldX,b.y-oldY)<.18)s.stalled+=dt;else s.stalled=0;
-  // Ball that fell back into launch chute or rests on an obstacle can be relaunched.
-  if(b.x>307&&b.y>H-10&&b.vy>0&&s.entered){drain(s);return s}
-  if(s.stalled>2||(b.x>307&&b.y>H-10&&b.vy>0)){s.phase='ready';s.ball={x:322,y:493,vx:0,vy:0};emit(s,'rescue');return s}
+  if(s.gateClosed){
+   // Positive one-way latch and hard left boundary also cover high speed/overlap edge cases.
+   if(b.x>289){b.x=289;b.vx=-Math.max(50,Math.abs(b.vx)*.85)}
+   if(b.x<26){b.x=26;b.vx=Math.max(40,Math.abs(b.vx)*.85)}
+   if(b.y<34){b.y=34;b.vy=Math.max(75,Math.abs(b.vy))}
+  }
+  if(b.y>H-18&&b.vy>0&&(b.x<42||b.x>274)&&s.gateClosed&&s.kickback){s.kickback=false;s.kickUsed=true;b.x=b.x<42?83:250;b.y=426;b.vx=b.x<100?135:-125;b.vy=-405;emit(s,'kickback',{x:b.x,y:b.y});return true}
+  if(b.y>H+R)return false;
+  if(Math.hypot(b.x-oldX,b.y-oldY)<.18)b.stalled=(b.stalled||0)+dt;else b.stalled=0;
+  if(!s.gateClosed&&(b.stalled>1.5||(b.x>305&&b.y>H-10&&b.vy>0))){b.x=282;b.y=80;b.vx=-225;b.vy=80;closeGate(s)}
+  else if(s.gateClosed&&b.stalled>1.65){b.vx=(b.x<155?1:-1)*150;b.vy=-155;b.stalled=0;emit(s,'nudge',{x:b.x,y:b.y})}
+  return true
+ }
+ function collideBalls(a,b){if(a.ramp||b.ramp)return;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=2*R||d<1e-6)return;let nx=dx/d,ny=dy/d,move=(2*R-d)/2;a.x-=nx*move;a.y-=ny*move;b.x+=nx*move;b.y+=ny*move;const rel=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(rel>0){a.vx-=rel*.94*nx;a.vy-=rel*.94*ny;b.vx+=rel*.94*nx;b.vy+=rel*.94*ny}}
+ function step(s){
+  flippers(s);if(s.phase!=='play')return s;s.clock+=dt;s.ballTime+=dt;s.comboTime=Math.max(0,s.comboTime-dt);if(!s.comboTime)s.combo=0;s.frenzy=Math.max(0,s.frenzy-dt);
+  if(s.dropReset&&s.clock>=s.dropReset){s.dropMask=0;s.dropReset=0}if(s.skillTarget>=0&&s.clock>s.skillUntil)s.skillTarget=-1;
+  s.spinAngle+=s.spin*dt;s.spin*=.992;
+  const newBalls=[],live=[s.ball,...s.extra].filter(b=>processBall(s,b,newBalls));live.push(...newBalls);
+  if(!live.length){drain(s);return s}
+  for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++)collideBalls(live[i],live[j]);
+  if(s.gateClosed)for(const b of live)if(!b.ramp)b.x=clamp(b.x,26,289);
+  s.ball=live[0];s.extra=live.slice(1);
+  if(s.multiball&&live.length===1){s.multiball=false;emit(s,'multiEnd',{x:180,y:240})}
   return s
  }
- return {W,H,R,dt,FL,FP,bumpers,runes,lanes,rails,slings,start,launch,control,step}
+ return {W,H,R,dt,FL,FP,bumpers,runes,lanes,rails,slings,drops,spinner,scoop,ramps,start,launch,control,step}
 })();
 </script>
 <script id="pin-ui123">function createPin123(onBack){
@@ -6374,7 +6426,7 @@ const Pin123=(()=>{
   const top=e('div','','pinTop123'),score=e('div','','pinScore123'),scoreV=e('strong','0'),bestV=e('strong',String(best)),life=e('strong','● ● ●','life');
   for(const [label,v] of [['SCORE',scoreV],['BEST',bestV],['BALL',life]]){const cell=e('div');cell.append(e('small',label),v);score.append(cell)}top.append(button('戻る',()=>d.close(),'pinBack123'),score);
   const board=e('div','','pinBoard123'),canvas=e('canvas');canvas.width=P.W*2;canvas.height=P.H*2;canvas.tabIndex=0;canvas.setAttribute('aria-label','魔導ピンボール盤面。左右のボタンか盤面の左右を押してフリッパー、発射ボタンで開始');board.append(canvas);
-  const cap=e('div','','pinStatus123');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
+  const mission=e('div','','pinMission127');const cap=e('div','','pinStatus123');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
   const charge=e('div','','pinCharge123'),power=e('input');power.type='range';power.min='55';power.max='100';power.value='75';power.setAttribute('aria-label','発射の強さ');const val=e('strong','75%');power.oninput=()=>val.textContent=power.value+'%';const go=button('発射！',launch,'pinGo123');charge.append(e('label','発射力'),power,val,go);
   const row=e('div','','pinFlips123'),flips=[button('◀ 左フリッパー',()=>{},'pinFlip123'),button('右フリッパー ▶',()=>{},'pinFlip123')];flips.forEach((b,i)=>{
    b.setAttribute('aria-label',i?'右フリッパー':'左フリッパー');
@@ -6389,21 +6441,24 @@ const Pin123=(()=>{
   for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,ev=>{const side=pointerSides.get(ev.pointerId);if(side!==undefined){hold(side,'c'+ev.pointerId,false);pointerSides.delete(ev.pointerId)}});
   d.onkeydown=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0&&ev.target!==power){hold(side,'key'+side,true);ev.preventDefault()}};
   d.onkeyup=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0){hold(side,'key'+side,false);ev.preventDefault()}};
-  refs={canvas,ctx:canvas.getContext('2d'),scoreV,bestV,life,cap,power,go,flips};
-  d.replaceChildren(hero,top,board,cap,charge,row,e('p','3球制｜左右を押し続けるとフリッパーが上がる。ルーン3個でフィーバー、スター3個で救済。無料・景品なし。','pinHint123'));d.scrollTop=0;refresh();render()
+  refs={canvas,ctx:canvas.getContext('2d'),scoreV,bestV,life,cap,power,go,flips,mission};
+  d.replaceChildren(hero,top,board,mission,cap,charge,row,e('p','3球制｜左右のランプでロック点灯→中央の穴で3球マルチボール。ドロップ3個でキックバック。スター・ルーンも狙おう。無料・景品なし。','pinHint123'));d.scrollTop=0;refresh();render()
  }
  function refresh(){
   const t=String(s.score);if(refs.scoreV.textContent!==t)refs.scoreV.textContent=t;
   const b=String(Math.max(best,s.score)),l='● '.repeat(s.balls).trim()||'0';if(refs.bestV.textContent!==b)refs.bestV.textContent=b;if(refs.life.textContent!==l)refs.life.textContent=l;
+  const count=m=>((m&1)?1:0)+((m&2)?1:0)+((m&4)?1:0);const mission='RAMP '+count(s.rampMask)+'/2 '+(s.lockLit?'🔓 LOCK':'')+' ｜ DROP '+count(s.dropMask)+'/3 ｜ '+(s.multiball?'MULTI '+(1+s.extra.length)+'球':s.kickback?'KICKBACK ON':'SPIN '+s.spinValue)+' ｜ '+(s.gateClosed?'🔒 発射口閉':'発射口開');if(refs.mission.textContent!==mission)refs.mission.textContent=mission;
   refs.power.disabled=s.phase==='play';refs.go.disabled=s.phase==='play';refs.go.textContent=s.phase==='over'?'もう一度':'発射！';
-  const label=s.phase==='over'?'ゲーム終了！ スコア '+s.score:s.phase==='ready'?(notice&&clock<noticeUntil?notice:'発射力を選び、魔力球を発射！'):notice&&clock<noticeUntil?notice:s.frenzy>0?'✦ ドラゴン・フィーバー！ '+Math.ceil(s.frenzy)+'秒 ✦':s.shield?'✦ 守護の光 発動中 ✦':s.combo>1?'連続ヒット ×'+s.combo:'ルーンを光らせてフィーバーを狙おう！';
-  if(refs.cap.textContent!==label)refs.cap.textContent=label;refs.cap.className='pinStatus123'+(s.frenzy>0?' fever':'')
+  const label=s.phase==='over'?'ゲーム終了！ スコア '+s.score:s.phase==='ready'?(notice&&clock<noticeUntil?notice:'発射力を選び、魔力球を発射！'):notice&&clock<noticeUntil?notice:s.multiball?'✦ MULTIBALL '+(1+s.extra.length)+'球！ ランプでJACKPOT ✦':s.lockLit?'中央の魔法ロックに球を入れよう！':s.frenzy>0?'✦ ドラゴン・フィーバー！ '+Math.ceil(s.frenzy)+'秒 ✦':s.shield?'✦ 守護の光 発動中 ✦':s.combo>1?'連続ヒット ×'+s.combo:'ルーンを光らせてフィーバーを狙おう！';
+  if(refs.cap.textContent!==label)refs.cap.textContent=label;refs.cap.className='pinStatus123'+(s.frenzy>0||s.multiball?' fever':'')
  }
  function burst(x,y,n,color){if(reduced())n=Math.min(10,n);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=32+Math.random()*180;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.65,r:1+Math.random()*3,color})}if(particles.length>230)particles.splice(0,particles.length-230)}
  function handle(ev){
-  const colors={bump:'#ffe5a0',rune:'#dca1ff',lane:'#91f5ff',sling:'#a9f5ff',flip:'#ffefb3'};
-  if(colors[ev.type]){burst(ev.x,ev.y,ev.type==='bump'?19:12,colors[ev.type]);glows.push({x:ev.x,y:ev.y,life:.38,color:colors[ev.type]});if(ev.pts)floats.push({x:ev.x,y:ev.y,text:'+'+ev.pts,life:1,color:colors[ev.type]});if(ev.type==='bump'||ev.type==='rune')fx('magic');if(ev.type==='flip')fx('attack')}
+  const colors={bump:'#ffe5a0',rune:'#dca1ff',lane:'#91f5ff',sling:'#a9f5ff',flip:'#ffefb3',spinner:'#8cf3ff',drop:'#ffc868',ramp:'#eec2ff',rampEnter:'#9befff',skill:'#fff6a1',scoop:'#a7eaff',inlane:'#91ffba',bonus:'#ffda87'};
+  if(colors[ev.type]){burst(ev.x,ev.y,ev.type==='bump'?19:12,colors[ev.type]);glows.push({x:ev.x,y:ev.y,life:.38,color:colors[ev.type]});if(ev.pts)floats.push({x:ev.x,y:ev.y,text:'+'+ev.pts,life:1,color:colors[ev.type]});if(['bump','rune','spinner','drop','ramp','skill'].includes(ev.type))fx('magic');if(ev.type==='flip')fx('attack')}
   if(ev.type==='frenzy'||ev.type==='shield'||ev.type==='laneBonus'){notice=ev.type==='frenzy'?'✦ ドラゴン・フィーバー！ 12秒間2倍 ✦':ev.type==='shield'?'✦ スターコンプリート！ 落球1回救済 ✦':'✦ スターコンプリート！ +600 ✦';noticeUntil=clock+2.5;burst(180,240,100,ev.type==='frenzy'?'#f3a0ff':'#ffe69a');flash=reduced()?.12:.6;fx('win')}
+  const special={gate:'発射ゲート閉鎖！ 逆流防止',dropSet:ev.kickback?'✦ ドロップ全破壊！ キックバック点灯 ✦':'✦ ドロップ全破壊！ スピナー得点UP ✦',lock:'✦ ロック解放！ 中央の穴を狙え ✦',multi:'✦ MULTIBALL！ 魔力球3個同時発射！ ✦',jackpot:'✦ JACKPOT！ +'+ev.pts+' ✦',multiEnd:'マルチボール終了',kickback:'✦ KICKBACK！ 落球を打ち返した ✦',skill:'✦ スキルショット成功！ +900 ✦'};
+  if(special[ev.type]){notice=special[ev.type];noticeUntil=clock+(ev.type==='multi'?3:2);if(ev.type!=='gate'&&ev.type!=='multiEnd'){burst(ev.x||180,ev.y||240,ev.type==='multi'?130:55,ev.type==='multi'?'#ede0ff':'#ffe9a3');flash=reduced()?.10:.5;fx('win')}}
   if(ev.type==='launch'){notice='魔力球、発射！';noticeUntil=clock+.9;fx('summon')}
   if(ev.type==='drain'||ev.type==='save'||ev.type==='rescue'){trail=[];notice=ev.type==='save'?'守護の光が球を救った！ もう一度発射':ev.type==='rescue'?'魔力球を発射口に戻した！':'残り '+s.balls+' 球！';noticeUntil=clock+5;fx(ev.type==='save'?'magic':'click')}
   if(ev.type==='over'){trail=[];if(s.score>best){best=s.score;try{localStorage.setItem('pin123Best',String(best))}catch(_){}}burst(180,250,65,'#ffdc8c');fx('win')}
@@ -6426,7 +6481,7 @@ const Pin123=(()=>{
  function line(c,a,b,color,width){c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
  function render(){
   const c=refs?.ctx;if(!c||!s)return;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,P.W,P.H);
-  const bg=c.createRadialGradient(180,210,12,180,250,330);bg.addColorStop(0,s.frenzy?'#57264f':'#244864');bg.addColorStop(.56,'#171e39');bg.addColorStop(1,'#080d20');c.fillStyle=bg;c.fillRect(0,0,P.W,P.H);
+  const bg=c.createRadialGradient(180,210,12,180,250,330);bg.addColorStop(0,s.multiball?'#49316c':s.frenzy?'#57264f':'#244864');bg.addColorStop(.56,'#171e39');bg.addColorStop(1,'#080d20');c.fillStyle=bg;c.fillRect(0,0,P.W,P.H);
   for(let i=0;i<46;i++){c.globalAlpha=.17+.10*Math.sin(clock*2+i);circ(c,20+(i*73)%320,22+(i*127)%472,i%5===0?1.7:1,'#fff3c0')}c.globalAlpha=1;
   // Ornamental dragon wings and a concentric seal under the playfield.
   c.save();c.translate(180,248);c.fillStyle='#bf80e52b';c.strokeStyle='#c993ef74';c.lineWidth=1.2;
@@ -6435,22 +6490,34 @@ const Pin123=(()=>{
   c.font='900 38px sans-serif';c.textAlign='center';c.fillStyle='#e7cb8a66';c.fillText('竜',0,14);c.restore();
   c.shadowColor='#dba55f';c.shadowBlur=7;for(const r of P.rails)line(c,r.a,r.b,'#aa8246',6);c.shadowBlur=0;for(const r of P.rails)line(c,r.a,r.b,'#ffe5ab',1.4)
   c.fillStyle='#b9d7f255';c.fillRect(306,129,32,365);c.strokeStyle='#a3e5ff';c.lineWidth=1;c.strokeRect(307,130,30,363);
+  // Closed shooter gate: visible steel grate blocking the entire return opening.
+  if(s.gateClosed){c.shadowColor='#f4af67';c.shadowBlur=12;line(c,[300,47],[300,120],'#e8b77a',8);c.shadowBlur=0;for(let y=51;y<119;y+=10)line(c,[294,y],[306,y+5],'#fff0d1',2);c.fillStyle='#ffe9a1';c.font='900 10px sans-serif';c.textAlign='center';c.fillText('LOCK',322,120)}
+  else{line(c,[300,104],[319,89],'#a7efbf',5)}
+  // Translucent raised ramps with glowing wireforms and illuminated entry arrows.
+  P.ramps.forEach((r,i)=>{const lit=!!(s.rampMask&(1<<i))||s.multiball;for(let j=0;j<r.path.length-1;j++){line(c,r.path[j],r.path[j+1],'#122037b8',18);line(c,r.path[j],r.path[j+1],lit?r.c:'#61758c',13);line(c,r.path[j],r.path[j+1],'#182842c9',8)}const [x,y]=r.entry;c.shadowColor=r.c;c.shadowBlur=lit?15:8;c.fillStyle=r.c;c.beginPath();c.moveTo(x,y-14);c.lineTo(x-11,y+7);c.lineTo(x+11,y+7);c.closePath();c.fill();c.shadowBlur=0;c.font='900 9px sans-serif';c.textAlign='center';c.fillText(i?'RAMP R':'RAMP L',x,y+22)});
   c.save();c.translate(325,315);c.rotate(-Math.PI/2);c.textAlign='center';c.font='700 10px sans-serif';c.fillStyle='#c5eaff';c.fillText('✦ MAGIC LAUNCH ✦',0,0);c.restore();
   c.textAlign='center';c.font='900 11px sans-serif';
-  P.lanes.forEach((p,i)=>{const lit=s.laneMask&(1<<i),color=lit?'#fff4ac':'#7093bb';c.shadowColor=color;c.shadowBlur=lit?16:2;c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.stroke();c.shadowBlur=0;c.fillStyle=color;c.font='900 21px sans-serif';c.fillText('★',p.x,p.y+7)});
+  P.lanes.forEach((p,i)=>{const skill=s.skillTarget===i&&s.clock<=s.skillUntil,lit=s.laneMask&(1<<i),color=skill?(Math.sin(clock*9)>.0?'#ffffff':'#ffbd62'):lit?'#fff4ac':'#7093bb';c.shadowColor=color;c.shadowBlur=lit?16:2;c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.stroke();c.shadowBlur=0;c.fillStyle=color;c.font='900 21px sans-serif';c.fillText(skill?'◎':'★',p.x,p.y+7)});
   P.bumpers.forEach((p,i)=>{c.shadowColor=p.c;c.shadowBlur=13;circ(c,p.x,p.y,p.r+3,p.c);c.shadowBlur=0;circ(c,p.x,p.y,p.r,'#1c2847');c.strokeStyle=p.c;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.r-5,0,Math.PI*2);c.stroke();c.fillStyle=p.c;c.font='900 17px sans-serif';c.fillText(i===1?'竜':'✦',p.x,p.y+2);c.fillStyle='#fff0c5';c.font='900 10px sans-serif';c.fillText(String(p.n),p.x,p.y+14)});
   P.runes.forEach((p,i)=>{const lit=s.runeMask&(1<<i),color=lit?'#ffc8ff':'#9a77d7';c.shadowColor=color;c.shadowBlur=lit?18:3;circ(c,p.x,p.y,p.r,color);c.shadowBlur=0;circ(c,p.x,p.y,p.r-3,'#281c45');c.fillStyle=color;c.font='900 18px sans-serif';c.fillText(['ᛟ','ᚱ','ᛉ'][i],p.x,p.y+6)});
+  P.drops.forEach((p,i)=>{const down=!!(s.dropMask&(1<<i));c.fillStyle=down?'#4d405f':'#ffd368';c.strokeStyle=down?'#796e8e':'#fff5bb';c.lineWidth=2;c.shadowColor='#ffbc67';c.shadowBlur=down?0:9;c.fillRect(p.x-10,p.y-9,20,18);c.strokeRect(p.x-10,p.y-9,20,18);c.shadowBlur=0;c.fillStyle=down?'#9c91ac':'#4a3550';c.font='900 11px sans-serif';c.fillText(down?'×':String(i+1),p.x,p.y+4)});
+  c.font='800 8px sans-serif';c.fillStyle='#ffe1a2';c.fillText('DROP',143,341);
+  c.save();c.translate(P.spinner.x,P.spinner.y);c.strokeStyle='#91e5ff';c.lineWidth=2;c.strokeRect(-20,-9,40,18);c.scale(1,Math.max(.16,Math.abs(Math.cos(s.spinAngle))));c.fillStyle='#9defff';c.shadowColor='#80dfff';c.shadowBlur=s.spin>1?13:2;c.fillRect(-17,-6,34,12);c.shadowBlur=0;c.fillStyle='#20344c';c.font='900 9px sans-serif';c.fillText('SPIN',0,3);c.restore();
+  c.shadowColor=s.lockLit?'#efffff':'#bba0ea';c.shadowBlur=s.lockLit?22:4;circ(c,P.scoop.x,P.scoop.y,17,s.lockLit?'#e3c6ff':'#a486d1');c.shadowBlur=0;circ(c,P.scoop.x,P.scoop.y,12,'#0b1025');c.fillStyle=s.lockLit?'#fff4c1':'#bda9df';c.font='900 8px sans-serif';c.fillText(s.lockLit?'LOCK':'穴',P.scoop.x,P.scoop.y+3);
+  c.fillStyle=s.kickback?'#9cfbc4':'#6d7791';c.font='900 8px sans-serif';c.fillText(s.kickback?'KICK':'OUT',28,497);c.fillText(s.kickback?'KICK':'OUT',286,497);
+  if(s.kickback){c.shadowColor='#83f8d2';c.shadowBlur=10;line(c,[20,482],[36,482],'#9cfbc4',4);line(c,[279,482],[293,482],'#9cfbc4',4);c.shadowBlur=0}
   P.slings.forEach(r=>{c.shadowColor=r.c;c.shadowBlur=8;line(c,r.a,r.b,r.c,11);c.shadowBlur=0;line(c,r.a,r.b,'#f7efda',2)});
-  c.font='800 11px sans-serif';c.fillStyle='#c9d9f3';c.fillText('STAR 3個 → 守護の光',180,87);c.fillText('RUNE 3個 → FEVER',180,295);
-  if(s.frenzy>0){c.globalAlpha=.75;c.strokeStyle='#ff8ee5';c.lineWidth=3;c.strokeRect(10,10,340,510);c.globalAlpha=1;c.fillStyle='#ffc9fa';c.font='900 14px sans-serif';c.fillText('✦ FEVER ×2 ✦',180,320)}
+  c.font='800 11px sans-serif';c.fillStyle='#c9d9f3';c.fillText('STAR 3個 → 守護の光',180,87);c.fillText('RUNE 3個 → FEVER',157,287);
+  if(s.frenzy>0){c.globalAlpha=.75;c.strokeStyle='#ff8ee5';c.lineWidth=3;c.strokeRect(10,10,340,510);c.globalAlpha=1;c.fillStyle='#ffc9fa';c.font='900 14px sans-serif';c.fillText('✦ FEVER ×2 ✦',165,362)}
   if(s.shield){c.shadowColor='#79f6ff';c.shadowBlur=18;line(c,[115,499],[241,499],'#a1efff',4);c.shadowBlur=0;c.fillStyle='#a9faff';c.font='800 10px sans-serif';c.fillText('GUARD',178,512)}
   for(const f of s.flips){const endpoint=[f.x+Math.cos(f.a)*P.FL,f.y+Math.sin(f.a)*P.FL];c.shadowColor=f.down?'#fff9cb':'#ddad5e';c.shadowBlur=f.down?18:8;line(c,[f.x,f.y],endpoint,'#ffe09b',13);c.shadowBlur=0;line(c,[f.x,f.y],endpoint,'#fff5d9',3);circ(c,f.x,f.y,6,'#80552f')}
   for(let i=0;i<trail.length;i++){const p=trail[i];c.globalAlpha=.47*(i+1)/trail.length;circ(c,p.x,p.y,2+5*i/trail.length,'#ffeea6')}c.globalAlpha=1;
-  const b=s.ball,g=c.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,P.R+1);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#fff0b0');g.addColorStop(1,'#bc7d2d');c.shadowColor='#ffe18a';c.shadowBlur=15;circ(c,b.x,b.y,P.R,g);c.shadowBlur=0;
+  for(const [i,b] of [s.ball,...s.extra].entries()){const g=c.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,P.R+1);g.addColorStop(0,'#ffffff');g.addColorStop(.4,['#fff0b0','#b7f3ff','#f7c2ff'][i%3]);g.addColorStop(1,['#bc7d2d','#227fa6','#924ebe'][i%3]);c.shadowColor=b.ramp?'#fff6bb':['#ffe18a','#8befff','#e8a1ff'][i%3];c.shadowBlur=15;circ(c,b.x,b.y,P.R,g);c.shadowBlur=0}
   for(const p of glows){c.globalAlpha=p.life/.38;c.strokeStyle=p.color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,10+(1-p.life/.38)*42,0,Math.PI*2);c.stroke()}c.globalAlpha=1;
   for(const p of particles){c.globalAlpha=Math.min(1,p.life*2);circ(c,p.x,p.y,p.r,p.color)}c.globalAlpha=1;
   for(const p of floats){c.globalAlpha=Math.min(1,p.life*2);c.font='900 14px sans-serif';c.fillStyle=p.color;c.fillText(p.text,p.x,p.y-9)}c.globalAlpha=1;
-  if(s.combo>1&&s.phase==='play'){c.font='900 18px sans-serif';c.fillStyle='#ffebae';c.shadowColor='#f5bc5b';c.shadowBlur=8;c.fillText('COMBO ×'+s.combo,180,338);c.shadowBlur=0}
+  if(s.combo>1&&s.phase==='play'){c.font='900 18px sans-serif';c.fillStyle='#ffebae';c.shadowColor='#f5bc5b';c.shadowBlur=8;c.fillText('COMBO ×'+s.combo,180,390);c.shadowBlur=0}
+  if(s.multiball){c.fillStyle='#ffdfa6';c.font='900 16px sans-serif';c.shadowColor='#f4af7b';c.shadowBlur=12;c.fillText('MULTIBALL • '+(1+s.extra.length),180,365);c.shadowBlur=0}
   if(flash>0){c.fillStyle='rgba(255,229,173,'+Math.min(.17,flash*.24)+')';c.fillRect(0,0,P.W,P.H)}
   if(s.phase!=='play'){
    c.fillStyle='#0b1228d9';c.fillRect(30,321,300,70);c.fillStyle='#ffe8a4';c.font='900 23px sans-serif';c.shadowColor='#f4ad57';c.shadowBlur=10;c.fillText(s.phase==='over'?'GAME OVER':'READY TO LAUNCH',180,350);c.shadowBlur=0;c.font='800 12px sans-serif';c.fillText(s.phase==='over'?'SCORE '+s.score:'発射力を選んでスタート',180,372);
@@ -6977,7 +7044,7 @@ const GP124=(()=>{
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
   list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
-  list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ルーン・フィーバー・守護の光',openPin123));
+  list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
