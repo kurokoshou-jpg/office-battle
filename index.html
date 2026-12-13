@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=118, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=119, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3905,7 +3905,8 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('マスと経験値',table(['マス','効果'],[['魔物','勝利で150 XP'],['経験値','100 XP'],['BP','50〜200 BP'],['カード','R以上ランダム'],['ガチャ券','単品1枚'],['休み','次回1回消費・移動なし']]),table(['召喚Lv','累計XP','ATK/DEF補正'],[0,100,250,450,700].map((xp,i)=>[i+1,xp,'+'+i*5+'%'])),note111('補正はすごろく限定。ボス勝利または日付変更でレベルリセット。')),
     block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
-    block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし']))
+    block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
+    block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし']))
    ],
    advanced:()=>[
     block111('公式カード性能上限（GM連動）',grid111(card111('ATK・DEF',fmtN(c.stat),'各上限'),card111('効果量',fmtN(c.amount),'上限'),card111('全体攻撃ATK',fmtN(c.allAttack),'上限')),table(['レア度','性能上限'],d.ranks.map(x=>[x.rank,x.cap+' pt'])),chapter('倍率・能力コストを表示',false,table(['カード分類','倍率'],d.ratios),table(['能力','基準コスト（pt）'],d.costs),note111('固定値方式では倍率不使用。効果量、発動条件、対象範囲、追加能力でポイントが変化。'))),
@@ -5742,6 +5743,143 @@ function createSlot116(onBack){
 }
 
 </script>
+<script id="blackjack-core119">
+// Stage 119 – independent, free blackjack; no currency, payouts or changes to owned cards.
+const Blackjack119=(()=>{
+ const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+ const deck=()=>suits.flatMap(suit=>ranks.map(rank=>({suit,rank,id:suit+rank})));
+ function shuffled(rng=Math.random){const list=deck();for(let i=list.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
+ function score(cards){
+  let total=0,aces=0;
+  for(const c of cards){if(!ranks.includes(c?.rank))throw Error('カード不正');if(c.rank==='A'){aces++;total+=1}else total+=['J','Q','K'].includes(c.rank)?10:Number(c.rank)}
+  const soft=aces>0&&total+10<=21;if(soft)total+=10;
+  return {total,soft,bust:total>21,natural:cards.length===2&&total===21};
+ }
+ function take(g,hand){if(!g.deck.length)throw Error('山札がありません');hand.push(g.deck.pop())}
+ function finish(g,outcome,reason){g.phase='done';g.outcome=outcome;g.reason=reason;return g}
+ function start(rng=Math.random,prepared=null){
+  const g={deck:prepared?prepared.slice():shuffled(rng),player:[],dealer:[],phase:'player',outcome:null,reason:''};
+  take(g,g.player);take(g,g.dealer);take(g,g.player);take(g,g.dealer);
+  const p=score(g.player),d=score(g.dealer);
+  if(p.natural&&d.natural)finish(g,'draw','双方ブラックジャック');
+  else if(p.natural)finish(g,'win','ブラックジャック！');
+  else if(d.natural)finish(g,'lose','ディーラーがブラックジャック');
+  return g;
+ }
+ function hit(g){
+  if(g.phase!=='player')return false;
+  take(g,g.player);const p=score(g.player);
+  if(p.bust)finish(g,'lose','21を超えてバースト');
+  else if(p.total===21)g.phase='dealer';
+  return true
+ }
+ function stand(g){if(g.phase!=='player')return false;g.phase='dealer';return true}
+ function dealerStep(g){
+  if(g.phase!=='dealer')return false;
+  const d=score(g.dealer);
+  if(d.total<17){take(g,g.dealer);return true}
+  const p=score(g.player);
+  if(d.bust)finish(g,'win','ディーラーがバースト');
+  else if(p.total>d.total)finish(g,'win','ディーラーより21に近い');
+  else if(p.total===d.total)finish(g,'draw','同じ合計点');
+  else finish(g,'lose','ディーラーの合計点が上');
+  return false;
+ }
+ return {suits,ranks,deck,shuffled,score,start,hit,stand,dealerStep};
+})();
+
+</script>
+<script id="blackjack-ui119">
+function createBlackjack119(onBack){
+ 'use strict';
+ const e=(tag,text='',cls='')=>node(tag,text,cls),d=e('dialog');d.id='bj119';d.setAttribute('aria-label','ブラックジャック');document.body.append(d);
+ const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
+ let game=null,busy=false,timer=0,generation=0,refs=null,art=new Map(),stats={rounds:0,win:0,lose:0,draw:0},counted=false;
+ const scoreText=s=>s.bust?s.total+'（バースト）':s.natural?'21・BLACKJACK':s.soft?(s.total-10)+' / '+s.total:s.total+'';
+ function stop(){generation++;clearTimeout(timer);busy=false;game=null;counted=false;}
+ d.addEventListener('close',()=>{stop();onBack()});
+ const later=(fn,delay,gen)=>{timer=setTimeout(()=>{if(gen===generation&&d.open)fn()},delay)};
+ function artForRound(){
+  // The 52 physical cards are separate from the collectible cards. Use art only as a decoration.
+  const cards=(Array.isArray(state.cards)?state.cards:[]).filter(c=>c&&typeof c.image==='string'&&c.image);
+  art=new Map();if(cards.length)Blackjack119.deck().forEach((c,i)=>art.set(c.id,cards[i%cards.length]));
+ }
+ function face(card,hidden=false,animate=false){
+  const wrap=e('div','','bjCard119'+(hidden?' back':'')+(animate?' dealing':''));
+  if(hidden){wrap.setAttribute('aria-label','伏せられたカード');wrap.append(e('span','✦','bjBackMark119'));return wrap}
+  const red=card.suit==='♥'||card.suit==='♦';wrap.classList.toggle('red',red);
+  wrap.setAttribute('aria-label',card.rank+' '+card.suit);
+  const image=art.get(card.id);
+  if(image){const im=e('img');im.alt='';im.decoding='async';im.src=image.image;im.onerror=()=>im.remove();wrap.append(im)}
+  else wrap.append(e('span',card.suit,'bjSuit119'));
+  const label=card.rank+' '+card.suit;
+  wrap.append(e('b',label,'bjCorner119 top'),e('b',label,'bjCorner119 bottom'));
+  return wrap
+ }
+ function section(title,player=false){
+  const box=e('section','','bjHand119'+(player?' yours':'')),heading=e('div','','bjHandHead119'),score=e('strong','—','bjScore119'),cards=e('div','','bjCards119');
+  heading.append(e('h3',title),score);box.append(heading,cards);return {box,score,cards}
+ }
+ function paintHand(ref,hand,hidden=false,limit=hand.length,animate=false){
+  const visible=hand.slice(0,limit);ref.cards.replaceChildren(...visible.map((c,i)=>face(c,hidden&&i===1,animate&&i===visible.length-1)));
+  const shown=hidden?visible.slice(0,1):visible;
+  ref.score.textContent=shown.length?scoreText(Blackjack119.score(shown))+(hidden&&visible.length>1?' + ?':''):'—';
+ }
+ function paintStats(){const s=stats;refs.stats.textContent='今回の戦績：'+s.win+'勝 '+s.lose+'敗 '+s.draw+'分 ／ '+s.rounds+'戦'}
+ function status(text,cls=''){refs.status.className='bjStatus119'+(cls?' '+cls:'');refs.status.textContent=text}
+ function controls(){
+  const phase=game?.phase;
+  refs.hit.disabled=busy||phase!=='player';refs.stand.disabled=busy||phase!=='player';
+  refs.next.disabled=busy||!!game&&phase!=='done';
+  refs.next.textContent=phase==='done'?'もう一度遊ぶ（無料）':'ゲーム開始（無料）'
+ }
+ function show(){
+  stop();stats={rounds:0,win:0,lose:0,draw:0};
+  const header=e('header','','bjHero119');header.append(e('small','✦ ROYAL BLACKJACK ✦'),e('h2','♠ ブラックジャック ♥'),e('p','ディーラーより21に近づけよう！'));
+  const back=button('戻る',()=>d.close(),'bjBack119'),table=e('div','','bjTable119'),dealer=section('👑 ディーラー'),player=section('★ あなた',true),result=e('div','ゲーム開始を押してスタート！','bjStatus119');result.setAttribute('role','status');result.setAttribute('aria-live','polite');
+  const actions=e('div','','bjActions119'),hit=button('ヒット ＋1枚',onHit,'bjHit119'),stand=button('スタンド 確定',onStand,'bjStand119'),next=button('ゲーム開始（無料）',begin,'bjStart119'),stat=e('p','','bjStats119');
+  actions.append(hit,stand);table.append(dealer.box,result,player.box,actions,next,stat);
+  const rules=e('details','','bjRules119');rules.append(e('summary','遊び方'),e('p','21を超えず、相手より21に近い方が勝利。Aは1または11、J・Q・Kは10。最初の2枚が21ならブラックジャック。ディーラーは16以下で引き、17以上で止まります（ソフト17も停止）。同点は引き分け。'),e('p','標準トランプ52枚を毎回シャッフル。保有カードの画像は装飾のみで、カード能力・レア度は影響しません。無料プレイなので賭け・分割・倍掛け・景品交換はありません。'));
+  refs={dealer,player,status:result,hit,stand,next,stats:stat};d.replaceChildren(header,back,table,rules);paintStats();controls();
+  d.scrollTop=0;
+ }
+ function end(){
+  if(!game||game.phase!=='done')return;
+  busy=false;paintHand(refs.dealer,game.dealer,false);paintHand(refs.player,game.player,false);
+  if(!counted){counted=true;stats.rounds++;stats[game.outcome]++;paintStats()}
+  const label=game.outcome==='win'?'✦ 勝利！ ✦':game.outcome==='lose'?'敗北':'引き分け';
+  status(label+'　'+game.reason,game.outcome);controls()
+ }
+ function begin(){
+  if(busy||!d.open||game&&game.phase!=='done')return;
+  const gen=++generation;clearTimeout(timer);counted=false;artForRound();
+  try{game=Blackjack119.start()}catch(err){status(err.message);return}
+  busy=true;controls();status('カードを配っています…');
+  paintHand(refs.player,game.player,false,0);paintHand(refs.dealer,game.dealer,true,0);
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,delay=reduced?10:230;
+  const sequence=[[refs.player,game.player,false,1],[refs.dealer,game.dealer,true,1],[refs.player,game.player,false,2],[refs.dealer,game.dealer,true,2]];
+  let i=0;
+  const next=()=>{if(i<sequence.length){paintHand(...sequence[i++],true);later(next,delay,gen);return}busy=false;if(game.phase==='done')end();else{status('ヒットでもう1枚、またはスタンドで確定。');controls()}};
+  next()
+ }
+ function onHit(){
+  if(busy||game?.phase!=='player')return;
+  const gen=generation;busy=true;
+  Blackjack119.hit(game);paintHand(refs.player,game.player,false,game.player.length,true);controls();
+  later(()=>{busy=false;if(game.phase==='done')end();else if(game.phase==='dealer')dealerTurn();else{status('現在 '+scoreText(Blackjack119.score(game.player))+' 点。 もう1枚引く？');controls()}},220,gen)
+ }
+ function onStand(){if(busy||game?.phase!=='player')return;Blackjack119.stand(game);dealerTurn()}
+ function dealerTurn(){
+  if(game?.phase!=='dealer')return;
+  busy=true;controls();paintHand(refs.dealer,game.dealer,false,game.dealer.length,true);status('ディーラーのターン…');
+  const gen=generation,reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,delay=reduced?10:520;
+  const step=()=>{const drew=Blackjack119.dealerStep(game);paintHand(refs.dealer,game.dealer,false,game.dealer.length,drew);if(game.phase==='done')end();else later(step,delay,gen)};
+  later(step,delay,gen)
+ }
+ return {dialog:d,open(){if(d.open)return;show();d.showModal()}};
+}
+
+</script>
 <script id="race-ui114">
 (()=>{
  'use strict';
@@ -5751,6 +5889,7 @@ function createSlot116(onBack){
  const casino=el('dialog');casino.id='casino115';casino.setAttribute('aria-label','カジノ');document.body.append(casino);
  let casinoReturn=false;
  const slot=createSlot116(()=>openCasino115());
+ const blackjack=createBlackjack119(()=>openCasino115());
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -5888,14 +6027,18 @@ function createSlot116(onBack){
   if(!casino.open||slot.dialog.open)return;casino.close();
   try{slot.open()}catch(e){openCasino115()}
  }
+ function openBlackjack119(){
+  if(!casino.open||blackjack.dialog.open)return;casino.close();
+  try{blackjack.open()}catch(e){openCasino115()}
+ }
  function openCasino115(){
-  if(casino.open||d.open||slot.dialog.open)return;
+  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open)return;
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
-  list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','今後追加予定',null));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','現在は召喚獣グランプリと魔法のスロットを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
@@ -5998,4 +6141,42 @@ function createSlot116(onBack){
 #slot116 .slotCabinet116.slotCherry118:not(.isJackpot){border-color:#ff91a9;box-shadow:0 0 19px #ff7796ab,inset 0 0 15px #ff98a64d}
 #slot116 .slotHitRow117.watermelon,#slot116 .slotRole116.watermelon{background:#244a35;border:1px solid #8ad28c}
 #slot116 .slotHitRow117.cherry,#slot116 .slotRole116.cherry{background:#58303e;border:1px solid #ee91aa}
+</style>
+
+<style id="blackjack-style119">
+#bj119{box-sizing:border-box;width:min(96vw,710px);max-height:92dvh;overflow:auto;color:#fff3d4;background:radial-gradient(ellipse at top,#503b4c,#162b39 55%,#1d1e33);border:2px solid #ecca7a;border-radius:18px;padding:12px;box-shadow:0 0 32px #e7c16b66}
+#bj119::backdrop{background:#080610dc}
+#bj119 .bjHero119{text-align:center;padding:12px 5px;border:1px solid #e2c17c;background:linear-gradient(135deg,#49354d,#184f43,#46364e);border-radius:11px}
+#bj119 .bjHero119 small{font-size:10px;letter-spacing:.16em;color:#f5d68c}#bj119 .bjHero119 h2{color:#ffe4a2;margin:5px 0;font-size:clamp(22px,5.7vw,31px)}#bj119 .bjHero119 p{font-size:12px;margin:5px}
+#bj119 .bjBack119{margin:7px 0;min-height:44px;width:100%}
+#bj119 .bjTable119{background:radial-gradient(ellipse at 50% 30%,#376c55,#164435 60%,#12382e);border:3px solid #b58a4e;border-radius:18px;padding:9px;box-shadow:inset 0 0 0 2px #f3d78b45,0 0 20px #172c29;font-variant-numeric:tabular-nums}
+#bj119 .bjHand119{min-width:0;border:1px solid #b9a774;border-radius:9px;padding:6px;background:#0a2b26a0}
+#bj119 .bjHand119.yours{border-color:#ffe0a0;background:#173f2ec5}
+#bj119 .bjHandHead119{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:5px}
+#bj119 .bjHandHead119 h3{font-size:15px;color:#ffe4a7;margin:4px 0}
+#bj119 .bjScore119{background:#16332b;border:1px solid #b49959;color:#ffeab6;padding:4px 9px;border-radius:7px;font-size:clamp(15px,4vw,20px);text-align:right}
+#bj119 .bjCards119{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:105px;padding:5px 0}
+#bj119 .bjCard119{position:relative;width:clamp(50px,17vw,86px);height:clamp(76px,24vw,124px);border:2px solid #ffe6b5;border-radius:7px;overflow:hidden;background:linear-gradient(145deg,#fff3d9,#d6c6a6);color:#182232;box-shadow:0 3px 6px #0007;box-sizing:border-box;flex:none}
+#bj119 .bjCard119 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bj119 .bjCard119.red{color:#a11727}
+#bj119 .bjCard119 .bjSuit119{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(24px,8vw,42px)}
+#bj119 .bjCorner119{position:absolute;z-index:2;color:inherit;background:#fff5df;border-radius:3px;font-size:clamp(11px,3.5vw,17px);padding:2px;line-height:1.1;font-weight:900;text-shadow:none;white-space:nowrap}
+#bj119 .bjCorner119.top{top:2px;left:2px}#bj119 .bjCorner119.bottom{bottom:2px;right:2px}
+#bj119 .bjCard119.back{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#4c2858 0 8px,#633d70 8px 11px,#25424a 11px 19px);border:2px solid #e8c878;box-shadow:inset 0 0 0 3px #172d42}
+#bj119 .bjBackMark119{color:#ffe29b;font-size:36px;text-shadow:0 0 10px #ffc95f}
+#bj119 .bjCard119.dealing{animation:bjDeal119 .23s ease-out}@keyframes bjDeal119{from{opacity:.15;transform:translateY(-12px) rotate(-4deg)}to{opacity:1;transform:none}}
+#bj119 .bjStatus119{min-height:43px;display:grid;place-items:center;text-align:center;margin:8px 0;padding:6px;border:1px solid #bba76c;border-radius:7px;background:#263b35;color:#fff0c3;font-size:clamp(12px,3.8vw,17px);font-weight:800}
+#bj119 .bjStatus119.win{background:linear-gradient(100deg,#66502a,#3b5d39);border-color:#ffe48d;box-shadow:0 0 16px #e5c461;color:#fff2bb}
+#bj119 .bjStatus119.lose{border-color:#d79189;background:#4a3336}#bj119 .bjStatus119.draw{border-color:#aac8d0;background:#304a52}
+#bj119 .bjActions119{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 6px}
+#bj119 .bjActions119 button,#bj119 .bjStart119{width:100%;min-height:46px;border:1px solid #c6ad71;border-radius:9px;color:#fff0cf;font-size:15px;font-weight:850;background:#28564c}
+#bj119 .bjActions119 .bjStand119{background:#294563}#bj119 .bjStart119{min-height:51px;background:linear-gradient(120deg,#a8752c,#ffeab0,#a77529)!important;color:#36250a!important;border-color:#ffe6a0;box-shadow:0 0 11px #e4be6a77}
+#bj119 button:disabled{opacity:.43;box-shadow:none}
+#bj119 .bjStats119{color:#dfddc8;font-size:11px;text-align:center;margin:8px 0 1px}
+#bj119 .bjRules119{margin:10px 0;padding:8px;background:#203246;border:1px solid #8b856a;border-radius:8px;font-size:12px;line-height:1.55}
+#bj119 .bjRules119 summary{display:list-item;cursor:pointer;color:#ffe3a5;font-weight:800;padding:4px}
+#bj119 .bjRules119 p{margin:6px 0}
+@media(max-width:370px){#bj119{padding:8px}#bj119 .bjTable119{padding:6px}#bj119 .bjCards119{gap:4px;min-height:85px}}
+@media(prefers-reduced-motion:reduce){#bj119 .bjCard119.dealing{animation:none}}
+
 </style>
