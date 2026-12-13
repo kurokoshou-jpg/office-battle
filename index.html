@@ -2596,7 +2596,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=141, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=142, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -4243,7 +4243,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚すごろく',grid111(card111('マップ','12マス × 2周','最終ボスへ'),card111('無料','5回 / 日','サイコロ'),card111('追加','10 BP / 回','購入分繰り越し'),card111('刻印','2個','クリア報酬・最大5個')),note111('当日終了・翌日リセット。魔物戦LP3000、最終ボスLP8000。')),
     block111('マスと経験値',table(['マス','効果'],[['魔物','勝利で150 XP'],['経験値','100 XP'],['BP','50〜200 BP'],['カード','R以上ランダム'],['ガチャ券','単品1枚'],['休み','次回1回消費・移動なし']]),table(['召喚Lv','累計XP','ATK/DEF補正'],[0,100,250,450,700].map((xp,i)=>[i+1,xp,'+'+i*5+'%'])),note111('補正はすごろく限定。ボス勝利または日付変更でレベルリセット。')),
     block111('刻印の種類',table(['刻印','1回の効果'],Object.values(ADV_STAMPS108)),note111('召喚カード1枚につき1個。発動時消滅。未使用分は翌日にも持越し。')),
-    block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
+    block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['出走表','6体の画像・ATK/DEF・脚質・種族適性・レース特殊能力・予想勝率・オッズを表示'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['単勝予想','1着を予想し、0〜50BPを指定。的中はオッズ×賭け金（元金込み・端数切捨て）、外れは賭け金を失う。0BPは無料。出走確定時に精算し途中終了で取消不可'],['戦績','出走数・勝利数・最高記録を保存。カードは消費しない'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効、BPの消費なし'],['BP報酬','777 '+SLOT_BP138.jackpot+'／スイカ '+SLOT_BP138.watermelon+'／チェリー '+SLOT_BP138.cherry+'／同数字3つ '+SLOT_BP138.triple+'／ストレート '+SLOT_BP138.straight+'／ペア '+SLOT_BP138.pair+' BP'],['上限','1スピン最高配当の1役のみ・1日最大'+SLOT_CAP138+' BP。日本時間0時更新。上限後も無料で遊べる。カジノでBP報酬があるのはスロットのみ'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
     block111('魔導ガンナー',list111(['入口','カジノ → 魔導ガンナー'],['操作','敵のカード画像を直接タップして射撃。食べ物はタップで回復。障壁を押し続けると攻撃を防ぐ（射撃不可）'],['攻略','炎獄の火山・氷晶の神殿・雷鳴の天空城・大地の古代神殿の4エリア。初期HP100。リンゴ+15、パン+22、魔法の果実+30'],['ボス','高難度版：炎皇イグニスHP20・氷帝グレイスHP24・雷神ヴォルトHP28・地帝ガイアHP34。ボスは障壁中に通常弾を無効化。動く弱点は常時2ダメージ。氷は射撃遅延、雷は高速攻撃、土は高耐久・高威力。後半は増援あり。回復アイテムは5.5秒で消滅、出現頻度低下。通常戦とボス戦でBGM切替'],['記録','スコア・命中率・最大コンボ。無料、保有画像のみ使用しカードやBPの増減なし'])),
@@ -4509,7 +4509,7 @@ function bpPaint70(){
 }
 function bpRenderShop70(notice=''){
  const w=bpWallet70(),cfg=bpConfig70(),d=bpDialog70;if(!d)return;
- d.replaceChildren(node('h2','🏆 バトルポイント交換所'),node('div',w.balance.toLocaleString('ja-JP')+' BP','bp70Balance'),node('p','通信対戦：勝利 '+cfg.win+' BP／敗北 '+cfg.loss+' BP／引分 '+cfg.draw+' BP。通常CPU対戦・途中切断は対象外。日替わりボス討伐成功は当日1回のBP報酬・限定UR抽選（10%）。魔法のスロットは無料で1日最大'+SLOT_CAP138+' BP。券は単品ガチャの日次回数を消費しません。'),node('p',notice||'貯めたBPでガチャ券や限定装飾を交換できます。','bp70Notice'));
+ d.replaceChildren(node('h2','🏆 バトルポイント交換所'),node('div',w.balance.toLocaleString('ja-JP')+' BP','bp70Balance'),node('p','通信対戦：勝利 '+cfg.win+' BP／敗北 '+cfg.loss+' BP／引分 '+cfg.draw+' BP。通常CPU対戦・途中切断は対象外。日替わりボス討伐成功は当日1回のBP報酬・限定UR抽選（10%）。魔法のスロットは無料で1日最大'+SLOT_CAP138+' BP。召喚獣グランプリは任意で1レース最大50BPの単勝予想。券は単品ガチャの日次回数を消費しません。'),node('p',notice||'貯めたBPでガチャ券や限定装飾を交換できます。','bp70Notice'));
  const grid=node('div','','bp70Grid');
  for(const [id,label,,desc] of BP_ITEMS70){
   const cosmetic=id==='frame'||id==='background',p=cfg.items[id],box=node('div','','bp70Item');
@@ -5870,6 +5870,27 @@ button.navBack112:disabled,button.navProxy112:disabled{opacity:.45;cursor:not-al
 #race114 .raceResultList114{display:grid;gap:4px}#race114 .raceResultRow114{display:flex;align-items:center;gap:6px;border:1px solid #70839c;border-radius:8px;padding:5px;background:#1b2d42}
 #race114 .raceResultRow114.yours{border:2px solid #ffdf80;background:#4b3b29}#race114 .raceResultRow114 b{min-width:30px;font-size:13px}#race114 .raceResultRow114 .raceArt114{width:30px;height:39px;flex:none}#race114 .raceResultRow114 strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}#race114 .raceResultRow114 span{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
 @media(max-width:400px){#race114{padding:8px}#race114 .raceTrack114{gap:3px;padding:4px}#race114 .raceRoad114{height:42px}#race114 .racePiece114,#race114 .racePiece114 .raceArt114{width:31px;height:38px}#race114 .raceLaneName114{font-size:10px}}
+#race114 .raceBalance142{background:#1b3046;color:#ffe4a1;padding:10px;border:1px solid #bca271;border-radius:9px;font-size:16px;font-weight:bold}
+#race114 .raceInfluence142{background:#17283d;border:1px solid #9f8c65;border-radius:9px;padding:9px;margin:7px 0}
+#race114 .raceInfluence142 summary{color:#ffe5a4;font-weight:bold;cursor:pointer;padding:5px}
+#race114 .raceInfluence142>div{display:grid;grid-template-columns:80px 1fr;gap:8px;border-top:1px solid #5e7083;padding:8px 2px;font-size:12px}
+#race114 .raceInfluence142 strong{color:#ffe1a3}
+#race114 .raceBoard142{display:grid;gap:5px}
+#race114 .raceRunner142{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;margin:0;padding:7px;min-height:85px;background:linear-gradient(125deg,#26364e,#18223b);border:1px solid #817a69}
+#race114 .raceRunner142.chosen{border:2px solid #ffdc79;background:linear-gradient(125deg,#604b28,#263650);box-shadow:0 0 10px #edcd7177}
+#race114 .raceRunner142 .raceArt114{height:68px;width:52px}
+#race114 .raceRunnerInfo142,#race114 .raceOdds142{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+#race114 .raceRunnerInfo142 strong{font-size:14px;color:#ffe7a9}
+#race114 .raceRunnerInfo142 span,#race114 .raceRunnerInfo142 small{font-size:11px;color:#e7eafa;line-height:1.3}
+#race114 .raceOdds142{justify-items:end;text-align:right}
+#race114 .raceOdds142 strong{font-size:17px;color:#ffd675;white-space:nowrap}
+#race114 .raceOdds142 small{font-size:10px;color:#e9e2ce}
+#race114 .raceBet142{padding:10px;border:2px solid #d9b968;border-radius:12px;background:linear-gradient(140deg,#403226,#202e46);margin-top:12px}
+#race114 .raceQuick142{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#race114 .raceBetSummary142{font-weight:bold;color:#ffdf99;font-size:14px}
+#race114 .raceReceipt142{padding:13px;border:2px solid #a9b0c3;border-radius:10px;background:#23304b;color:#f6e9c5;text-align:center;font-weight:bold}
+#race114 .raceReceipt142.hit{border-color:#ffe18d;box-shadow:0 0 18px #f6c76577;background:linear-gradient(140deg,#6a4a23,#253b44);color:#fff0b1}
+
 
 </style>
 <script id="race-core114">
@@ -5894,11 +5915,11 @@ const Race114=(()=>{
   const phases={dash:.07,burst:.43,heal:.69,guard:.64,sweep:.52};
   return {atk,def,style,ability,skill,phase:phases[skill]??0,apt:course.apt.includes(c.race),speed:course.speed,endurance:course.endurance,skillScale:course.skill};
  }
- function simulate(cards,courseId='plain',rng=Math.random){
+ function simulate(cards,courseId='plain',rng=Math.random,trace=true){
   if(cards.length!==6||!cards.every(c=>c?.type==='召喚'))throw Error('召喚カード6枚が必要です');
   const racers=cards.map((c,i)=>{
    const p=profile(c,courseId);return {id:i,p,pos:0,finish:null,form:(rng()-.5)*7.8,drift:0,boost:0,slow:0,fired:false,fireAt:clamp(p.phase+(rng()-.5)*.10,.02,.90)};
-  }),frames=[{time:0,positions:racers.map(()=>0),events:[],finished:[]}];
+  }),frames=trace?[{time:0,positions:racers.map(()=>0),events:[],finished:[]}]:[];
   let tick=0;
   for(;tick<250&&racers.some(r=>r.finish===null);tick++){
    const t=tick*dt,events=[];
@@ -5924,7 +5945,7 @@ const Race114=(()=>{
     if(r.pos>=distance){r.finish=t+(distance-old)/rate;r.pos=distance;events.push({id:r.id,text:'ゴール！'});}
     if(r.boost>0)r.boost--;if(r.slow>0)r.slow--;
    }
-   frames.push({time:(tick+1)*dt,positions:racers.map(r=>r.pos/distance),events,finished:racers.filter(r=>r.finish!==null).sort((a,b)=>a.finish-b.finish||a.id-b.id).map(r=>r.id)});
+   if(trace)frames.push({time:(tick+1)*dt,positions:racers.map(r=>r.pos/distance),events,finished:racers.filter(r=>r.finish!==null).sort((a,b)=>a.finish-b.finish||a.id-b.id).map(r=>r.id)});
   }
   if(racers.some(r=>r.finish===null))throw Error('レースが完走しませんでした');
   const results=racers.map(r=>({id:r.id,time:r.finish})).sort((a,b)=>a.time-b.time||a.id-b.id);
@@ -5944,6 +5965,36 @@ const Race114=(()=>{
  }
  return {courses,styles,profile,simulate,stats,record};
 })();
+// Stage 142: virtual BP only; forecast uses independent simulation, never the actual result.
+const RaceBet142=(()=>{
+ const MAX=50,TRIALS=640;
+ function forecast(cards,course){
+  const counts=Array(6).fill(0);
+  let seed=2166136261;
+  const profiles=cards.map(c=>Race114.profile(c,course));
+  for(const ch of JSON.stringify([course,cards.map(c=>c.id),profiles]))seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+  const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let i=0;i<TRIALS;i++)counts[Race114.simulate(cards,course,rng,false).results[0].id]++;
+  return counts.map(n=>{
+   const p=(n+1)/(TRIALS+6);
+   // Conservative estimate limits payout inflation from sampling noise.
+   const upper=Math.min(1,p+2*Math.sqrt(p*(1-p)/TRIALS)+.015);
+   const odds=Math.max(10,Math.min(120,Math.floor(8.8/upper)));
+   return {chance:p,odds}; // odds in tenths (gross return including stake)
+  });
+ }
+ function payout(stake,odds){if(!Number.isSafeInteger(stake)||stake<0||stake>MAX||!Number.isInteger(odds)||odds<10||odds>120)throw Error('賭け金・オッズが不正です');return Math.floor(stake*odds/10)}
+ function settle(w,stake,bid,odds,winner){
+  if(!Number.isSafeInteger(w.balance)||!Number.isInteger(bid)||bid<0||bid>5||!Number.isInteger(winner)||winner<0||winner>5)throw Error('出走情報が不正です');
+  const possible=payout(stake,odds);
+  if(w.balance<stake)throw Error('利用可能BPが不足しています');
+  const paid=bid===winner?possible:0,net=paid-stake,after=w.balance+net;
+  if(!Number.isSafeInteger(after)||after<0)throw Error('BP上限');
+  w.balance=after;return {stake,bid,odds,winner,paid,net,after};
+ }
+ return {MAX,forecast,payout,settle};
+})();
+
 
 </script>
 <script id="slot-core116">
@@ -7644,7 +7695,7 @@ function createGun129(onBack){
  const pin=createPin123(()=>openCasino115());
  const gp=createGP124(()=>openCasino115());
  const gun=createGun129(()=>openCasino115());
- let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
+ let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='',prepared=null,betStake=0,betChoice=0,activeReceipt=null;
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
  const cardArt=c=>{
@@ -7660,7 +7711,7 @@ function createGun129(onBack){
    const x=el('div');x.append(el('small',k),el('strong',v));bar.append(x);
   }return bar;
  };
- function close(){if(running&&!confirm('今のレースを中止しますか？ 今回の戦績は記録されません。'))return;stop();d.close()}
+ function close(){if(running&&!confirm(activeReceipt?'レースの観戦を終了しますか？ BPの精算・戦績は保存済みです。':'今のレースを中止しますか？ 今回の戦績は記録されません。'))return;stop();d.close()}
  function stop(){runToken++;cancelAnimationFrame(raf);running=false;}
  d.addEventListener('cancel',e=>{if(running){e.preventDefault();close()}});
  d.addEventListener('close',()=>{if(running)stop();if(casinoReturn){casinoReturn=false;openCasino115()}});
@@ -7670,6 +7721,7 @@ function createGun129(onBack){
   const rows=owned();if(!rows.some(c=>c.id===selected))selected=rows[0]?.id||'';
   d.replaceChildren(header('自分の召喚カードで、栄光のゴールを目指せ！'),button('戻る',close),statsLine());
   if(notice)d.append(el('p',notice,'raceNotice114'));
+  if(state.race142?.stake>0)d.append(el('p',receiptText(state.race142),'raceHint114'));
   const cs=el('div','','raceCourses114');
   for(const [id,c] of Object.entries(Race114.courses)){
    const b=button('',()=>{course=id;drawSelect()},'raceCourse114'+(course===id?' chosen':''));
@@ -7680,7 +7732,7 @@ function createGun129(onBack){
   const filter=el('input');filter.type='search';filter.placeholder='カード名を検索';filter.setAttribute('aria-label','カード名を検索');filter.value=query;
   const select=el('select');select.setAttribute('aria-label','保有召喚カード');
   const preview=el('section','','racePreview114');
-  const start=button('🏁 無料でレース開始',begin,'raceStart114');
+  const start=button('🏇 出走表を確認する',begin,'raceStart114');
   function updatePreview(){
    const c=rows.find(c=>c.id===select.value);selected=c?.id||'';preview.replaceChildren();start.disabled=!c;if(!c)return;
    const pr=Race114.profile(c,course),words=el('div');words.append(el('strong',choose(c)),el('p',(c.rarity||'—')+' ｜ '+(c.race||'種族なし')+' ｜ '+pr.style+'型'),el('p','ATK '+pr.atk+' ／ DEF '+pr.def),el('p',pr.apt?'✦ コース適性あり':'コース適性：標準'),el('p','レース能力：'+(pr.ability||'なし')));
@@ -7692,7 +7744,7 @@ function createGun129(onBack){
    if(match.some(c=>c.id===selected))select.value=selected;updatePreview();
   }
   filter.oninput=()=>{query=filter.value;fill()};select.onchange=updatePreview;fill();
-  d.append(filter,select,preview,start,el('p','参加費無料・CPU5体・約20〜30秒。戦績のみ保存。カード・BP・景品の増減はありません。','raceHint114'));
+  d.append(filter,select,preview,start,el('p','CPU5体・約20〜30秒。出走表で性能・オッズを確認し、無料出走または最大50BPの単勝予想ができます。','raceHint114'));
  }
  function opponents(player){
   let pool=Array.isArray(pool60?.cards)?pool60.cards.filter(c=>c?.type==='召喚'):[];
@@ -7709,9 +7761,59 @@ function createGun129(onBack){
   if(running)return;
   const player=owned().find(c=>c.id===selected);if(!player){notice='保有召喚カードを選択してください';drawSelect();return}
   try{
-   const cards=[player,...opponents(player)],race=Race114.simulate(cards,course);notice='';renderRace(cards,race);
+   const cards=[player,...opponents(player)];prepared={cards,forecasts:RaceBet142.forecast(cards,course)};betChoice=0;betStake=0;notice='';drawBoard142();
   }catch(e){notice='レースを開始できません：'+e.message;drawSelect()}
  }
+ function receiptText(r){return '前回のBP予想：'+r.choice+' ／ '+(r.bid===r.winner?'的中！':'残念')+' ／ '+(r.net>=0?'+':'')+r.net+' BP（払戻 '+r.paid+' BP）'}
+ function influence142(){
+  const e=el('details','','raceInfluence142');e.append(el('summary','📖 レースに影響する要素（タップで詳細）'));
+  const rows=[['ATK','序盤のスピード。天空平原で有利'],['DEF','中盤〜終盤の持久力。白銀山岳で有利'],['種族','選択コースに適性があると速度アップ'],['脚質','逃げ・先行は序盤、差し・追い込みは終盤が得意'],['特殊能力','疾走＝スタートダッシュ／突進・攻撃力上昇＝中盤加速／回復・蘇生＝スタミナ回復／守備・守護＝鉄壁の走り／全体攻撃＝周囲の減速。複数ある場合は優先する1能力が発動'],['当日の調子','ランダムな速度差・能力発動時期・走行中の変化。レア度そのものに速度補正はない']];
+  for(const [k,v] of rows){const item=el('div');item.append(el('strong',k),el('span',v));e.append(item)}return e;
+ }
+ function drawBoard142(){
+  if(!prepared||running)return;mode='board';
+  const {cards,forecasts}=prepared,w=bpWallet70(),max=Math.min(RaceBet142.MAX,w.balance);
+  betStake=Math.min(max,Math.max(0,betStake));const cap=RaceBet142.MAX;
+  d.replaceChildren(header('出走表 ｜ '+Race114.courses[course].name),button('カード・コースを選び直す',()=>{prepared=null;drawSelect()}),el('p','利用可能残高：'+w.balance.toLocaleString('ja-JP')+' BP','raceBalance142'),influence142());
+  const board=el('div','','raceBoard142'),top=el('h3','出走6体から1着を予想');d.append(top,board);
+  const rows=[];
+  for(let i=0;i<cards.length;i++){
+   const c=cards[i],p=Race114.profile(c,course),f=forecasts[i],b=button('',()=>{betChoice=i;refresh()},'raceRunner142');
+   const body=el('div','','raceRunnerInfo142');body.append(el('strong',String(i+1)+'枠 '+choose(c)+(i===0?' ★あなた':'')),el('small',(c.rarity||'—')+' ｜ '+(c.race||'種族なし')+' ｜ '+p.style),el('span','ATK '+p.atk+' ／ DEF '+p.def),el('small',(p.apt?'✦ コース適性あり':'コース適性：標準')+' ｜ '+(p.ability||'レース能力なし')));
+   const odds=el('div','','raceOdds142');odds.append(el('strong',(f.odds/10).toFixed(1)+'倍'),el('small','勝率目安 '+(f.chance*100).toFixed(1)+'%'));
+   b.append(cardArt(c),body,odds);board.append(b);rows.push(b);
+  }
+  const panel=el('section','','raceBet142'),summary=el('p','','raceBetSummary142'),amount=el('input');amount.type='number';amount.min='0';amount.max=String(max);amount.step='1';amount.setAttribute('aria-label','賭けるBP（0から50まで）');amount.inputMode='numeric';
+  const quick=el('div','','raceQuick142');
+  for(const n of [0,10,25,50]){const b=button(n===0?'無料':n+' BP',()=>{betStake=Math.min(n,max);refresh()});b.disabled=n>max;quick.append(b)}
+  const start=button('',launch142,'raceStart114');
+  function refresh(){
+   rows.forEach((b,i)=>{b.classList.toggle('chosen',i===betChoice);b.setAttribute('aria-pressed',String(i===betChoice))});amount.value=String(betStake);
+   const f=forecasts[betChoice];summary.textContent=betStake?'予想：'+choose(cards[betChoice])+' ／ 的中時 '+RaceBet142.payout(betStake,f.odds)+' BP 払戻（賭け金込み）／ 外れ −'+betStake+' BP':'0 BPで無料出走（BP増減なし）';
+   start.textContent=betStake?'🏁 '+betStake+' BPで予想して出走':'🏁 無料でレース開始';
+  }
+  amount.onchange=()=>{let n=Number(amount.value);betStake=Number.isFinite(n)?Math.min(max,Math.max(0,Math.floor(n))):0;refresh()};
+  panel.append(el('h3','単勝予想 ｜ 1レース最大 '+cap+' BP'),quick,amount,summary,start,el('p','オッズは事前シミュレーションによる目安です。出走確定時にBP精算・戦績を保存します。途中終了や再読み込みで取り消せません。BPはゲーム内専用で、現金等への交換はできません。','raceHint114'));
+  d.append(panel);refresh();d.scrollTop=0;
+ }
+ function launch142(){
+  if(running||!prepared||mode!=='board')return;
+  const {cards,forecasts}=prepared,stake=betStake,bid=betChoice,odds=forecasts[bid].odds;
+  try{
+   if(stake&&!confirm(choose(cards[bid])+' の単勝に '+stake+' BP？\n的中時 '+RaceBet142.payout(stake,odds)+' BPを払戻（賭け金込み）。途中終了で取り消せません。'))return;
+   if(stake>bpWallet70().balance)throw Error('利用可能BPが不足しています');
+   const race=Race114.simulate(cards,course);let receipt=null;
+   if(stake){
+    bpCommit70((w,next)=>{
+     receipt=RaceBet142.settle(w,stake,bid,odds,race.results[0].id);
+     receipt.choice=choose(cards[bid]);receipt.winnerName=choose(cards[receipt.winner]);
+     next.race142=receipt;next.race114=Race114.record(next.race114,course,race.results);
+    });
+   }
+   prepared=null;notice='';renderRace(cards,race,receipt);
+  }catch(e){notice='レースを開始できません：'+e.message;prepared=null;drawSelect()}
+ }
+
  function recordResult(race){
   try{
    const raw=localStorage.getItem(key);
@@ -7721,10 +7823,10 @@ function createGun129(onBack){
    return '戦績を保存しました';
   }catch(e){return '戦績は未保存：'+e.message}
  }
- function renderRace(cards,race){
-  mode='race';running=true;const token=++runToken;const c=Race114.courses[course];
+ function renderRace(cards,race,receipt=null){
+  activeReceipt=receipt;mode='race';running=true;const token=++runToken;const c=Race114.courses[course];
   d.replaceChildren(header(c.icon+' '+c.name+' ／ 6体出走'),button('レース中止',close,'raceCancel114'));
-  const hud=el('div','','raceHud114'),clock=el('strong','0.0 秒'),leader=el('span','スタート準備'),call=el('div','まもなくスタート！','raceCall114');call.setAttribute('role','status');call.setAttribute('aria-live','polite');hud.append(clock,leader);d.append(hud,call);
+  const hud=el('div','','raceHud114'),clock=el('strong','0.0 秒'),leader=el('span','スタート準備'),call=el('div','まもなくスタート！','raceCall114');call.setAttribute('role','status');call.setAttribute('aria-live','polite');hud.append(clock,leader);d.append(hud,call);if(receipt)d.append(el('p','単勝予想：'+receipt.choice+' ｜ '+receipt.stake+' BP','raceBalance142'));
   const lanes=el('div','','raceTrack114 '+course),items=[];
   for(const [i,card] of cards.entries()){
    const lane=el('div','','raceLane114'+(i===0?' player':'')),name=el('div','','raceLaneName114'),rank=el('b','—'),label=el('strong',(i===0?'★ あなた：':'CPU '+i+'：')+choose(card)),style=el('small',Race114.profile(card,course).style+'型');
@@ -7749,20 +7851,20 @@ function createGun129(onBack){
    const phase=Math.floor(Math.min(99.9,positions[order[0]]*100)/25);
    if(phase>lastPhase&&elapsed-lastAnnounce>1.3){lastPhase=phase;announce(['スタート！ 一斉に飛び出した！','中盤戦、'+choose(cards[order[0]])+'が先頭！','第3区間、'+choose(cards[order[0]])+'を追う展開！','最終直線！ 最後まで勝敗はわからない！'][phase]);lastAnnounce=elapsed}
    if(elapsed>=race.duration+.5){
-    if(!printedFinish){printedFinish=true;running=false;const saved=recordResult(race);showResults(cards,race,saved);}return
+    if(!printedFinish){printedFinish=true;running=false;const saved=receipt?'BP・戦績を保存しました':recordResult(race);showResults(cards,race,saved,receipt);}return
    }raf=requestAnimationFrame(step)
   };
   raf=requestAnimationFrame(step);
  }
- function showResults(cards,race,saved){
+ function showResults(cards,race,saved,receipt=null){
   mode='result';const rank=race.results.findIndex(x=>x.id===0)+1;
   d.replaceChildren(header(rank===1?'🏆 優勝！ おめでとう！':'あなたの順位：第'+rank+'位'),button('戻る',close),statsLine());
   const podium=el('div','','racePodium114');
   for(const i of [1,0,2]){const r=race.results[i],c=cards[r.id],p=el('div','','racePod114 rank'+(i+1));p.append(el('strong',['🥇 優勝','🥈 2位','🥉 3位'][i]),cardArt(c),el('b',choose(c)),el('small',r.time.toFixed(2)+'秒'));podium.append(p)}
-  d.append(podium,heading('全着順'));
+  if(receipt){const hit=receipt.bid===receipt.winner,box=el('section','','raceReceipt142'+(hit?' hit':''));box.append(el('h3',hit?'✦ 単勝的中！ ✦':'単勝予想：不的中'),el('p','予想 '+receipt.choice+' ／ 1着 '+receipt.winnerName),el('strong',(receipt.net>=0?'+':'')+receipt.net+' BP'),el('p','賭け金 '+receipt.stake+' BP ／ 払戻 '+receipt.paid+' BP ／ 残高 '+receipt.after+' BP'));d.append(box)}d.append(podium,heading('全着順'));
   const list=el('div','','raceResultList114');
   race.results.forEach((r,i)=>{const x=el('div','','raceResultRow114'+(r.id===0?' yours':''));x.append(el('b',String(i+1)+'位'),cardArt(cards[r.id]),el('strong',choose(cards[r.id])+(r.id===0?'（あなた）':'')),el('span',r.time.toFixed(2)+'秒'));list.append(x)});
-  d.append(list,el('p',saved,'raceNotice114'),button('もう一度出走する',begin,'raceStart114'),button('カード・コースを選び直す',()=>{notice='';drawSelect();d.scrollTop=0}));d.scrollTop=0;
+  d.append(list,el('p',saved,'raceNotice114'),button('次の出走表を見る',begin,'raceStart114'),button('カード・コースを選び直す',()=>{notice='';drawSelect();d.scrollTop=0}));d.scrollTop=0;
  }
  function openRace115(){
   if(d.open||!casino.open)return;
@@ -7815,9 +7917,9 @@ function createGun129(onBack){
   list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
   list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
-  list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
+  list.append(lobbyActivity115('🏇','召喚獣グランプリ','出走表で6体の能力・オッズを確認！ 無料出走／最大50BP単勝予想',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','無料で役を揃えてBP獲得！ 1日最大'+SLOT_CAP138+' BP',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。BPがもらえるのは魔法のスロットだけ（1日最大'+SLOT_CAP138+' BP）。ほかのゲームにはBP・コイン・景品の増減はありません。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。その他のゲームはBP増減なし。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
