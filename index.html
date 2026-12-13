@@ -2510,7 +2510,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=133, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=134, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -2593,10 +2593,160 @@ const sec=document.querySelectorAll('.ui33actions')[2];if(sec)sec.prepend(btn('�
 })();
 
 </script>
+<style id="effect-guide134">
+/* Visual Effect Archives, scoped to the new guide only */
+.eg134{max-width:1050px;margin:0 auto;color:#edf5ff;padding:0 0 22px;--egGold:#f3cc88;--egMuted:#b7cde8;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+.egTop134{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;z-index:2;background:linear-gradient(125deg,#172946,#192039 65%,#3c2c45);border:1px solid #94734f;border-radius:16px;padding:12px 15px;box-shadow:0 7px 24px #080b16c7}
+.egBrand134{min-width:0}.egEyebrow134{display:block;color:#efc181;letter-spacing:2px;font-size:10px;font-weight:800}.egBrand134 h2{margin:4px 0!important;line-height:1.15;font-size:clamp(22px,5.5vw,33px);color:#fff4ce;text-shadow:0 0 12px #d7ab7855}.egBrand134 p{font-size:11px;line-height:1.45;color:#c0d4ec;margin:4px 0 0!important}.eg134 .egClose134{width:auto!important;white-space:nowrap;min-height:42px;font-size:12px;font-weight:850;background:#212e47!important;color:#fff1d0!important;border:1px solid #bd9d76!important;border-radius:10px!important;padding:9px 12px!important}
+.egTools134{padding:11px 0 7px;display:grid;gap:8px}.egSearch134{display:flex;align-items:center;gap:7px;border:1px solid #6986aa;border-radius:11px;background:#172943;padding:5px 7px;box-shadow:0 3px 12px #03081388}.egSearch134>span{font-size:17px;padding-left:3px}.egSearch134 input{min-width:0;flex:1;margin:0!important;background:#101c2f!important;color:#f1f7ff!important;border:1px solid #405c80!important;border-radius:8px!important;padding:10px!important;font-size:16px!important;width:auto!important}.eg134 button.egSmall134{width:auto!important;min-height:33px!important;font-size:11px;font-weight:800;background:#25364d!important;border:1px solid #7891ae!important;color:#edf6ff!important;padding:5px 9px!important;white-space:nowrap;border-radius:8px!important}
+.egTabs134,.egCats134{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.eg134 button.egTab134,.eg134 button.egCat134{width:auto!important;min-height:34px!important;padding:6px 10px!important;white-space:nowrap;font-size:12px;font-weight:800;border:1px solid #4c6383!important;background:#182740!important;color:#cbe0f5!important;border-radius:10px!important;box-shadow:none!important;margin:0!important}.eg134 button.egTab134.active{background:linear-gradient(135deg,#d9a465,#f7dba0)!important;color:#2a2235!important;border-color:#ffecc7!important}.eg134 button.egCat134{font-size:11px;min-height:31px!important;background:#102139!important;padding:5px 8px!important}.eg134 button.egCat134.active{background:#305776!important;border-color:#96d5ed!important;color:#f2fbff!important}
+.egCount134{font-size:12px;font-weight:800;color:#bee0f6;text-align:right;letter-spacing:.2px}
+.egGrid134{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:9px;align-items:start}.egTile134{--tone:#9eb9d9;--toneBg:#23354a;min-width:0;overflow:hidden;border:1px solid var(--tone);border-radius:13px;background:linear-gradient(140deg,var(--toneBg),#111d30 65%);box-shadow:0 4px 11px #02050f6e}.egTile134[data-cat="攻撃・強化"]{--tone:#ffb178;--toneBg:#482b37}.egTile134[data-cat="防御・回復"]{--tone:#82e4c3;--toneBg:#214644}.egTile134[data-cat="召喚・墓地"]{--tone:#c8b4ff;--toneBg:#3d305c}.egTile134[data-cat="手札・山札"]{--tone:#80d2ff;--toneBg:#244561}.egTile134[data-cat="妨害・破壊"]{--tone:#ffa3ba;--toneBg:#482b49}
+.eg134 button.egTileBtn134{display:flex!important;flex-direction:column;gap:7px;align-items:stretch;justify-content:space-between;text-align:left!important;width:100%!important;min-height:0!important;height:auto!important;background:transparent!important;border:0!important;padding:12px 10px 9px!important;border-radius:0!important;margin:0!important;box-shadow:none!important;color:#f2f6fd!important;font-weight:400}
+.egIdent134{display:flex;gap:7px;align-items:center;min-height:46px;min-width:0}.egIcon134{display:grid;place-items:center;flex:0 0 34px;width:34px;height:37px;font-size:23px;line-height:1;border:1px solid var(--tone);border-radius:9px;background:linear-gradient(160deg,var(--toneBg),#132340);box-shadow:0 0 10px color-mix(in srgb,var(--tone) 24%,transparent)}.egIdentTxt134{flex:1;min-width:0;overflow-wrap:anywhere}.egName134{display:block;font-size:14px;line-height:1.3;letter-spacing:-.3px;color:#fff9e9}.egBadges134{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.egBadge134{font-size:9px;line-height:1.25;color:#c4d4e7;padding:1px 4px;border:1px solid #6883a1;border-radius:4px;background:#14283c;white-space:nowrap}.egBadge134.t召喚{color:#ffe2ab;border-color:#a68656}.egBadge134.t魔法{color:#b4f3cd;border-color:#508b71}.egBadge134.t罠{color:#edc2ee;border-color:#a57aa7}.egBadge134.s融合{color:#d3bcff;border-color:#a28ec7}.egBadge134.s神{color:#ffe9aa;border-color:#b89a65}.egBadge134.s特殊{color:#b9eaff;border-color:#6797b8}
+.egMetric134{color:var(--tone);font-weight:950;font-size:clamp(16px,4.0vw,22px);line-height:1.2;padding:8px 5px;text-align:center;border-block:1px solid color-mix(in srgb,var(--tone) 35%,transparent);background:#0a132754;text-shadow:0 0 10px color-mix(in srgb,var(--tone) 35%,transparent);overflow-wrap:anywhere;min-height:38px;display:grid;place-items:center}
+.egBrief134{min-height:2.75em;display:block;font-size:12px;line-height:1.45;color:#e6effd;margin:0!important;font-weight:600;overflow-wrap:anywhere}.egTiming134{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;align-items:center;font-size:10px;font-weight:700;color:#c8d6e9;border-top:1px solid #4b617866;padding-top:7px}.egDetailLabel134{color:var(--tone);font-weight:900;white-space:nowrap}
+.egDetail134{border-top:1px solid var(--tone);padding:11px 11px 13px;background:#111e2e;text-align:left;overflow-wrap:anywhere}.egDetail134[hidden]{display:none!important}.egDetail134 p{font-size:12px;line-height:1.6;color:#e1ebff;margin:3px 0 10px!important}.egLabel134{font-size:11px;letter-spacing:.4px;font-weight:850;color:var(--tone)}.egVariants134{display:grid;gap:5px;padding-top:4px}.egVariants134>small{color:var(--tone);font-weight:800}.egVariant134{display:flex;align-items:center;gap:7px;border:1px solid #51627b;padding:7px;border-radius:8px;background:#172d40}.egRank134{font-size:11px;padding:4px;min-width:26px;text-align:center;border-radius:5px;color:#d9e7f7;background:#4c5968}.egRank134.rR{background:#1e6185;color:#d1f9ff}.egRank134.rSR{background:#694e9c;color:#efdcff}.egRank134.rUR,.egRank134.rUSR{background:#b18b43;color:#fff7c5}.egVariant134 strong{display:block;font-size:11px;color:#fff1cb}.egVariant134 span{display:block;font-size:11px;color:#e2f3ff;line-height:1.4}.egRule134{display:grid;gap:4px;border-radius:8px;background:#263043;border:1px solid #7b8393;padding:7px;font-size:11px;color:#e6edf9;margin-top:8px}.egRule134 b{color:#ffdfa3}.egRule134 small{font-size:10px;color:#cbdaf0}.egSteps134{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.egSteps134>div{background:#243b54;border-radius:6px;padding:6px 3px;text-align:center}.egSteps134 small{display:block;font-size:9px;color:#c1d2e9}.egSteps134 strong{display:block;font-size:16px;color:#ffe5a5}.egEmpty134{grid-column:1/-1;text-align:center;border:1px solid #5f7692;padding:20px;border-radius:12px}
+@media(min-width:700px){.egGrid134{grid-template-columns:repeat(auto-fit,minmax(226px,1fr));gap:12px}.eg134 button.egTileBtn134{padding:13px!important}.egIdent134{min-height:50px}.egIcon134{flex-basis:42px;width:42px;height:42px;font-size:25px}.egName134{font-size:17px}.egBrief134{font-size:13px}.egMetric134{font-size:24px}}
+@media(max-width:390px){.egGrid134{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.eg134 button.egTileBtn134{padding:9px 7px 7px!important}.egIcon134{flex-basis:29px;width:29px;height:31px;font-size:18px}.egName134{font-size:12px}.egIdent134{gap:4px}.egBrand134 p{display:none}.egTop134{padding:10px}.egMetric134{font-size:15px}.egBrief134{font-size:11px}.egBadge134{font-size:8px}}
+
+</style>
 <script>(function(){
 const panel=node('section');panel.hidden=true;panel.style.cssText='position:fixed;inset:0;z-index:96;background:#101521;padding:18px;overflow:auto';document.body.append(panel);
 const descriptions={'なし':'特殊効果なし','攻撃力上昇':'対象の攻撃力を上げる','防御力上昇':'対象の守備力を上げる','攻撃力低下':'敵の攻撃力を下げる','ランダム召喚1体':'山札から召喚カード1体を特殊召喚','ライフ回復':'LPを回復','ダメージ':'LPに効果ダメージ','ドロー':'山札からカードを引く','破壊':'対象の召喚カードを破壊（同レア度以下のみ）','攻撃無効':'攻撃を止める','攻撃反射':'攻撃力に応じたダメージを反射','相手のターンを1回休み':'相手のターンをスキップ','最後の一撃ごろし':'同レア度以下の致死攻撃を無効化し、同レア度以下の敵の召喚カード・罠を破壊','全体攻撃':'各プレイヤー1試合1回（全カード共通）の任意発動。攻撃可能な能力持ちカードを選び専用ボタンで敵全員を順に攻撃。通常攻撃は1体のみ。攻撃時能力は最初の1回のみ。罠などで中断されても消費。','絶対守護':'味方への戦闘攻撃を肩代わり。魔法・罠の効果は対象外。','装備魔法':'召喚カードの攻撃力を強化','永続魔法':'毎ターンLP回復','フィールド魔法':'同属性の攻撃力を強化','魔法破壊':'敵の魔法を破壊','フェスティバル':'ドロー2枚と双方の特殊召喚'};
-function guide(){panel.hidden=false;panel.replaceChildren(node('h2','カード効果図鑑'),btn('閉じる',()=>panel.hidden=true));let tabs=node('div','','row'),list=node('div');panel.append(tabs,list);let common=[...$('action').options].map(o=>o.value);function render(t){list.replaceChildren();for(let a of common){if(t==='召喚'&&['装備魔法','永続魔法','フィールド魔法','魔法破壊','フェスティバル','最後の一撃ごろし'].includes(a)||t==='魔法'&&['全体攻撃','絶対守護','守備','突進','疾走','最後の一撃ごろし','攻撃無効','攻撃反射'].includes(a)||t==='罠'&&['全体攻撃','絶対守護','守備','突進','疾走','装備魔法','永続魔法','フィールド魔法','魔法破壊','フェスティバル'].includes(a))continue;list.append(node('h3',a),node('p',descriptions[a]||a))}for(let c of SPECIAL41.filter(c=>t==='すべて'||c.type===t)){list.append(node('h3',c.name+' / '+c.rarity),node('p',cardText75(c)))}}for(let t of ['すべて','召喚','魔法','罠'])tabs.append(btn(t,()=>render(t)));render('すべて')}
+/* Stage 134: visual, searchable effect catalog. Display only; no combat rule mutation. */
+function guide(){
+ panel.hidden=false;panel.scrollTop=0;panel.replaceChildren();
+ const n=(tag,t='',cls='')=>node(tag,t,cls), make=(t,fn,cls='')=>{const b=btn(t,fn);b.type='button';b.className=cls;return b};
+ const root=n('section','','eg134'),top=n('header','','egTop134'),brand=n('div','','egBrand134'),head=n('div');
+ brand.append(n('span','✦ EFFECT ARCHIVES ✦','egEyebrow134'),n('h2','カード効果図鑑'),n('p','効果を見つけて、タップで詳しいルールを確認。'));
+ head.append(make('✕ 閉じる',()=>{panel.hidden=true;panel.replaceChildren()},'egClose134'));top.append(brand,head);
+ const tools=n('div','','egTools134'),searchRow=n('div','','egSearch134'),search=n('input');
+ search.type='search';search.placeholder='効果名・カード名・キーワードで検索';search.setAttribute('aria-label','カード効果を検索');
+ const clear=make('クリア',()=>{search.value='';paint()},'egSmall134');searchRow.append(n('span','🔎'),search,clear);
+ const tabs=n('div','','egTabs134'),cat=n('div','','egCats134'),count=n('div','','egCount134'),grid=n('div','','egGrid134');
+ const cats=[['すべて','✦'],['攻撃・強化','⚔'],['防御・回復','🛡'],['召喚・墓地','🌀'],['手札・山札','🃏'],['妨害・破壊','⛓'],['その他','◇']];
+ const tabList=[['すべて','全効果'],['召喚','召喚'],['魔法','魔法'],['罠','罠'],['融合','融合限定'],['神','神カード']];
+ let selected='すべて',category='すべて';const tabButtons=[],catButtons=[];
+ const info={
+ 'なし':['その他','◇','能力なし','特殊効果を持たない通常カード。','常時','基本性能で戦う。'],
+ '攻撃力上昇':['攻撃・強化','⚔','ATK ＋','味方などの指定対象を強化。','カード指定時','攻撃力上昇は最大の1つだけ有効。装備・フィールド・融合の加算も重複しない。'],
+ '防御力上昇':['防御・回復','🛡','DEF ＋','自分の対象の守備力を上げる。','カード指定時','実際の数値と対象はカードの設定による。'],
+ '攻撃力低下':['妨害・破壊','▼','ATK −','相手の攻撃力を下げる。','カード指定時','対象と減少値はカードごとの指定。キュアで解除できる。'],
+ 'ランダム召喚1体':['召喚・墓地','🌀','＋1体','山札からランダムに特殊召喚。','カード指定時','召喚可能なカード1体を守備表示で出す。空き枠が必要。'],
+ 'ライフ回復':['防御・回復','♥','LP ＋','指定対象のLPを回復。','カード指定時','回復量はカードの設定による。'],
+ 'ダメージ':['攻撃・強化','💥','LP −','戦闘せずに効果ダメージ。','カード指定時','守備能力が場にあれば直接LPダメージは無効。対戦中の上限・補正を適用。'],
+ 'ドロー':['手札・山札','🃏','手札 ＋','山札からカードを引く。','カード指定時','枚数はカードに記載。URの第2能力のドローは1枚。'],
+ '破壊':['妨害・破壊','💥','対象 → 墓地','指定した敵を破壊。','カード指定時','自身と同レア度以下にのみ有効。格上には不発。'],
+ '攻撃無効':['妨害・破壊','🛑','攻撃 ×','相手の攻撃を止める。','攻撃を受ける時等','自身と同レア度以下にのみ有効。格上には不発。'],
+ '攻撃反射':['防御・回復','↩','攻撃 ↩','攻撃を無効にしてLPダメージを反射。','攻撃を受ける時等','攻撃側と同レア度以上の効果なら有効。攻撃力に応じ、対戦設定の上限を適用。'],
+ '相手のターンを1回休み':['妨害・破壊','⏳','1ターン','相手の次のターンを休みにする。','カード指定時','キュアで解除できる。'],
+ '最後の一撃ごろし':['防御・回復','🛡','致死攻撃 ×','とどめの攻撃を止め、敵に反撃。','致死攻撃時','同レア度以下の致死攻撃を無効化。同レア度以下の敵の召喚カード・罠を破壊し、500LPダメージ（補正あり）。格上には不発。'],
+ '全体攻撃':['攻撃・強化','⚔','1試合1回','敵の召喚カード全員を続けて攻撃。','任意発動','各プレイヤー1試合につき1回、全カード共通。罠などで中断されても消費。攻撃時能力は最初の1回のみ。通常攻撃は1体。'],
+ '絶対守護':['防御・回復','🛡','肩代わり','味方に向かう戦闘攻撃を引き受ける。','味方が攻撃される時','魔法・罠の効果は対象外。'],
+ '守備':['防御・回復','🛡','直接LP ×','場にいる間、直接LPダメージを防ぐ。','場にいる間','戦闘ダメージの差分は防げない。'],
+ '突進':['攻撃・強化','🐎','即攻撃','召喚したターンに敵モンスターを攻撃。','召喚したターン','通常の召喚直後の攻撃制限を解除。敵モンスターへの攻撃。'],
+ '疾走':['攻撃・強化','⚡','100→75→50%','敵がいても、召喚直後でも直接攻撃。','直接攻撃時','プレイヤー共通で疾走1回目100%、2回目75%、3回目以降50%。通常攻撃は対象外。守備能力には無効。'],
+ '装備魔法':['攻撃・強化','⚔','ATK ＋','自分の最大ATKの召喚カードを強化。','任意発動','攻撃力上昇は最大の1つだけ有効。'],
+ '永続魔法':['防御・回復','♥','毎ターン回復','自分のターン開始時にLP回復。','自分ターン開始','回復量はカードの設定による。場の魔法を破壊されると停止。'],
+ 'フィールド魔法':['攻撃・強化','🌐','同属性 ATK ＋','両陣営の同属性カードの攻撃力アップ。','場にある間','敵味方の両方に適用。攻撃力上昇は最大の1つだけ有効。'],
+ '魔法破壊':['妨害・破壊','💥','魔法1枚','相手の場の魔法・装備を破壊。','カード指定時','自身と同レア度以下にのみ有効。格上には不発。'],
+ 'フェスティバル':['召喚・墓地','🎆','自分2／敵1','2枚ドローと双方の特殊召喚。','任意発動','自分は最大2枚ドローし最大2体、相手は最大1体を特殊召喚。山札や空き枠に依存。'],
+ '逆転の一手':['召喚・墓地','🔄','敵1体を奪う','自陣が空の時に戦況を逆転。','自陣が空の時','敵1体を選んで奪う。自身と同レア度以下のみ。'],
+ 'ポイズン':['妨害・破壊','☠','毎ターン LP −','相手ターン開始時にLPを減らす。','相手ターン開始','守備能力・対戦中の上限や補正が適用される。キュアで解除できる。'],
+ 'キュア':['防御・回復','✨','状態異常解除','不利な継続的効果を解除。','任意発動','ポイズン、攻撃力低下、ターン休みを解除。失ったLPは戻らない。'],
+ '生贄の免除':['召喚・墓地','🌀','生贄 0','次の生贄召喚1回を無料に。','任意発動','使用したターンに限る。通常召喚できる状態が必要。'],
+ '魔法無効化':['妨害・破壊','🛑','魔法発動 ×','相手の魔法を1回無効にする。','魔法発動時','自身と同レア度以下のみ。格上には不発で消費。'],
+ '救済の光':['防御・回復','♥','LP＋1000','LPが4000以下になった時に救済。','LP4000超→以下','LPが0になった場合は対象外。LP1000回復し、召喚可能なDEF上位5体から1体をランダムに守備表示で特殊召喚。'],
+ '復活魔法':['召喚・墓地','⚰','墓地 → 手札','墓地の召喚カードを手札に戻す。','任意発動','N・Rは待機後にランダム。SR・URはその場で選択。スキップされたターンは待機に含まれない。'],
+ '手札交換':['手札・山札','🔄','最大2〜5枚','不要な手札を山札と入れ替える。','任意発動','選択した枚数を山札から先に引き、その後選択カードを山札に戻してシャッフル。この魔法自身は交換不可。'],
+ 'バーサーカー':['攻撃・強化','🔥','ATK＋2000','攻撃力と引き換えにDEFが0。','戦闘中','別の攻撃力上昇と重複しない。'],
+ '背水の陣':['攻撃・強化','🔥','ATK最大2倍','LP1000以下で基本ATK相当を加算。','自分LP≦1000','別の攻撃力上昇と重複しない。'],
+ '禁断の契約':['妨害・破壊','⛓','自分LP−2000','LPを消費して敵1体を破壊。','任意・ターン1回','LP2000を超えている時のみ。同レア度以下。格上には不発。'],
+ '自爆':['攻撃・強化','💥','敵1500／自750','破壊されると敵味方にLPダメージ。','破壊時','相手1500、自分750の効果ダメージ（対戦補正適用）。'],
+ '魂の吸収':['攻撃・強化','✨','ATK＋500','戦闘破壊ごとに自身を強化。','敵を戦闘破壊','最大1500。別の上昇効果と重複しない。'],
+ '不死鳥':['召喚・墓地','🕊','1回復活','戦闘破壊されても1回だけ復活。','戦闘破壊時','復活時ATK半減・守備表示で戻る。'],
+ '装甲突破':['攻撃・強化','⚔','敵DEF ½','敵の守備力を半分にして攻撃。','戦闘中','直接攻撃は不可。'],
+ '能力封印':['妨害・破壊','🔒','能力 ×','敵1体の能力を一時的に封じる。','召喚時','次の自分ターンまで。自身と同レア度以下。神の権能は初回を無効にする。'],
+ '応援創造':['召喚・墓地','🌀','手札 → 場','手札の☆4以下を1体特殊召喚。','召喚時','空き枠がある時。守備表示で特殊召喚。'],
+ '知識交換':['手札・山札','🃏','1枚引く／1枚捨てる','手札を入れ替える。','召喚時','山札にカードが必要。'],
+ '禁断の魔力解放':['攻撃・強化','🔥','LP半分／ATK＋2000','LP半分を使い味方1体を強化。','任意発動','ターン終了まで。最大のATK上昇だけ有効。'],
+ '等価交換':['手札・山札','🔄','味方1体 → 2枚','味方1体を破壊して2枚ドロー。','任意発動','味方が場にいること、山札2枚以上が必要。'],
+ '魂の再構築':['召喚・墓地','⚰','墓地 → 場','墓地の☆4以下を1体特殊召喚。','任意発動','ATK・DEF半減、守備表示。'],
+ '時空反転':['妨害・破壊','⏳','敵 → 手札','攻撃してきた敵を手札に戻す。','敵の攻撃時','自身と同レア度以下のみ。格上には不発。'],
+ '道連れの呪印':['妨害・破壊','☠','敵1体破壊','味方が破壊されると敵に反撃。','味方の破壊時','同レア度以下の敵1体を破壊。'],
+ '最終防衛機構':['防御・回復','🛡','致死LP ×','致死ダメージを食い止める。','致死ダメージ時','代償として味方の召喚カードを全破壊。'],
+ '天地創造':['召喚・墓地','🌌','墓地 → 場','墓地の☆4以下1体を特殊召喚。','召喚時','空き枠があれば守備表示で復活。'],
+ '神罰':['妨害・破壊','⚡','場を全破壊','自分以外の敵味方召喚カードを破壊。','召喚時','自身以外の味方全員、同レア度以下の敵全員。'],
+ '時空支配':['妨害・破壊','⏳','双方戦闘休み','双方の次のバトルをスキップ。','召喚時','ターン全体ではなくバトルフェーズを休む。'],
+ '生命再生':['防御・回復','♥','LP＋2000','召喚した時に自分のLP回復。','召喚時','固定2000LP回復。'],
+ '戦神の一撃':['攻撃・強化','⚔','敵LP−1000','敵を戦闘破壊すると追加ダメージ。','戦闘破壊時','ターン1回。対戦中のLPダメージ補正あり。'],
+ '冥界の門':['妨害・破壊','⚰','敵墓地−2枚','敵墓地のカードを2枚除外。','召喚時','墓地にカードがなければ除外できない。'],
+ '神の権能':['防御・回復','👑','生贄不要','生贄免除、最初の能力封印を無効。','常時・初回','神カードは特殊召喚不可。能力封印に対する耐性は1回。']
+ };
+ const excluded={召喚:['装備魔法','永続魔法','フィールド魔法','魔法破壊','フェスティバル','最後の一撃ごろし'],魔法:['全体攻撃','絶対守護','守備','突進','疾走','最後の一撃ごろし','攻撃無効','攻撃反射'],罠:['全体攻撃','絶対守護','守備','突進','疾走','装備魔法','永続魔法','フィールド魔法','魔法破壊','フェスティバル']};
+ const catalog=new Map();
+ function add(action,types,source='基本',variant=null,detail=''){
+  if(!action)return;let item=catalog.get(action);
+  if(!item){const v=info[action]||['その他','◇','カード指定',detail||action,'カード指定時',detail||'実際の数値・条件はカードに記載。'];item={action,types:[],source,category:v[0],icon:v[1],metric:v[2],summary:v[3],when:v[4],detail:v[5],variants:[],aliases:[]};catalog.set(action,item)}
+  types.forEach(t=>{if(!item.types.includes(t))item.types.push(t)});if(source!=='基本')item.source=source;
+  if(variant&&!item.variants.some(c=>c.id===variant.id)){item.variants.push(variant);if(variant.name)item.aliases.push(variant.name)}
+ }
+ const common=[...$('action').options].map(o=>o.value).filter(Boolean);
+ for(const a of common)add(a,['召喚','魔法','罠'].filter(t=>!excluded[t].includes(a)));
+ const special=[...SPECIAL41,...(typeof RevivalCards92!=='undefined'?RevivalCards92:[]),...(typeof ExchangeCards109!=='undefined'?ExchangeCards109:[])];
+ for(const c of special)add(c.action,[c.type],'特殊',c);
+ if(typeof FusionPerformance80!=='undefined'){
+  const spec=FusionPerformance80.spec();
+  for(const [a,,type,,desc] of spec.abilities)add(a,[type],'融合',null,desc);
+  for(const [name,a,,desc] of spec.gods){add(a,['召喚'],'神',null,desc);catalog.get(a).aliases.push(name)}
+  add(spec.godPower.action,['召喚'],'神',null,spec.godPower.description);
+ }
+ const entries=[...catalog.values()];
+ const tags=(item)=>{const row=n('div','','egBadges134');item.types.forEach(t=>row.append(n('span',t,'egBadge134 t'+t)));if(item.source!=='基本')row.append(n('span',item.source==='神'?'USR 神':item.source,'egBadge134 s'+item.source));return row};
+ function rankRows(item){
+  if(!item.variants.length)return null;
+  const v=n('div','','egVariants134'),label=n('small','レア度・実際のカード');v.append(label);
+  for(const c of [...item.variants].sort((a,b)=>['N','R','SR','UR','USR'].indexOf(a.rarity)-['N','R','SR','UR','USR'].indexOf(b.rarity))){
+   const line=n('div','','egVariant134'),rank=n('b',c.rarity||'N','egRank134 r'+c.rarity),body=n('div'),name=n('strong',c.name),text=n('span');
+   let value='';
+   if(c.action==='復活魔法'&&typeof revivalSpec92==='function'){const r=revivalSpec92(c);value=r?(r.delay?r.delay+'ターン後・ランダム':'即時・選択')+' ／ '+r.count+'体':''}
+   else if(c.action==='手札交換'&&typeof exchangeMax109==='function')value='最大 '+exchangeMax109(c)+'枚';
+   else if(c.action==='ポイズン')value='LP −'+c.amount+'／相手ターン';
+   else if(c.action==='救済の光')value='LP ＋'+c.amount+' ＋ 特殊召喚';
+   else value=typeof abilityText75==='function'?abilityText75(c):c.description||'';
+   text.textContent=value;body.append(name,text);line.append(rank,body);v.append(line)
+  }
+  return v
+ }
+ function card(item){
+  const tile=n('article','','egTile134'),summary=n('button','','egTileBtn134'),ident=n('div','','egIdent134'),ico=n('span',item.icon,'egIcon134'),label=n('div','','egIdentTxt134');
+  tile.dataset.cat=item.category;tile.dataset.effect=item.action;summary.type='button';summary.setAttribute('aria-expanded','false');
+  label.append(n('strong',item.action,'egName134'),tags(item));ident.append(ico,label);
+  const metric=n('div',item.metric,'egMetric134'),brief=n('p',item.summary,'egBrief134'),timing=n('div','','egTiming134');timing.append(n('span','⏱ '+item.when),n('span','詳細 ＋','egDetailLabel134'));
+  const detail=n('div','','egDetail134');detail.hidden=true;
+  detail.append(n('div','発動条件','egLabel134'),n('p',item.when),n('div','効果と注意点','egLabel134'),n('p',item.detail));
+  const amounts=rankRows(item);if(amounts)detail.append(amounts);
+  if(['破壊','攻撃無効','攻撃反射','魔法破壊','魔法無効化','時空反転','道連れの呪印','能力封印','禁断の契約','逆転の一手','最後の一撃ごろし'].includes(item.action)){const row=n('div','','egRule134');row.append(n('b','レア度制限'),n('span','N → R → SR → UR → USR'),n('small','格上に無効。通常戦闘の破壊には適用しない。'));detail.append(row)}
+  if(item.action==='疾走'){const row=n('div','','egSteps134');for(const [i,v] of ['100%','75%','50%'].entries()){const a=n('div');a.append(n('small',i===2?'3回目以降':i+1+'回目'),n('strong',v));row.append(a)}detail.append(row)}
+  if(item.action==='全体攻撃'){detail.append(n('div','通常：1体　→　能力発動：敵全員（1試合1回）','egRule134'))}
+  summary.append(ident,metric,brief,timing);summary.onclick=()=>{const open=detail.hidden;detail.hidden=!open;summary.setAttribute('aria-expanded',String(open));timing.lastChild.textContent=open?'閉じる −':'詳細 ＋'};tile.append(summary,detail);return tile
+ }
+ const normalized=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+ function paint(){
+  const q=normalized(search.value);
+  const result=entries.filter(x=>(selected==='すべて'||(selected==='融合'||selected==='神'?x.source===selected:x.types.includes(selected)))&&(category==='すべて'||x.category===category)&&(!q||normalized([x.action,x.source,x.types.join(''),x.summary,x.detail,x.metric,x.category,x.when,...x.aliases].join(' ')).includes(q)));
+  tabButtons.forEach(([k,b])=>{b.classList.toggle('active',k===selected);b.setAttribute('aria-pressed',String(k===selected))});catButtons.forEach(([k,b])=>{b.classList.toggle('active',k===category);b.setAttribute('aria-pressed',String(k===category))});
+  count.textContent=result.length+'件 ／ 全'+entries.length+'効果';grid.replaceChildren();
+  if(!result.length){const empty=n('div','','egEmpty134');empty.append(n('strong','該当する効果がありません'),n('p','検索語や分類を変えてみましょう。'),make('すべてに戻す',()=>{search.value='';selected='すべて';category='すべて';paint()},'egSmall134'));grid.append(empty);return}
+  for(const item of result)grid.append(card(item))
+ }
+ for(const [k,t] of tabList){const b=make(t,()=>{selected=k;paint()},'egTab134');tabs.append(b);tabButtons.push([k,b])}
+ for(const [k,icon] of cats){const b=make(icon+' '+k,()=>{category=k;paint()},'egCat134');cat.append(b);catButtons.push([k,b])}
+ search.addEventListener('input',paint);search.addEventListener('search',paint);
+ tools.append(searchRow,tabs,cat,count);root.append(top,tools,grid);panel.append(root);paint();
+}
+
 async function choose(mode){try{await refresh60()}catch(e){alert(e.message);return}panel.hidden=false;panel.replaceChildren(node('h2','ガチャバトル'),node('p','40枚：召喚24・魔法8・罠8。UR・USR合計2、USR1、SR5、R15まで。融合カード使用可。同一個体の重複不可。'),btn('閉じる',()=>panel.hidden=true));let fixed={...RULE_DEFAULT};let choices=[{name:'現在のデッキ',deck:state.deck},...(state.myDecks||[]),...(state.bestDecks||[]),...(state.gachaDecks||[]).map(d=>({name:d.name,deck:Object.fromEntries(d.ids.map(id=>[id,1]))}))].filter(d=>d.mode87!=='free');for(let d of choices){let cards=pile({cards:state.cards,deck:d.deck});let errs=gachaErrors58(cards);if(!errs.length)errs=rulesErrors(cards,fixed);let b=btn(d.name+(errs.length?'（不適合）':'（対戦可能）'),()=>{if(errs.length)return alert(errs.join('\n'));panel.hidden=true;let old=rules;rules=fixed;try{if(mode==='cpu'){gachaCPU58=starterCards60();randomDeck=cards;window.startRaw58(false);enterGame('battle')}else{lanGacha58=true;let prev=state.deck;state.deck=d.deck;try{window.lanRaw58(mode)}finally{state.deck=prev}}}catch(e){alert(e.message)}finally{rules=old;gachaCPU58=null;randomDeck=null}});panel.append(b)}}
 let groups=document.querySelectorAll('.ui33actions');groups[0].append(btn('ガチャバトル：CPU',()=>choose('cpu')));for(let i of [0,3,4])groups[i].append(btn('カード効果図鑑',guide));$('gameNav').append(btn('効果図鑑',guide));$('form').prepend(Object.assign(btn('カード効果図鑑',guide),{type:'button'}));
 const old=lanAction;lanAction=function(a){if(['host','guest'].includes(a))lanGacha58=false;return old(a)};
