@@ -2521,7 +2521,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=125, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=126, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3912,7 +3912,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
-    block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','左右タップで1レーン移動、画面を横になぞって操縦、カーブ補助・オートアクセル対応'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
+    block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カード消費・BP増減なし'])),
     block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','バンパー、ルーン、スターゲート、スリングショット、最大5倍コンボ'],['ボーナス','ルーン3つで12秒間2倍、スター3つで1球につき1回の落球救済'],['記録','最高スコアを端末に保存。無料・景品なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['参加費','無料。使用カード・BP・コインの消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
@@ -6483,6 +6483,12 @@ const Pin123=(()=>{
 #gp124 .gpView124 canvas{touch-action:none;user-select:none}
 @media(max-height:640px){.gpControls125 button.gpKey125{min-height:48px!important}.gpItem125{padding:3px 5px}}
 </style>
+<style id="gp-style126">.gpControls126{grid-template-columns:1.55fr .64fr 1.55fr;gap:8px}
+.gpControls126 button.gpKey125.left,.gpControls126 button.gpKey125.right{min-height:76px!important;font-size:clamp(19px,5vw,29px);border:2px solid #b0edff!important;box-shadow:0 0 12px #79d9ff22}
+.gpControls126 button.brake{min-height:76px!important;font-size:clamp(11px,3.05vw,15px)}
+.gpAuto126{font-size:11px;text-align:center;color:#a8eecf;margin:6px 0 2px;font-weight:800}
+@media(max-height:640px){.gpControls126 button.gpKey125.left,.gpControls126 button.gpKey125.right,.gpControls126 button.brake{min-height:52px!important}}
+</style>
 
 <script id="gp-core124">// CARD-1 GRAND PRIX — original arcade racing, physical progress and item collisions.
 const GP124=(()=>{
@@ -6625,7 +6631,7 @@ const GP124=(()=>{
  const button=(txt,fn,cls='')=>{const b=btn(txt,fn);b.type='button';b.className=cls;return b};
  const name=c=>typeof displayName77==='function'?displayName77(c):c.name;
  const owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
- let engine=null,chosen='',course='city',refs=null,s=null,raf=0,epoch=0,last=0,acc=0,clock=0,processed=0,images=[],particles=[],flash=0,note='',noteUntil=0,auto=true,laneTarget=0,drag=null,held={left:new Set(),right:new Set(),gas:new Set(),brake:new Set()},resultShown=false;
+ let engine=null,chosen='',course='city',refs=null,s=null,raf=0,epoch=0,last=0,acc=0,clock=0,processed=0,images=[],particles=[],flash=0,note='',noteUntil=0,laneTarget=0,drag=null,holdElapsed=0,holdDir=0,held={left:new Set(),right:new Set(),brake:new Set()},resultShown=false;
  function fx(k){try{if(typeof sound==='function')sound(k,true)}catch(_){}}
  function engineStop(){if(engine){try{engine.osc.stop();engine.ctx.close().catch(()=>{})}catch(_){}engine=null}}
  function engineStart(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.value=42;filter.type='lowpass';filter.frequency.value=220;gain.gain.value=0;osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start();ctx.resume().catch(()=>{});engine={ctx,osc,filter,gain}}catch(_){}}
@@ -6648,7 +6654,7 @@ const GP124=(()=>{
   }
   for(const [id,c] of Object.entries(G.courses)){const b=button('',()=>{course=id;update()});b.append(e('strong',c.icon+' '+c.name),e('small',c.desc));options.push([id,b]);list.append(b)}
   const go=button('🏁 レーススタート！',begin,'gpGo124');picker.onchange=update;
-  content.append(e('label','出走カードを選択'),picker,art,e('label','コースを選択'),list,go,e('p','左右をタップ、または画面を横になぞって操縦。カーブ補助・アイテム自動発射付き。カードは消費されません。','gpGuide124'));
+  content.append(e('label','出走カードを選択'),picker,art,e('label','コースを選択'),list,go,e('p','アクセル操作は不要。左右をタップ、または画面を横になぞって操縦。カーブ補助・アイテム自動発射付き。カードは消費されません。','gpGuide124'));
   d.replaceChildren(header(),top,content);d.scrollTop=0;update()
  }
  function pool(card){let src=[];try{src=(pool60?.cards||[]).filter(c=>c?.type==='召喚'&&c.id!==card.id)}catch(_){}if(!src.length)return [];const a=[...src];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
@@ -6657,36 +6663,36 @@ const GP124=(()=>{
  if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(d.open&&document.hidden)clearHeld()});
  if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('blur',()=>{if(d.open)clearHeld()});
  function begin(){
-  const card=owned().find(c=>c.id===chosen);if(!card)return;stop();s=G.start(card,course,pool(card));images=[];particles=[];flash=0;note='';noteUntil=0;processed=0;clock=0;resultShown=false;laneTarget=s.player.x;drag=null;music('race');engineStart();
+  const card=owned().find(c=>c.id===chosen);if(!card)return;stop();s=G.start(card,course,pool(card));images=[];particles=[];flash=0;note='';noteUntil=0;processed=0;clock=0;resultShown=false;laneTarget=s.player.x;drag=null;holdElapsed=0;holdDir=0;music('race');engineStart();
   for(const r of s.racers){if(r.card.image&&typeof Image!=='undefined'){const im=new Image();im.src=r.card.image;images[r.id]=im}}
   const top=e('div','','gpTop124'),hud=e('div','','gpHud124'),rank=e('strong','1/6'),lap=e('strong','1/3'),speed=e('strong','0');
   for(const [t,v] of [['RANK',rank],['LAP',lap],['SPEED',speed]]){const x=e('div');x.append(e('small',t),v);hud.append(x)}top.append(back(),hud);
   const view=e('div','','gpView124'),canvas=e('canvas');canvas.width=840;canvas.height=660;canvas.tabIndex=0;canvas.setAttribute('aria-label','レース画面。指で横になぞると操縦できます。アイテムは自動発射されます。');view.append(canvas);
   const prog=e('div','','gpProg124'),bar=e('div');bar.style.width='0%';prog.append(bar);
   const status=e('div','スタートまで…','gpStatus124');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  const ctrl=e('div','','gpControls124 gpControls125'),keys={};
+  const ctrl=e('div','','gpControls124 gpControls125 gpControls126'),keys={};
   function laneStep(dir){laneTarget=Math.max(-.72,Math.min(.72,Math.round(laneTarget/.62)*.62+dir*.62));if(Math.abs(laneTarget)<.06)laneTarget=0}
-  for(const [k,t] of [['left','◀ 左へ'],['right','右へ ▶'],['gas','アクセル'],['brake','ブレーキ']]){
+  for(const [k,t] of [['left','◀ 左へ'],['right','右へ ▶'],['brake','減速']]){
    const directional=k==='left'||k==='right',dir=k==='left'?-1:1;
-   const b=button(t,()=>{},'gpKey124 gpKey125 '+k);keys[k]=b;b.setAttribute('aria-label',{left:'左へ1レーン',right:'右へ1レーン',gas:'アクセル',brake:'ブレーキ'}[k]);
+   const b=button(t,()=>{},'gpKey124 gpKey125 '+k);keys[k]=b;b.setAttribute('aria-label',{left:'左へ1レーン。長押しで連続移動',right:'右へ1レーン。長押しで連続移動',brake:'任意のブレーキ'}[k]);
    b.addEventListener('pointerdown',ev=>{b.setPointerCapture?.(ev.pointerId);if(directional)laneStep(dir);setHeld(k,'p'+ev.pointerId,true);ev.preventDefault()});
    for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,ev=>setHeld(k,'p'+ev.pointerId,false));
    b.addEventListener('keydown',ev=>{if(ev.key===' '||ev.key==='Enter'){if(directional&&!ev.repeat)laneStep(dir);setHeld(k,'button-key',true);ev.preventDefault()}});
    b.addEventListener('keyup',ev=>{if(ev.key===' '||ev.key==='Enter'){setHeld(k,'button-key',false);ev.preventDefault()}});b.addEventListener('blur',()=>setHeld(k,'button-key',false))
   }
   const item=e('div','✦ AUTO ITEM','gpItem125');item.setAttribute('role','status');item.setAttribute('aria-live','polite');
-  const autow=e('label','','gpAuto124'),chk=e('input');chk.type='checkbox';chk.checked=auto;chk.onchange=()=>{auto=chk.checked;keys.gas.hidden=auto;ctrl.classList.toggle('manual',!auto)};autow.append(chk,e('span','オートアクセル（推奨）'));
-  keys.gas.hidden=auto;ctrl.classList.toggle('manual',!auto);ctrl.append(keys.left,keys.brake,keys.gas,keys.right);
+  const autow=e('div','✦ 自動アクセル ON・アイテム自動発射 ON ✦','gpAuto126');
+  ctrl.append(keys.left,keys.brake,keys.right);
   refs={canvas,ctx:canvas.getContext('2d'),rank,lap,speed,status,bar,item,keys};
-  const keyMap={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'gas',w:'gas',W:'gas',ArrowDown:'brake',s:'brake',S:'brake'};
-  d.onkeydown=ev=>{if(ev.target===chk)return;const k=keyMap[ev.key];if(k){if(k==='left'||k==='right'){if(!ev.repeat)laneStep(k==='left'?-1:1)}setHeld(k,'key',true);ev.preventDefault()}};
+  const keyMap={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowDown:'brake',s:'brake',S:'brake'};
+  d.onkeydown=ev=>{const k=keyMap[ev.key];if(k){if(k==='left'||k==='right'){if(!ev.repeat)laneStep(k==='left'?-1:1)}setHeld(k,'key',true);ev.preventDefault()}};
   d.onkeyup=ev=>{const k=keyMap[ev.key];if(k){setHeld(k,'key',false);ev.preventDefault()}};
   // Drag relative to finger-down, so camera following never changes the requested steering.
   canvas.addEventListener('pointerdown',ev=>{if(drag)return;const r=canvas.getBoundingClientRect();if(!r.width)return;drag={id:ev.pointerId,x:ev.clientX,start:laneTarget,width:r.width,left:r.left,moved:false};canvas.setPointerCapture?.(ev.pointerId);ev.preventDefault()});
   canvas.addEventListener('pointermove',ev=>{if(!drag||drag.id!==ev.pointerId)return;const dx=ev.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;if(drag.moved)laneTarget=Math.max(-.76,Math.min(.76,drag.start+dx/drag.width*2.4));ev.preventDefault()});
   canvas.addEventListener('pointerup',ev=>{if(!drag||drag.id!==ev.pointerId)return;if(!drag.moved)laneStep(ev.clientX-drag.left<drag.width/2?-1:1);drag=null;ev.preventDefault()});
   for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)drag=null});
-  d.replaceChildren(header(),top,view,prog,status,item,ctrl,autow,e('p','大きな左右ボタンをタップ、または画面を横になぞる。カーブは補助、アイテムは自動。PCは矢印キー。','gpGuide124'));d.scrollTop=0;canvas.focus?.({preventScroll:true});refresh();render();loop()
+  d.replaceChildren(header(),top,view,prog,status,item,ctrl,autow,e('p','左右だけで走れます。タップで1レーン、長押しで連続移動、横になぞって微調整。減速は必要なときだけ。','gpGuide124'));d.scrollTop=0;canvas.focus?.({preventScroll:true});refresh();render();loop()
  }
  function refresh(){
   if(!s||!refs)return;const p=s.player,r=G.rank(s).indexOf(p)+1;
@@ -6710,7 +6716,10 @@ const GP124=(()=>{
  function loop(){
   const token=++epoch;last=performance.now();acc=0;
   const tick=now=>{if(token!==epoch||!d.open||!s)return;const elapsed=Math.max(0,Math.min(.12,(now-last)/1000));last=now;clock+=elapsed;acc+=elapsed;
-   G.control(s,G.steering(s,laneTarget),auto||!!held.gas.size,!!held.brake.size);
+   const dir=(held.right.size?1:0)-(held.left.size?1:0);
+   if(dir!==holdDir){holdDir=dir;holdElapsed=0}
+   else if(dir){holdElapsed+=elapsed;if(holdElapsed>=.34){laneTarget=Math.max(-.72,Math.min(.72,laneTarget+dir*.62));holdElapsed=0}}
+   G.control(s,G.steering(s,laneTarget),true,!!held.brake.size);
    let n=0;while(acc>=G.dt&&n++<12){G.step(s);acc-=G.dt}
    while(processed<s.events.length)handle(s.events[processed++]);if(processed>160){s.events.splice(0,processed);processed=0}
    particles.forEach(p=>{p.x+=p.vx*elapsed;p.y+=p.vy*elapsed;p.life-=elapsed});particles=particles.filter(p=>p.life>0);flash=Math.max(0,flash-elapsed);
@@ -6967,7 +6976,7 @@ const GP124=(()=>{
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
-  list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 4コース・自動アイテム・直感操作',openGP124));
+  list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 左右だけで走れる！ 自動加速・自動アイテム',openGP124));
   list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ルーン・フィーバー・守護の光',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
