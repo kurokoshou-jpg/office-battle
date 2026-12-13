@@ -2516,7 +2516,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=112, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=113, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -4023,15 +4023,16 @@ function advNorm108(raw,w,day){
  const pos=same?n(r.pos,24):0,done=same&&r.done===true&&pos===24;
  const p=r.pending;let pending=same&&!done&&p&&typeof p.id==='string'&&p.id===day+'-'+pos&&pos>0&&Number.isInteger(p.theme)&&p.theme>=0&&p.theme<6?{id:p.id,theme:p.theme,boss:pos===24}:null;
  if(pos===24&&!done&&!pending)pending={id:day+'-24',theme:0,boss:true};
- w.adv108={day,pos,xp:same&&!done?n(r.xp,700):0,free:same?n(r.free,5):0,paid:n(r.paid),skip:same&&r.skip===true,pending,done,stamps,offers,last:same&&typeof r.last==='string'?r.last.slice(0,300):''};
+ const tr=r.route,route=same&&tr&&Number.isInteger(tr.from)&&tr.from>=0&&tr.from<=24&&Number.isInteger(tr.die)&&tr.die>=0&&tr.die<=6&&tr.to===pos&&Math.min(24,tr.from+tr.die)===pos?{from:tr.from,to:pos,die:tr.die}:null;
+ w.adv108={day,pos,route,xp:same&&!done?n(r.xp,700):0,free:same?n(r.free,5):0,paid:n(r.paid),skip:same&&r.skip===true,pending,done,stamps,offers,last:same&&typeof r.last==='string'?r.last.slice(0,300):''};
 }
 function advMap108(day){const a=['monster','monster','monster','monster','bp','bp','bp','rare','ticket','xp','xp','rest'],rng=bossSeed79('adventure-'+day);for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function advLevel108(xp){return [0,100,250,450,700].filter(x=>xp>=x).length}
 function advBuy108(w,count){const a=w.adv108;if(a.done)throw Error('本日はクリア済みです');if(![1,5].includes(count)||w.balance<count*10||!Number.isSafeInteger(a.paid+count))throw Error('BP不足または購入数不正');w.balance-=count*10;a.paid+=count}
 function advRoll108(w,next,rng=Math.random){
  const a=w.adv108;if(a.done||a.pending||a.offers.length)throw Error('先に未完了のイベントを処理してください');if(a.free<5)a.free++;else if(a.paid>0)a.paid--;else throw Error('サイコロ回数がありません');
- if(a.skip){a.skip=false;a.last='1回休み：今回は移動なし';return}
- const die=1+Math.floor(rng()*6);a.pos=Math.min(24,a.pos+die);const type=a.pos===24?'boss':advMap108(a.day)[(a.pos-1)%12];let msg='🎲 '+die+' → ';
+ if(a.skip){a.skip=false;a.route={from:a.pos,to:a.pos,die:0};a.last='1回休み：今回は移動なし';return}
+ const die=1+Math.floor(rng()*6),from=a.pos;a.pos=Math.min(24,from+die);a.route={from,to:a.pos,die};const type=a.pos===24?'boss':advMap108(a.day)[(a.pos-1)%12];let msg='🎲 '+die+' → ';
  switch(type){
  case 'boss':case 'monster':a.pending={id:a.day+'-'+a.pos,theme:Math.floor(bossSeed79(a.day+'-'+a.pos)()*6),boss:type==='boss'};msg+=type==='boss'?'最終ボス出現！':ADV_THEMES108[a.pending.theme][0]+' 出現！';break;
  case 'bp':{const v=50+Math.floor(rng()*4)*50;if(!Number.isSafeInteger(w.balance+v))throw Error('BP上限');w.balance+=v;msg+='+'+v+' BP';break}
@@ -5056,7 +5057,7 @@ function tagMode84(mode){
 <script>
 (function(){
  const home=document.querySelector('.ui33home');if(!home)return;
- const d=document.createElement('dialog');d.id='adv108';d.setAttribute('aria-label','召喚すごろく');document.body.append(d);let msg='',mode='board',deckIndex=0;
+ const d=document.createElement('dialog');d.id='adv108';d.setAttribute('aria-label','召喚すごろく');document.body.append(d);let msg='',mode='board',deckIndex=0,moving113=false;
  const chooseTheme=(a)=>ADV_THEMES108[a.pending?.theme||0];
  const transact=(fn)=>{try{bpCommit70(fn);msg='';return true}catch(e){msg=e.message;return false}};
  const selectedStamp=(m,kind)=>{if(!game?.adv108||!game.p[0].field.includes(m))return null;return bpWallet70().adv108.stamps.find(s=>s.card===m.c.id&&(!kind||s.kind===kind))};
@@ -5123,8 +5124,77 @@ function tagMode84(mode){
   }
   $('arena').prepend(bar);return r
  };
+ // Stage 113: route animation is presentation only; rewards are committed exactly once.
+ const diceFaces113=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ const routeName113=n=>n===0?'START':n===24?'24（ボス）':String(n);
+ function board113(a){
+  const wrap=node('section','','advRoute113'),hud=node('div','','advDiceHud113'),face=node('span','🎲','advDiceFace113'),num=node('strong','サイコロを振ろう'),status=node('small','マスを順番に進みます'),words=node('div','','advDiceWords113');
+  face.setAttribute('aria-hidden','true');words.append(num,status);hud.append(face,words);
+  const path=node('p','','advRouteText113');path.setAttribute('role','status');path.setAttribute('aria-live','polite');
+  const start=node('div','✦ START ／ 0','advStart113'),grid=node('div','','advGrid108 advGrid113'),tiles=new Map([[0,start]]);
+  const map=advMap108(a.day);
+  for(let row=0;row<4;row++){
+   const order=Array.from({length:6},(_,i)=>row*6+i+1);if(row%2)order.reverse();
+   for(const n of order){
+    const kind=n===24?'boss':map[(n-1)%12],info=n===24?['👑','ボス']:ADV_TILES108[kind],tile=node('div','','advTile108 '+kind);
+    const badge=node('span','','advTrailNum113');badge.hidden=true;
+    tile.dataset.pos=String(n);tile.setAttribute('aria-label',n+'マス目：'+info[1]);
+    tile.append(node('small',String(n),'advTileNo113'),node('strong',info[0]),node('small',info[1]),badge);tiles.set(n,tile);grid.append(tile);
+   }
+  }
+  const legend=node('div','1〜12：第1周　13〜24：第2周　◆ 現在地　金色：直前の移動経路','advLegend113');
+  wrap.append(hud,path,start,grid,legend);
+  const board={wrap,hud,face,num,status,path,grid,tiles};
+  paintRoute113(board,a.pos,a.route,false);return board;
+ }
+ function paintRoute113(b,pos,route,travel){
+  const valid=route&&route.die>0;
+  for(const [n,tile] of b.tiles){
+   const visited=valid&&n>=route.from&&n<=pos,here=n===pos;
+   tile.classList.toggle('advPath113',!!visited);tile.classList.toggle('advOrigin113',!!(visited&&n===route.from));
+   const had=tile.classList.contains('here');tile.classList.toggle('here',here);
+   tile.classList.toggle('advDestination113',!!(valid&&!travel&&here&&n===route.to));
+   if(here)tile.setAttribute('aria-current','step');else tile.removeAttribute('aria-current');
+   const badge=tile.querySelector('.advTrailNum113');if(badge){badge.hidden=!visited||n===route.from;badge.textContent=visited?String(n-route.from):''}
+   if(here&&!had&&travel&&typeof tile.animate==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)tile.animate([{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:200,easing:'ease-out'});
+  }
+  if(!route){b.face.textContent='🎲';b.num.textContent='サイコロを振ろう';b.status.textContent='マスを順番に進みます';b.path.textContent='現在地：'+routeName113(pos);return}
+  if(!valid){b.face.textContent='⏳';b.num.textContent='1回休み';b.status.textContent='移動なし';b.path.textContent='現在地：'+routeName113(pos);return}
+  b.face.textContent=diceFaces113[route.die-1];b.num.textContent='出目 '+route.die;
+  b.status.textContent=travel?'移動 '+(pos-route.from)+' / '+(route.to-route.from)+' マス':'到着！ '+(route.to-route.from)+' マス移動'+(route.die>route.to-route.from?'（ゴールで停止）':'');
+  b.path.textContent=Array.from({length:pos-route.from+1},(_,i)=>routeName113(route.from+i)).join(' → ');
+ }
+ const wait113=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ d.addEventListener('cancel',e=>{if(moving113)e.preventDefault()});
+ async function rollAnimated113(b,roll){
+  if(moving113||roll.disabled)return;
+  moving113=true;const before=bpWallet70().adv108;let committed=false;
+  try{
+   committed=transact((w,next)=>advRoll108(w,next));
+   if(!committed)return;
+   const after=bpWallet70().adv108,route=after.route;
+   if(!route||route.die===0||before.day!==after.day)return;
+   for(const control of d.querySelectorAll('button,select'))control.disabled=true;
+   roll.textContent='🎲 移動中…';
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   b.hud.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+   paintRoute113(b,route.from,null,false);
+   b.num.textContent='サイコロを振っています…';b.status.textContent='出目を確認';
+   if(!reduced){for(let i=0;i<6;i++){b.face.textContent=diceFaces113[(i+route.die)%6];await wait113(65)}}
+   paintRoute113(b,route.from,route,true);await wait113(reduced?30:400);
+   for(let n=route.from+1;n<=route.to;n++){
+    if(!d.open||bpDay70()!==after.day)break;
+    paintRoute113(b,n,route,true);
+    await wait113(reduced?30:310);
+   }
+   if(d.open&&bpDay70()===after.day){paintRoute113(b,route.to,route,false);await wait113(reduced?30:500)}
+  }finally{
+   const scroll=d.scrollTop;moving113=false;drawUI();d.scrollTop=scroll;
+  }
+ }
  function open(){if(d.open)return;mode='board';msg='';drawUI();d.showModal()}
  function drawUI(){
+  if(moving113)return;
   const w=bpWallet70(),a=w.adv108,lv=advLevel108(a.xp);d.dataset.day=a.day;d.replaceChildren(node('h2','✦ 召喚すごろく — 英雄の迷宮 ✦'),node('p',a.day+' ｜ 毎日新しい冒険'),node('p',msg,'advNotice108'),btn('閉じる',()=>d.close()));
   const stats=node('div','','advStats108');for(const [label,value] of [['BP',w.balance],['召喚Lv',lv],['経験値',a.xp+' XP'],['無料',Math.max(0,5-a.free)+'回'],['購入分',a.paid+'回'],['刻印',a.stamps.length+'/5']]){const item=node('div');item.append(node('small',label),node('strong',String(value)));stats.append(item)}d.append(stats);
   const nav=node('div','','advNav108');nav.append(btn('🎲 冒険マップ',()=>{mode='board';drawUI()}),btn('✦ 刻印の工房',()=>{mode='stamps';drawUI()}));d.append(nav);
@@ -5143,7 +5213,7 @@ function tagMode84(mode){
    }return
   }
   const prog=document.createElement('progress');prog.max=24;prog.value=a.pos;prog.style.width='100%';d.append(node('strong',a.done?'👑 本日の冒険クリア！':'第'+Math.min(2,Math.floor(a.pos/12)+1)+'周 ｜ '+a.pos+'/24マス ｜ ATK/DEF +'+(lv-1)*5+'%'),prog,node('p',a.last||'サイコロを振って探索を開始！','advNotice108'));
-  const grid=node('div','','advGrid108');advMap108(a.day).forEach((kind,i)=>{const c=node('div','','advTile108 '+kind);if(a.pos>0&&a.pos<24&&(a.pos-1)%12===i)c.classList.add('here');c.append(node('small',String(i+1)),node('strong',ADV_TILES108[kind][0]),node('small',ADV_TILES108[kind][1]));grid.append(c)});d.append(grid);
+  const routeBoard=board113(a);d.append(routeBoard.wrap);
   if(a.done){d.append(node('p','明日0時（日本時間）にマップ・無料回数・召喚レベルが更新されます。'));return}
   if(a.pending){const t=chooseTheme(a),box=node('div','','advPanel108 advEnemy108');box.style.backgroundImage='linear-gradient(90deg,#101c2aee,#101c2a88),url("'+bossArt79(t[2])+'")';box.append(node('h3',a.pending.boss?'👑 最終ボス：迷宮の守護王':'⚔ '+t[0]),node('p',t[1]+' ｜ 双方LP '+(a.pending.boss?8000:3000)));
    const rows=decks(),sel=document.createElement('select');rows.forEach((x,i)=>sel.add(new Option(x.name||'保存デッキ',String(i))));sel.value=String(Math.min(deckIndex,Math.max(0,rows.length-1)));sel.onchange=()=>deckIndex=Number(sel.value);
@@ -5151,7 +5221,7 @@ function tagMode84(mode){
    if(!a.pending.boss)box.append(btn('魔物戦を見送って進む（経験値なし）',()=>{if(confirm('経験値を受け取らず進みますか？')){transact(w=>{if(w.adv108.pending?.id!==a.pending.id||w.adv108.pending.boss)throw Error('進行が変わりました');w.adv108.pending=null;w.adv108.last='魔物戦を見送りました'});drawUI()}}));
    d.append(box);return
   }
-  const roll=btn(a.skip?'⏳ 1回休みを消化':'🎲 サイコロを振る',()=>{transact((w,next)=>advRoll108(w,next));drawUI()});roll.className='advPrimary108';roll.disabled=a.offers.length>0||(a.free>=5&&!a.paid);d.append(roll);
+  const roll=btn(a.skip?'⏳ 1回休みを消化':'🎲 サイコロを振る',()=>rollAnimated113(routeBoard,roll));roll.className='advPrimary108';roll.disabled=a.offers.length>0||(a.free>=5&&!a.paid);routeBoard.wrap.insertBefore(roll,routeBoard.grid);
   const buy=node('div','','advNav108');for(const n of [1,5]){const b=btn('＋'+n+'回（'+n*10+' BP）',()=>{transact(w=>advBuy108(w,n));drawUI()});b.disabled=w.balance<n*10;buy.append(b)}d.append(buy,node('p','1日5回無料。追加1回10 BP、購入分は翌日に繰り越し。到着したマスのみ発動、2周で最終ボス。魔物勝利XP +150、経験値マス +100。Lv2/3/4/5：100/250/450/700 XP。'));
  }
  const entry=btn('',open);entry.id='advEntry108';entry.append(node('strong','🎲 召喚すごろく'),node('small','毎日の冒険・レベルアップ・刻印収集'));const trio=home.querySelector('.featureTrio97');if(trio)trio.after(entry);else home.prepend(entry);
@@ -5349,3 +5419,29 @@ button.navBack112:disabled,button.navProxy112:disabled{opacity:.45;cursor:not-al
  schedule();
 })();
 </script>
+
+<style id="adventure113-route">
+#adv108 .advRoute113{border:1px solid #b7995f;border-radius:12px;background:linear-gradient(150deg,#142838,#101b2c);padding:8px;margin:10px 0}
+#adv108 .advDiceHud113{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #e6c16b;border-radius:10px;background:linear-gradient(120deg,#59401e,#192f45);box-shadow:0 0 18px #f7cf5b44}
+#adv108 .advDiceFace113{font-family:system-ui,sans-serif;font-size:48px;line-height:1;min-width:48px;text-align:center;color:#fff5c9;text-shadow:0 0 12px #ffd75e}
+#adv108 .advDiceWords113{display:flex;flex-direction:column;gap:3px;min-width:0}
+#adv108 .advDiceWords113 strong{font-size:clamp(18px,5vw,26px);color:#ffe7a6}
+#adv108 .advDiceWords113 small{font-size:12px;color:#f0dfb7}
+#adv108 .advRouteText113{color:#ffde7d;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.5;font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+#adv108 .advStart113{position:relative;border:1px solid #89a6b6;color:#e5f1fa;border-radius:7px;padding:5px 26px 5px 8px;width:fit-content;font-size:12px;font-weight:800;background:#243a4d}
+#adv108 .advGrid113{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0}
+#adv108 .advGrid113 .advTile108{min-height:62px;padding:7px 1px 3px;box-sizing:border-box;overflow:visible}
+#adv108 .advGrid113 .advTile108 small{font-size:clamp(9px,2.5vw,12px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+#adv108 .advGrid113 .advTile108 strong{font-size:clamp(16px,5vw,24px);line-height:1.2}
+#adv108 .advGrid113 .advTileNo113{font-weight:900;color:#fff3ce}
+#adv108 .advGrid113 .boss{background:linear-gradient(145deg,#634217,#562345);border-color:#f8c45d}
+#adv108 .advGrid113 .advPath113,#adv108 .advStart113.advPath113{border-color:#ffe38b;background-image:linear-gradient(150deg,#ffda6633,#f6b94755);box-shadow:inset 0 0 0 1px #ffe69c,0 0 8px #f7bf4b77}
+#adv108 .advGrid113 .advOrigin113,#adv108 .advStart113.advOrigin113{outline:1px dashed #ffe7a7;outline-offset:1px}
+#adv108 .advTrailNum113{position:absolute;left:-3px;top:-5px;min-width:17px;height:17px;padding:0 2px;border-radius:20px;background:#f7ce68;color:#382600;font-size:10px;font-weight:900;display:grid;place-items:center;z-index:2}
+#adv108 .advTrailNum113[hidden]{display:none}
+#adv108 .advGrid113 .here,#adv108 .advStart113.here{outline:2px solid #fff1a1;box-shadow:0 0 13px #ffd85d, inset 0 0 0 2px #fff0a9;transform:none;z-index:3}
+#adv108 .advGrid113 .here:after,#adv108 .advStart113.here:after{content:'◆';position:absolute;right:-3px;top:-6px;color:#fff9d2;background:#b77917;border:1px solid #ffeeb0;border-radius:50%;width:18px;height:18px;padding:0;display:grid;place-items:center;text-shadow:0 0 6px #fff2a0;font-size:12px}
+#adv108 .advGrid113 .advDestination113{outline:3px solid #fff3a4}
+#adv108 .advLegend113{font-size:10px;color:#dae6eb;line-height:1.5;margin-top:8px}
+@media(max-width:400px){#adv108 .advRoute113{padding:6px}#adv108 .advGrid113{gap:4px}#adv108 .advGrid113 .advTile108{min-height:56px}#adv108 .advDiceFace113{font-size:40px;min-width:40px}}
+</style>
