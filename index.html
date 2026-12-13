@@ -2234,7 +2234,7 @@ function sound(k,ui=false){let v=(ui?cfg.ui:cfg.battle)/100*.085;if(k==='bossGat
 if(k==='bossBurst83'){noise(.48,v*.75);[36,48,60,72,84].forEach((n,i)=>tone(n,.52,v*.55,'triangle',i*.035));return}
 if(k==='bossReveal83'){[60,64,67,72,76,79,84,88,91].forEach((n,i)=>{tone(n,.36,v*.75,'triangle',i*.105);tone(n-12,.4,v*.3,'sine',i*.105)});return}
 if(k==='attack'){tone(88,.045,v,'sine');tone(67,.095,v,'triangle',.035);return}if(k==='start'){rockInit();noise(.5,v*.7);[40,43,45,52].forEach((n,i)=>tone(n,.25,v*.6,'sawtooth',i*.09));return}let seq={click:[76],back:[72,64],ok:[72,76,84],error:[48,45],add:[67,79],remove:[76,55],draw:[72,79],summon:[55,60,67,72],tribute:[48,55,60],attack:[76,60,48],destroy:[55,43],damage:[48,36],heal:[60,64,67,76],magic:[60,67,72,79],trap:[48,54,60],defense:[55,67],reflect:[48,60,84],turn:[60,67],start:[60,67,72,79],win:[60,64,67,72,76,84],lose:[64,60,57,48],reroll:[60,65,62,69,64,72,84],炎:[48,55,36],水:[84,79,72],風:[84,72,60],地:[36,43,36],光:[72,84,91],闇:[48,42,36]}[k]||[72];seq.forEach((n,i)=>tone(n,.13,v,'square',i*.075));if(['attack','destroy','damage','炎','地','風','defense'].includes(k))noise(.16,v*.8)}
-window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
+window.g31Sound=(k,i=0)=>{let v=cfg.ui/100*.065;if(k==='pulse'){tone(60+i*2,.11,v,'square');tone(48+i*2,.12,v*.4,'triangle')}else if(k==='hit'){noise(.45,v*.8);[48,60,72,84,91].forEach((n,j)=>tone(n,.35,v*.65,'sawtooth',j*.035))}else if(k==='miss'){[64,59,52,43].forEach((n,j)=>tone(n,.22,v,'triangle',j*.12))}};window.gachaSound=k=>sound(k,true);window.g28Sound=k=>{let v=cfg.ui/100*.065;let notes={start:[48,55,60,67],SR:[55,60,67,72,79,84],UR:[60,64,67,72,76,79,84,88,91],multi:[60,67,72,79,84,91,96,91,96]}[k]||[72];notes.forEach((n,i)=>{tone(n,.22,v,"square",i*.085);if(k!=="start")tone(n-12,.25,v*.5,"triangle",i*.085)});if(k!=="start")noise(.2,v*.6)};function visible(id){let e=document.getElementById(id);return e&&!e.hidden}function current(){if(!document.hidden&&visible("g28Stage"))return $("g28Stage").dataset.quiet==="1"?"":($("g28Title").textContent.includes("チャレンジ")||$("g28Stage").querySelector(".g31Back")?"challenge":"gacha");if(document.hidden||visible('exitScreen'))return '';if(document.querySelector('#casino115[open],#race114[open],#slot116[open],#bj119[open],#fortress120[open],#hockey122[open]'))return 'casino121';if(document.getElementById('fusionDialog102')?.open)return 'fusion-menu102';if(document.getElementById('forgeDialog98')?.open)return 'forge99';if(visible('singleGacha61'))return 'gacha';if(visible('lanPanel'))return 'connect';if(visible('collectPanel'))return 'collection101';if(visible('gachaPanel'))return 'gacha';if(visible('edit')||visible('rpPanel')||document.getElementById('g32Close')?.closest('section')?.hidden===false)return 'workshop';if(visible('titleScreen')){let h=document.querySelector('.ui33sub:not([hidden]) h2')?.textContent;if(h==='カード工房')return 'workshop';if(h==='召喚ガチャ')return 'gacha';if(h==='対戦')return 'battle-menu100';if(h==='コレクション')return 'collection101';return 'menu';}if(visible('battle')&&game?.boss79)return game.winner?'':bossFinal79(game)?'boss-final79':'boss-theme79';if(visible('battle')&&game)return game.winner?'':lanActive?(game.p[0].lp<=2000?'lan-danger':'lan-battle'):(game.p[0].lp<=2000?'danger':'battle');if(visible('edit')||visible('deck'))return 'edit';if(visible('library'))return 'collection101';return 'collection'}
 tunes.gacha=[48,55,60,55,50,57,62,57,53,60,65,60,55,62,67,71];let next=0, rockNoise, distortion, room;
 function rockInit(){if(distortion)return;distortion=new Float32Array(2048);for(let i=0;i<2048;i++){let x=i/1023.5-1;distortion[i]=Math.tanh(4*x)/Math.tanh(4)}rockNoise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.6),ac.sampleRate);let d=rockNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;room=ac.createConvolver();let impulse=ac.createBuffer(2,Math.floor(ac.sampleRate*1.2),ac.sampleRate);for(let c=0;c<2;c++){let a=impulse.getChannelData(c);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3)*.12}room.buffer=impulse;let wet=ac.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(music)}
 function guitar(n,d,v,pan){let t=ac.currentTime, mix=ac.createGain(), sh=ac.createWaveShaper(), f=ac.createBiquadFilter(), g=ac.createGain();sh.curve=distortion;sh.oversample='2x';f.type='lowpass';f.frequency.value=2400;mix.gain.value=.38;mix.connect(sh);sh.connect(f);f.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);let out=music;if(ac.createStereoPanner){let p=ac.createStereoPanner();p.pan.value=pan;p.connect(music);out=p}g.connect(out);for(let interval of [0,7,12]){let o=ac.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((n+interval-69)/12);o.detune.value=pan*9;o.connect(mix);o.start(t);o.stop(t+d+.02)}}
@@ -2519,7 +2519,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=121, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=122, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -3910,6 +3910,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('召喚獣グランプリ',list111(['入口','メイン画面のカジノ → 召喚獣グランプリ'],['参加条件','保有する召喚カード1枚、CPU5体と無料で競走'],['4コース','天空平原・白銀山岳・精霊の森・魔界回廊'],['勝敗','ATK・DEF、脚質、種族適性、特殊能力、当日の走りで決まる'],['戦績','出走数・勝利数・最高記録を保存。カード・BP・景品の増減なし'])),
     block111('魔法のスロット',list111(['入口','カジノ → 魔法のスロット。保有カード画像を使用'],['役','777・スイカ3つ・チェリー3つ・同じ数字3つ・連続3数字（昇順／降順）・ペア'],['抽選','3×3の9マスに1〜9、スイカ、チェリーの11絵柄を等確率で独立抽選'],['5ライン','中段・上段・下段・両斜めを同時判定。複数当選も表示'],['参加費','無料・全5ライン有効。カード・BP・コイン・景品の増減なし'])),
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
+    block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['参加費','無料。使用カード・BP・コインの消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','無料。BP・コイン・景品の増減なし']))
    ],
    advanced:()=>[
@@ -6079,6 +6080,175 @@ function createFortress120(onBack){
 }
 
 </script>
+<style id="hockey-style122">#hockey122{width:min(96vw,570px);max-width:570px;max-height:96dvh;background:radial-gradient(ellipse at top,#1b3150,#090f25 70%);color:#fdf5d3;border:2px solid #d6af5b;border-radius:23px;padding:12px;box-shadow:0 0 38px #9f7c365c;overflow:auto;box-sizing:border-box}
+#hockey122::backdrop{background:#050916dd;backdrop-filter:blur(4px)}
+.hockHero122{text-align:center;color:#ffe4a0;margin:0 0 6px}.hockHero122 small{letter-spacing:2px;color:#a3eaff;font-size:10px}.hockHero122 h2{margin:4px 0;font-size:clamp(20px,5vw,31px);text-shadow:0 0 13px #ffc56b}.hockTop122{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.hockBack122{min-height:34px!important;padding:5px 16px!important;width:auto!important}.hockScore122{display:flex;align-items:center;gap:9px;justify-content:center;font-size:13px;flex:1}.hockScore122 strong{font-size:25px;font-variant-numeric:tabular-nums;color:#fff4bd}.hockScore122 .p{color:#94f6ff}.hockScore122 .c{color:#ff8fac}
+.hockArena122{display:flex;justify-content:center;position:relative;max-width:100%;margin:auto}.hockArena122 canvas{width:min(100%,calc(54dvh * .72));height:auto;aspect-ratio:360/500;display:block;border-radius:13px;touch-action:none;user-select:none;background:#0a1026;box-shadow:0 0 18px #2e9aff66;border:1px solid #bd9b59;box-sizing:border-box}
+.hockCaption122{text-align:center;min-height:24px;font-weight:800;color:#ffeaad;margin:6px 0}.hockCaption122.win{color:#a5ffd4;text-shadow:0 0 10px #16ffb0}.hockCaption122.lose{color:#ffa1b2}
+.hockControls122{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hockControls122 select{min-width:0;flex:1;color:#fff1c6;background:#172842;border:1px solid #c0a05e;border-radius:9px;padding:6px;min-height:34px}.hockGo122{flex:1;min-height:42px!important;background:linear-gradient(115deg,#9f672c,#e9c66c,#ffedb2,#9c6c36)!important;color:#20142f!important;font-weight:900;box-shadow:0 0 13px #f3bc5266;border:1px solid #fff1b0!important}.hockGo122:disabled{opacity:.65}.hockHint122{font-size:11px;color:#b9c9e4;margin:7px 0 0;text-align:center;line-height:1.45}
+@media(max-height:650px){.hockHero122 small{display:none}.hockHero122 h2{font-size:19px}.hockArena122 canvas{width:min(100%,calc(49dvh * .72))}.hockHint122{font-size:10px}}
+</style>
+<script id="hockey-core122">// Card hockey: deterministic fixed-step arcade physics; rendering is independent.
+const Hockey122=(()=>{
+ const W=360,H=500,R=16,P=27,wall=13,mid=H/2,goalL=83,goalR=277,dt=1/120;
+ const clear=wall+P+2*R+1;
+ const clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
+ function start(rng=Math.random){
+  const s={score:[0,0],puck:{x:W/2,y:mid,vx:0,vy:0},paddles:[{x:W/2,y:H-72,vx:0,vy:0},{x:W/2,y:72,vx:0,vy:0}],target:{x:W/2,y:H-72},phase:'ready',wait:0,server:0,events:[],rng,elapsed:0,stall:0,angle:0,cpuThink:0,cpuX:W/2,cpuY:72};return s
+ }
+ function serve(s){
+  s.puck={x:W/2,y:mid,vx:(s.rng()-.5)*120,vy:(s.server===0?1:-1)*208};s.angle=0;s.stall=0;s.corner=0;
+  Object.assign(s.paddles[0],{x:W/2,y:H-72,vx:0,vy:0});Object.assign(s.paddles[1],{x:W/2,y:72,vx:0,vy:0});s.target={x:W/2,y:H-72};
+  s.phase='play';s.cpuThink=0;s.events.push({type:'serve',server:s.server});
+ }
+ function launch(s){if(s.phase!=='ready')return false;serve(s);return true}
+ function target(s,x,y){if(Number.isFinite(x)&&Number.isFinite(y)){s.target.x=clamp(x,clear,W-clear);s.target.y=clamp(y,mid+P,H-clear)}}
+ function move(p,x,y,max,side){
+  x=clamp(x,clear,W-clear);y=side===0?clamp(y,mid+P,H-clear):clamp(y,clear,mid-P);
+  let dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),f=d?Math.min(1,max*dt/d):0;
+  p.vx=dx*f/dt;p.vy=dy*f/dt;p.x+=dx*f;p.y+=dy*f
+ }
+ function cpu(s){
+  const b=s.puck,p=s.paddles[1];s.cpuThink-=dt;
+  if(s.cpuThink<=0){
+   s.cpuThink=.13+s.rng()*.08;let x=180,y=76;
+   if(b.y<70){x=180+(b.x-180)*.23;y=112}
+   else if(b.y<mid-10){
+    if(b.vy<-35&&b.y>70){let t=clamp((b.y-82)/-b.vy,0,.45);x=b.x+b.vx*t+(s.rng()-.5)*36;y=clamp(b.y-42,40,mid-36)}
+    else{x=b.x+(b.x-180)*.16;y=clamp(b.y-34,40,mid-30)}
+   }else if(b.vy<-70){x=180+(b.x-180)*.64+(s.rng()-.5)*40;y=90}
+   else{x=180+(b.x-180)*.28;y=80}
+   s.cpuX=x;s.cpuY=y
+  }
+  move(p,s.cpuX,s.cpuY,285,1)
+ }
+ function speedCap(b){const v=Math.hypot(b.vx,b.vy);if(v>735){b.vx*=735/v;b.vy*=735/v}}
+ function collide(s,p,i){
+  const b=s.puck;let dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy),min=R+P;
+  if(d>=min)return;
+  const nx=d>1e-5?dx/d:0,ny=d>1e-5?dy/d:(i===0?-1:1);b.x=p.x+nx*(min+.08);b.y=p.y+ny*(min+.08);
+  const relative=(b.vx-p.vx)*nx+(b.vy-p.vy)*ny;
+  if(relative<0){
+   b.vx-=relative*1.89*nx;b.vy-=relative*1.89*ny;
+   let out=b.vx*nx+b.vy*ny;if(out<145){b.vx+=(145-out)*nx;b.vy+=(145-out)*ny}
+   speedCap(b);s.events.push({type:'hit',x:b.x,y:b.y,side:i});
+  }
+ }
+ function wallHit(s){
+  const b=s.puck,L=wall+R,U=W-wall-R;
+  if(b.x<L){b.x=L;b.vx=Math.abs(b.vx)*.95;s.events.push({type:'wall',x:b.x,y:b.y})}
+  if(b.x>U){b.x=U;b.vx=-Math.abs(b.vx)*.95;s.events.push({type:'wall',x:b.x,y:b.y})}
+  // Goal mouth is open only when the entire puck fits; otherwise rim rebounds.
+  const inside=b.x>=goalL+R&&b.x<=goalR-R;
+  if(!inside&&b.y<wall+R){b.y=wall+R;b.vy=Math.abs(b.vy)*.95}
+  if(!inside&&b.y>H-wall-R){b.y=H-wall-R;b.vy=-Math.abs(b.vy)*.95}
+  if(inside&&b.y<=-R){point(s,0);return true}
+  if(inside&&b.y>=H+R){point(s,1);return true}
+  return false
+ }
+ function point(s,i){s.score[i]++;s.events.push({type:'goal',side:i,score:[...s.score]});s.puck.vx=0;s.puck.vy=0;s.server=1-i;if(s.score[i]>=3){s.phase='win';s.winner=i;s.events.push({type:'win',side:i})}else{s.phase='goal';s.wait=1.15}}
+ function step(s){
+  if(s.phase==='goal'){s.wait-=dt;if(s.wait<=0)serve(s);return s}
+  if(s.phase!=='play')return s;
+  const oldX=s.puck.x,oldY=s.puck.y;s.elapsed+=dt;move(s.paddles[0],s.target.x,s.target.y,930,0);cpu(s);
+  const b=s.puck;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.9985;b.vy*=.9985;s.angle+=Math.hypot(b.vx,b.vy)*dt*.009;
+  if(wallHit(s))return s;
+  collide(s,s.paddles[0],0);collide(s,s.paddles[1],1);
+  if(wallHit(s))return s;
+  if(Math.hypot(b.vx,b.vy)<76||Math.hypot(b.x-oldX,b.y-oldY)<.34)s.stall+=dt;else s.stall=0;
+  if((b.x<62||b.x>W-62)&&(b.y<67||b.y>H-67))s.corner=(s.corner||0)+dt;else s.corner=0;
+  if(s.stall>1.7||s.corner>1.1){b.vx=(W/2-b.x)*1.7+(s.rng()-.5)*95;b.vy=b.y<mid?230:-230;s.stall=0;s.corner=0;s.events.push({type:'boost'})}
+  return s
+ }
+ return {W,H,R,P,wall,mid,goalL,goalR,dt,start,launch,target,step}
+})();
+</script>
+<script id="hockey-ui122">function createHockey122(onBack){
+ 'use strict';
+ const H=Hockey122,e=(t,txt='',cls='')=>node(t,txt,cls),d=e('dialog');d.id='hockey122';d.setAttribute('aria-label','魔導カードホッケー');document.body.append(d);
+ const button=(t,f,cls)=>{const b=btn(t,f);b.type='button';b.className=cls;return b};
+ let s=null,refs=null,raf=0,epoch=0,last=0,acc=0,processed=0,fx=[],trail=[],art=null,selected='',activePointer=null,time=0,doneAt=null;
+ function stop(){epoch++;cancelAnimationFrame(raf);raf=0;activePointer=null;fx=[];trail=[]}
+ d.addEventListener('close',()=>{stop();onBack()});
+ const effect=k=>{try{if(typeof sound==='function')sound(k,true)}catch(_){}};
+ const cards=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
+ function setArt(id){
+  selected=id;art=null;const card=cards().find(c=>c.id===id);if(!card?.image||typeof Image==='undefined')return;
+  const im=new Image();im.onload=()=>{if(selected===id&&d.open){art=im;render()}};im.onerror=()=>{};im.src=card.image;
+ }
+ function display(){
+  stop();s=H.start();time=0;
+  const hero=e('header','','hockHero122');hero.append(e('small','✦ ROYAL ARENA • CARD HOCKEY ✦'),e('h2','魔導カードホッケー'));
+  const top=e('div','','hockTop122'),back=button('戻る',()=>d.close(),'hockBack122'),score=e('div','','hockScore122'),p=e('strong','0','p'),c=e('strong','0','c');score.append(e('span','YOU','p'),p,e('span','対'),c,e('span','CPU','c'));top.append(back,score,e('small','3点先取'));
+  const wrap=e('div','','hockArena122'),canvas=e('canvas');canvas.width=H.W*2;canvas.height=H.H*2;canvas.tabIndex=0;canvas.setAttribute('aria-label','カードホッケーの盤面。下側のパドルを指またはマウスで操作。キーボードの矢印キーでも移動できます。');wrap.append(canvas);
+  const cap=e('div','下側の魔法陣を動かしてカードを弾こう！','hockCaption122');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
+  const controls=e('div','','hockControls122'),select=e('select');select.setAttribute('aria-label','パックとして使うカード');select.append(new Option('オリジナル魔導カード',''));
+  for(const card of cards())select.append(new Option(typeof displayName77==='function'?displayName77(card):card.name,card.id));
+  select.value=cards().some(c=>c.id===selected)?selected:'';select.onchange=()=>{if(s.phase==='ready'||s.phase==='win')setArt(select.value);render()};
+  const go=button('試合開始！',begin,'hockGo122');controls.append(select,go);
+  const guide=e('p','無料プレイ｜指でなぞる・マウスで動かす・矢印キーで操作。カードは消費されません。','hockHint122');
+  refs={canvas,ctx:canvas.getContext('2d'),cap,p,c,select,go};
+  function locate(ev){const r=canvas.getBoundingClientRect();if(r.width&&r.height)H.target(s,(ev.clientX-r.left)/r.width*H.W,(ev.clientY-r.top)/r.height*H.H)}
+  canvas.addEventListener('pointerdown',ev=>{if(activePointer!==null)return;activePointer=ev.pointerId;canvas.setPointerCapture?.(ev.pointerId);canvas.focus?.({preventScroll:true});locate(ev);ev.preventDefault()});
+  canvas.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'||ev.pointerId===activePointer)locate(ev)});
+  const release=ev=>{if(ev.pointerId===activePointer)activePointer=null};canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
+  canvas.addEventListener('keydown',ev=>{const delta={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[ev.key];if(delta){ev.preventDefault();H.target(s,s.target.x+delta[0],s.target.y+delta[1])}});
+  d.replaceChildren(hero,top,wrap,cap,controls,guide);d.scrollTop=0;setArt(select.value);render()
+ }
+ function begin(){
+  if(!d.open||!['ready','win'].includes(s.phase))return;
+  stop();s=H.start();H.launch(s);last=performance.now();acc=0;processed=0;time=0;doneAt=null;refs.go.disabled=true;refs.select.disabled=true;refs.go.textContent='対戦中…';refs.cap.className='hockCaption122';refs.canvas.focus?.({preventScroll:true});update();
+  const token=++epoch;
+  function tick(now){
+   if(token!==epoch||!d.open)return;
+   const elapsed=Math.max(0,Math.min(.1,(now-last)/1000));last=now;time+=elapsed;acc+=elapsed;
+   let n=0;while(acc>=H.dt&&n++<18){H.step(s);acc-=H.dt}
+   while(processed<s.events.length){const ev=s.events[processed++];handle(ev)}
+   if(processed>128){s.events.splice(0,processed);processed=0}
+   if(s.phase==='play'){trail.push({x:s.puck.x,y:s.puck.y});if(trail.length>14)trail.shift()}
+   for(const p of fx){p.x+=p.vx*elapsed;p.y+=p.vy*elapsed;p.life-=elapsed}
+   fx=fx.filter(p=>p.life>0);render();
+   if(s.phase==='win'){if(doneAt===null){doneAt=time;refs.go.disabled=false;refs.select.disabled=false;refs.go.textContent='もう一度対戦'}if(time-doneAt>1.8)return}
+   raf=requestAnimationFrame(tick)
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ function update(){refs.p.textContent=String(s.score[0]);refs.c.textContent=String(s.score[1])}
+ function burst(x,y,count,color){if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)count=Math.min(8,count);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,v=40+Math.random()*180;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.7,color,r:1+Math.random()*3})}}
+ function handle(ev){
+  if(ev.type==='serve'){trail=[];refs.cap.textContent='カードを弾け！';refs.cap.className='hockCaption122'}
+  if(ev.type==='hit'){burst(ev.x,ev.y,8,ev.side===0?'#88edff':'#ff91c5');effect('attack')}
+  if(ev.type==='goal'){update();trail=[];refs.cap.textContent=ev.side===0?'✦ GOAL！ あなたの得点！ ✦':'CPUの得点！';burst(H.W/2,ev.side===0?27:H.H-27,85,ev.side===0?'#fce18b':'#ffa0c4');effect('ok')}
+  if(ev.type==='win'){refs.cap.textContent=ev.side===0?'🏆 VICTORY！ 3点先取で勝利！':'CPUの勝ち！ 再挑戦しよう';refs.cap.className='hockCaption122 '+(ev.side===0?'win':'lose');if(ev.side===0){burst(180,250,130,'#ffe382');effect('win')}else effect('lose')}
+  if(ev.type==='boost')refs.cap.textContent='魔力がカードを加速！'
+ }
+ function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function render(){
+  const c=refs?.ctx;if(!c||!s)return;const {W,h}= {W:H.W,h:H.H};c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,h);
+  const bg=c.createLinearGradient(0,0,W,h);bg.addColorStop(0,'#302241');bg.addColorStop(.5,'#092639');bg.addColorStop(1,'#163e5a');c.fillStyle=bg;c.fillRect(0,0,W,h);
+  // A gilded magical arena with a luminous center sigil and opposing team colors.
+  for(let i=0;i<35;i++){const x=20+(i*77)%320,y=25+(i*131)%450;c.globalAlpha=.16+.09*Math.sin(time*2+i);circle(c,x,y,i%4===0?1.7:1,'#dfedff')}c.globalAlpha=1;
+  c.lineWidth=1;c.strokeStyle='#8d9ca857';c.strokeRect(22,22,316,456);c.strokeStyle='#ffe4a0';c.lineWidth=2;c.beginPath();c.moveTo(H.goalL,13);c.lineTo(13,13);c.lineTo(13,487);c.lineTo(H.goalL,487);c.moveTo(H.goalR,13);c.lineTo(347,13);c.lineTo(347,487);c.lineTo(H.goalR,487);c.stroke();
+  for(const [y,color] of [[0,'#fb7baf'],[h-15,'#6fe8ff']]){
+   c.shadowColor=color;c.shadowBlur=15;c.fillStyle=color;c.fillRect(H.goalL,y,H.goalR-H.goalL,15);c.shadowBlur=0;c.fillStyle='#0e1526';c.fillRect(H.goalL+5,y+3,H.goalR-H.goalL-10,9);
+  }
+  c.strokeStyle='#7fbdc6';c.lineWidth=1.5;c.beginPath();c.moveTo(14,250);c.lineTo(346,250);c.stroke();
+  c.strokeStyle='#bda56f';for(const r of [52,64]){c.beginPath();c.arc(180,250,r,0,Math.PI*2);c.stroke()}
+  c.strokeStyle='#bfa66d66';c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2;const x=180+Math.cos(a)*50,y=250+Math.sin(a)*50;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.stroke();
+  c.textAlign='center';c.font='800 11px sans-serif';c.fillStyle='#ffb5d0';c.fillText('CPU GOAL',180,31);c.fillStyle='#a0eaff';c.fillText('YOUR GOAL',180,475);
+  for(let i=0;i<trail.length;i++){const p=trail[i];c.globalAlpha=.36*(i+1)/trail.length;circle(c,p.x,p.y,3+6*i/trail.length,'#fbe8a7')}c.globalAlpha=1;
+  s.paddles.forEach((p,i)=>{const color=i===0?'#64eaff':'#ff85b2';c.shadowColor=color;c.shadowBlur=18;circle(c,p.x,p.y,H.P,color);c.shadowBlur=0;circle(c,p.x,p.y,H.P-4,'#10233c');c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,H.P-8,0,Math.PI*2);c.stroke();c.fillStyle='#fff2c7';c.font='900 23px sans-serif';c.fillText(i===0?'✧':'✦',p.x,p.y+7)});
+  const b=s.puck;c.save();c.translate(b.x,b.y);c.rotate(s.angle);c.shadowColor='#ffe098';c.shadowBlur=15;c.fillStyle='#fbe3a1';c.fillRect(-11,-15,22,30);c.shadowBlur=0;c.fillStyle='#794a96';c.fillRect(-9,-13,18,26);
+  if(art&&art.complete&&art.naturalWidth){const sc=Math.max(18/art.naturalWidth,26/art.naturalHeight),w=art.naturalWidth*sc,hh=art.naturalHeight*sc;c.save();c.beginPath();c.rect(-9,-13,18,26);c.clip();c.drawImage(art,-w/2,-hh/2,w,hh);c.restore()}else{c.font='900 15px sans-serif';c.fillStyle='#fff5c8';c.fillText('✦',0,5)}
+  c.strokeStyle='#fff3b5';c.lineWidth=1;c.strokeRect(-10,-14,20,28);c.restore();
+  for(const p of fx){c.globalAlpha=Math.min(1,p.life*2);circle(c,p.x,p.y,p.r,p.color)}c.globalAlpha=1;
+  if(s.phase==='ready'||s.phase==='goal'||s.phase==='win'){
+   c.fillStyle='#071225c7';c.fillRect(17,205,326,90);c.textAlign='center';c.font='900 28px sans-serif';c.fillStyle=s.phase==='win'&&s.winner===1?'#ffb0c7':'#ffe4a0';c.shadowColor='#e6b95e';c.shadowBlur=10;c.fillText(s.phase==='ready'?'READY?':s.phase==='goal'?'GOAL!':s.winner===0?'VICTORY!':'GAME OVER',180,245);c.shadowBlur=0;c.font='700 13px sans-serif';c.fillText(s.phase==='ready'?'先に3点取れば勝ち！':s.phase==='goal'?'次のカードを準備中':s.score.join('  -  '),180,272)
+  }
+ }
+ return {dialog:d,open(){if(d.open)return;display();d.showModal();setArt(refs.select.value)}}
+}
+</script>
 <script id="race-ui114">
 (()=>{
  'use strict';
@@ -6090,6 +6260,7 @@ function createFortress120(onBack){
  const slot=createSlot116(()=>openCasino115());
  const blackjack=createBlackjack119(()=>openCasino115());
  const fortress=createFortress120(()=>openCasino115());
+ const hockey=createHockey122(()=>openCasino115());
  let course='plain',selected='',query='',mode='select',running=false,raf=0,runToken=0,notice='';
  const choose=(c)=>displayName77(c),owned=()=>state.cards.filter(c=>c?.type==='召喚'&&typeof c.id==='string');
  const button=(text,fn,cls='')=>{const b=btn(text,fn);b.type='button';if(cls)b.className=cls;return b};
@@ -6235,15 +6406,20 @@ function createFortress120(onBack){
   if(!casino.open||fortress.dialog.open)return;casino.close();
   try{fortress.open()}catch(e){openCasino115()}
  }
+ function openHockey122(){
+  if(!casino.open||hockey.dialog.open)return;casino.close();
+  try{hockey.open()}catch(e){openCasino115()}
+ }
  function openCasino115(){
-  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open||fortress.dialog.open)return;
+  if(casino.open||d.open||slot.dialog.open||blackjack.dialog.open||fortress.dialog.open||hockey.dialog.open)return;
   const hero=el('header','','casinoHero115');
   hero.append(el('small','✦ ROYAL CASINO ✦'),el('h2','♠ 王国カジノ ♣'),el('p','召喚者のための華やかな遊技場'));
   const list=el('div','','casinoGames115');
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 魔力球で3関門を突破せよ！',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
+  list.append(lobbyActivity115('🏒','魔導カードホッケー','カードを弾いてCPUと3点先取！',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','保有カードで出走！ 4コース・CPU5体と競走',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','保有カードの数字で役を揃えよう！',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カードホッケー・召喚獣グランプリ・魔法のスロット・ブラックジャックを無料で楽しめます。コイン・景品交換は今後追加予定です。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  const entry=button('',openCasino115,'casinoEntry115');entry.id='casinoEntry115';
