@@ -2596,7 +2596,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=146, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=147, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -4248,7 +4248,7 @@ function specData66(p=pool60,r=rules,now=new Date()){
     block111('ブラックジャック',list111(['入口','カジノ → ブラックジャック'],['ルール','標準52枚。Aは1または11、絵札は10。21を超えたら負け'],['操作','ヒットで1枚、スタンドで確定。ディーラーは16以下で引き17以上で停止'],['参加費','無料。保有カードの画像は装飾のみ、BP・コイン・景品の増減なし'])),
     block111('魔導ガンナー',list111(['入口','カジノ → 魔導ガンナー'],['操作','敵のカード画像を直接タップして射撃。食べ物はタップで回復。障壁を押し続けると攻撃を防ぐ（射撃不可）'],['攻略','炎獄の火山・氷晶の神殿・雷鳴の天空城・大地の古代神殿の4エリア。初期HP100。リンゴ+15、パン+22、魔法の果実+30'],['ボス','高難度版：炎皇イグニスHP20・氷帝グレイスHP24・雷神ヴォルトHP28・地帝ガイアHP34。ボスは障壁中に通常弾を無効化。動く弱点は常時2ダメージ。氷は射撃遅延、雷は高速攻撃、土は高耐久・高威力。後半は増援あり。回復アイテムは5.5秒で消滅、出現頻度低下。通常戦とボス戦でBGM切替'],['記録','スコア・命中率・最大コンボ。無料、保有画像のみ使用しカードやBPの増減なし'])),
     block111('カード1グランプリ',list111(['入口','カジノ → カード1グランプリ'],['レース','保有召喚カードでCPU5体と3周、4コースを選択'],['操作','アクセル完全自動。左右タップで1レーン、長押しで連続移動、横になぞって微調整。カーブ補助、減速は任意'],['攻撃','バナナ・火球・雷・ブースト・障壁・爆弾は状況を判断し自動発射。体当たりは実際の接触で発生'],['演出','火球の炎の尾・光るバナナと注意表示、画面右上に自分の発射済みアイテムの前方／後方位置、命中エフェクト'],['BGM','専用の新曲 Skyline Overdrive、最終周は Final Overdrive'],['個性','ATK・DEF・疾走・突進・飛行系が性能に影響。カードは消費しない'],['入賞報酬','1位100BP・2位80BP・3位50BP。1日2回まで報酬対象（出走開始時に消費）。一度入賞報酬を獲得すると同日の報酬終了。以降は無料で遊べる。日本時間0時に更新'])),
-    block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで3球で遊ぶ。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存。無料・景品なし'])),
+    block111('魔導ピンボール',list111(['入口','カジノ → 魔導ピンボール'],['操作','発射力を選んで持ち玉1球で遊ぶ（マルチボール・救済は維持）。左右のフリッパーをタッチ、マウス、矢印キーで操作'],['仕掛け','発射後に閉じる一方通行ゲート、左右ランプ、回転スピナー、ドロップターゲット、ロック穴、バンパー・ルーン・スター、最大5倍コンボ'],['ボーナス','左右ランプ成功後、中央ロックで3球マルチボール。ランプでジャックポット。ドロップ3個でキックバック、スピナー得点UP。ルーン3つで12秒2倍・スターで落球救済・スキルショット'],['記録','最高スコアを端末に保存'],['参加費・報酬','1ゲーム50BP。100万点を超えて終了すると、1日1回（日本時間0時更新）3%の確率で有効な公式URカードを1枚獲得。外れでも抽選済み。救済再発射やマルチボールには追加料金なし'])),
     block111('魔導カードホッケー',list111(['入口','カジノ → 魔導カードホッケー'],['操作','指・マウス・矢印キーで自陣の魔法陣を操作し、カードを相手ゴールに弾く'],['勝利条件','CPUと3点先取'],['勝利報酬','勝つたびに10%で有効な公式SRカードから1枚をランダム獲得（召喚・魔法・罠）。当選時はカード出現演出と祝勝曲。敗北・中断は対象外'],['参加費','無料。使用カード・BP・コイン・ガチャ回数の消費なし'])),
     block111('魔導要塞',list111(['入口','カジノ → 魔導要塞 三重の試練'],['BGM','王国カジノ専用のオリジナル曲。各遊技場で共通、音量はサウンド設定に連動'],['遊び方','発射位置を選び、魔力球で釘の迷路・星環の回廊・竜紋の封印を突破'],['判定','重力・反発・回転と突破口の位置で決定'],['参加費','有料挑戦は1球140BP。完全攻略で2,000BP（純増1,860BP）、途中終了は報酬なし。発射時に精算し取り消し不可。無料練習はBP増減なし']))
    ],
@@ -6860,6 +6860,16 @@ function createHockey122(onBack){
 .pinFlips123{display:flex;gap:10px;margin-top:6px}.pinFlips123 button{flex:1;touch-action:none;user-select:none;min-height:48px!important;border:1px solid #d4b67a!important;font-weight:900;font-size:17px;background:linear-gradient(140deg,#1b416b,#12283d)!important;color:#bdf6ff!important;box-shadow:inset 0 0 14px #7ddfff33}.pinFlips123 button+button{background:linear-gradient(140deg,#623b77,#301b43)!important;color:#ffd1f7!important}.pinFlips123 button.held{box-shadow:inset 0 0 24px #fff5b3aa,0 0 14px #ffdb83aa!important;transform:translateY(1px)}
 .pinHint123{font-size:10px;color:#bfcee7;text-align:center;margin:7px 0 0;line-height:1.4}
 @media(max-height:640px){.pinHero123 small{display:none}.pinHero123 h2{font-size:19px}.pinBoard123 canvas{width:min(100%,calc(49dvh * .679))}.pinFlips123 button{min-height:40px!important}}
+#pin123 .pinWallet147{border:1px solid #d5b674;border-radius:9px;background:linear-gradient(140deg,#453654,#20354e);padding:8px;text-align:center;color:#ffe8a8;font-weight:bold;font-size:13px;margin:5px 0}
+#pin123 .pinDraw147{background:#202b43;border:1px solid #726d89;border-radius:8px;color:#e8def8;padding:8px;text-align:center;font-size:12px;margin:5px 0}
+#pin123 .pinAward147{background:radial-gradient(ellipse at top,#63406a,#25263f);border:2px double #ffe19a;border-radius:12px;color:#fff2bf;text-align:center;padding:12px;margin:8px 0;box-shadow:0 0 20px #e9ce7f77}
+#pin123 .pinAward147 h3{color:#ffe7a1;margin:5px 0}
+#pin123 .pinAward147 img{display:block;width:min(70%,210px);max-height:28dvh;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #efdb9e;margin:8px auto}
+#pin123 .pinAward147.hit{animation:pinReveal147 .7s ease-out both}
+#pin123 .pinAward147[hidden],#pin123 .pinRetry147[hidden]{display:none!important}
+@keyframes pinReveal147{0%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#pin123 .pinAward147.hit{animation:none}}
+
 </style>
 <style id="pin-style127">.pinMission127{text-align:center;color:#d2edfa;font-size:10px;font-weight:900;line-height:1.35;padding:4px 3px;margin:3px 0;background:#293451;border:1px solid #9e9669;border-radius:6px;font-variant-numeric:tabular-nums}
 #pin123 .pinBoard123 canvas{width:min(100%,calc(54dvh * .679))}
@@ -6888,7 +6898,7 @@ const Pin123=(()=>{
  ];
  const slings=[{a:[56,341],b:[111,388],c:'#91e8ff'},{a:[247,388],b:[282,341],c:'#e6a0ff'}];
  function ball(x=322,y=493,vx=0,vy=0){return {x,y,vx,vy,stalled:0,ramp:null}}
- function start(rng=Math.random){return {rng,phase:'ready',ball:ball(),extra:[],balls:3,score:0,combo:0,comboTime:0,frenzy:0,runeMask:0,laneMask:0,shield:false,shieldUsed:false,events:[],clock:0,flips:[{x:105,y:452,a:.42,w:0,down:false},{x:251,y:452,a:Math.PI-.42,w:0,down:false}],cool:{},ballTime:0,gateClosed:false,dropMask:0,dropReset:0,kickback:false,kickUsed:false,rampMask:0,lockLit:false,multiball:false,multiUsed:false,jackpot:0,spin:0,spinAngle:0,spinValue:25,skillTarget:-1,skillUntil:0,bonus:0}}
+ function start(rng=Math.random){return {rng,phase:'ready',ball:ball(),extra:[],balls:1,score:0,combo:0,comboTime:0,frenzy:0,runeMask:0,laneMask:0,shield:false,shieldUsed:false,events:[],clock:0,flips:[{x:105,y:452,a:.42,w:0,down:false},{x:251,y:452,a:Math.PI-.42,w:0,down:false}],cool:{},ballTime:0,gateClosed:false,dropMask:0,dropReset:0,kickback:false,kickUsed:false,rampMask:0,lockLit:false,multiball:false,multiUsed:false,jackpot:0,spin:0,spinAngle:0,spinValue:25,skillTarget:-1,skillUntil:0,bonus:0}}
  function emit(s,type,more={}){s.events.push({type,...more})}
  function launch(s,power=75){
   if(s.phase!=='ready')return false;const v=clamp(Number(power)||75,55,100);
@@ -6996,35 +7006,84 @@ const Pin123=(()=>{
  return {W,H,R,dt,FL,FP,bumpers,runes,lanes,rails,slings,drops,spinner,scoop,ramps,start,launch,control,step}
 })();
 </script>
-<script id="pin-ui123">function createPin123(onBack){
+<script id="pin-ui123">// Stage147: 50 BP for each one-stock game; one 3% UR draw per JST day above one million.
+const PIN_PRICE147=50,PIN_SCORE147=1000000,PIN_RATE147=.03;
+function pinDrawDay147(s=state){const d=s.pin147?.drawDay;return econDate107(d)?d:''}
+function pinStatus147(){const d=pinDrawDay147(),today=bpDay70();return d>today?'抽選対象外（日付を確認）':d===today?'本日のUR抽選：終了':'本日のUR抽選：残り1回（100万点超えで3%）'}
+function pinReserve147(){
+ let ticket=null;
+ bpCommit70((w,next)=>{
+  if(w.balance<PIN_PRICE147)throw Error('利用可能な50 BPが不足しています');
+  const id=crypto.randomUUID();w.balance-=PIN_PRICE147;
+  next.pin147={...next.pin147,drawDay:pinDrawDay147(next),active:id};ticket={id};
+ });return ticket;
+}
+function pinPlan147(ticket,score,rng=Math.random){
+ if(!ticket||state.pin147?.active!==ticket.id||!Number.isSafeInteger(score)||score<0)throw Error('ゲーム結果不正');
+ const today=bpDay70(),plan={id:ticket.id,score,day:today,status:'low',card:null};
+ if(score<=PIN_SCORE147)return plan;
+ if(pinDrawDay147()>=today){plan.status='used';return plan}
+ const eligible=pool60.cards.filter(c=>c.rarity==='UR'&&available63(c));
+ if(!eligible.length){plan.status='unavailable';return plan}
+ plan.status='miss';
+ if(rng()<PIN_RATE147){const i=Math.floor(rng()*eligible.length);plan.card=instance60(eligible[i]);plan.card.rewardSource147='pinball';plan.status='hit'}
+ return plan;
+}
+function pinCommit147(plan){
+ if(!plan||state.pin147?.active!==plan.id)throw Error('このゲームの精算は終了しています');
+ bpCommit70((w,next)=>{
+  if(next.pin147?.active!==plan.id)throw Error('ゲーム結果の不一致');
+  if(['hit','miss'].includes(plan.status)){
+   if(pinDrawDay147(next)>=plan.day)throw Error('本日の抽選はすでに終了しています');
+   if(plan.status==='hit'){
+    if(!plan.card||plan.card.rarity!=='UR'||plan.card.origin!=='official'||plan.card.rewardSource147!=='pinball')throw Error('報酬カード不正');
+    if(next.cards.some(c=>c.id===plan.card.id))throw Error('報酬カードは取得済み');
+    next.cards.push(plan.card);
+   }
+   next.pin147.drawDay=plan.day;
+  }
+  next.pin147.active='';next.pin147.last={score:plan.score,status:plan.status,name:plan.card?displayName77(plan.card):''};
+ });
+ return plan;
+}
+
+function createPin123(onBack){
  'use strict';
  const P=Pin123,e=(tag,t='',cls='')=>node(tag,t,cls),d=e('dialog');d.id='pin123';d.setAttribute('aria-label','魔導ピンボール');document.body.append(d);
  const button=(t,f,c)=>{const b=btn(t,f);b.type='button';b.className=c;return b};
  const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function readBest(){try{return Math.max(0,Number(localStorage.getItem('pin123Best'))||0)}catch(_){return 0}}
- let best=readBest(),s,refs,raf=0,epoch=0,last=0,acc=0,processed=0,clock=0,particles=[],floats=[],trail=[],flash=0,notice='',noticeUntil=0,glows=[],pressed=[new Set(),new Set()];
+ let best=readBest(),s,refs,raf=0,epoch=0,last=0,acc=0,processed=0,clock=0,particles=[],floats=[],trail=[],flash=0,notice='',noticeUntil=0,glows=[],pressed=[new Set(),new Set()],ticket147=null,plan147=null,finalized147=false,error147='',walletBalance147=0,dailyLabel147='';
  function stop(){epoch++;cancelAnimationFrame(raf);raf=0;pressed=[new Set(),new Set()];if(s){P.control(s,0,false);P.control(s,1,false)}}
  d.addEventListener('close',()=>{stop();onBack()});
+ function mayClose147(){return !ticket147||confirm(plan147?'抽選結果が未保存です。終了しますか？':'プレイ料金50 BPは支払い済みです。途中終了では抽選できません。終了しますか？')}
+ d.addEventListener('cancel',ev=>{if(!mayClose147())ev.preventDefault()});
  function fx(k){try{if(typeof sound==='function')sound(k,true)}catch(_){}}
  function syncHeld(side){const down=pressed[side].size>0;P.control(s,side,down);refs.flips[side].classList.toggle('held',down)}
  function hold(side,id,on){if(on)pressed[side].add(id);else pressed[side].delete(id);syncHeld(side)}
  function clearHeld(){if(!refs)return;for(let i=0;i<2;i++){pressed[i].clear();syncHeld(i)}}
  if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)clearHeld()});
  if(typeof window!=='undefined'&&typeof window.addEventListener==='function')window.addEventListener('blur',()=>{if(d.open)clearHeld()});
- function restart(){s=P.start();processed=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;clearHeld();refresh()}
+ function restart(){s=P.start();ticket147=null;plan147=null;finalized147=false;error147='';refs.award.hidden=true;refs.retry.hidden=true;processed=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;clearHeld();refresh()}
  function launch(){
   if(!d.open||!refs)return;
-  if(s.phase==='over')restart();
+  if(s.phase==='play'||s.phase==='over'&&ticket147)return;
+  if(!ticket147){
+   paintWallet147();if(walletBalance147<PIN_PRICE147){error147='50 BP不足しています';refresh();return}
+   if(!confirm('50 BPで1ゲーム（持ち玉1球）に挑戦しますか？'))return;
+   if(s.phase==='over')restart();
+   try{ticket147=pinReserve147();error147='';paintWallet147()}catch(err){error147=err.message;refresh();return}
+  }
   if(P.launch(s,Number(refs.power.value))){trail=[];refresh();refs.canvas.focus?.({preventScroll:true})}
  }
  function display(){
-  stop();s=P.start();processed=0;clock=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;best=Math.max(best,readBest());
+  stop();s=P.start();ticket147=null;plan147=null;finalized147=false;error147='';processed=0;clock=0;particles=[];floats=[];trail=[];flash=0;glows=[];notice='';noticeUntil=0;best=Math.max(best,readBest());
   const hero=e('header','','pinHero123');hero.append(e('small','✦ DRAGON TEMPLE • ROYAL ARCADE ✦'),e('h2','魔導ピンボール'));
-  const top=e('div','','pinTop123'),score=e('div','','pinScore123'),scoreV=e('strong','0'),bestV=e('strong',String(best)),life=e('strong','● ● ●','life');
-  for(const [label,v] of [['SCORE',scoreV],['BEST',bestV],['BALL',life]]){const cell=e('div');cell.append(e('small',label),v);score.append(cell)}top.append(button('戻る',()=>d.close(),'pinBack123'),score);
+  const top=e('div','','pinTop123'),score=e('div','','pinScore123'),scoreV=e('strong','0'),bestV=e('strong',String(best)),life=e('strong','●','life');
+  for(const [label,v] of [['SCORE',scoreV],['BEST',bestV],['BALL',life]]){const cell=e('div');cell.append(e('small',label),v);score.append(cell)}top.append(button('戻る',()=>{if(mayClose147())d.close()},'pinBack123'),score);
   const board=e('div','','pinBoard123'),canvas=e('canvas');canvas.width=P.W*2;canvas.height=P.H*2;canvas.tabIndex=0;canvas.setAttribute('aria-label','魔導ピンボール盤面。左右のボタンか盤面の左右を押してフリッパー、発射ボタンで開始');board.append(canvas);
   const mission=e('div','','pinMission127');const cap=e('div','','pinStatus123');cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');
-  const charge=e('div','','pinCharge123'),power=e('input');power.type='range';power.min='55';power.max='100';power.value='75';power.setAttribute('aria-label','発射の強さ');const val=e('strong','75%');power.oninput=()=>val.textContent=power.value+'%';const go=button('発射！',launch,'pinGo123');charge.append(e('label','発射力'),power,val,go);
+  const charge=e('div','','pinCharge123'),power=e('input');power.type='range';power.min='55';power.max='100';power.value='75';power.setAttribute('aria-label','発射の強さ');const val=e('strong','75%');power.oninput=()=>val.textContent=power.value+'%';const go=button('50 BPで発射！',launch,'pinGo123');charge.append(e('label','発射力'),power,val,go);
   const row=e('div','','pinFlips123'),flips=[button('◀ 左フリッパー',()=>{},'pinFlip123'),button('右フリッパー ▶',()=>{},'pinFlip123')];flips.forEach((b,i)=>{
    b.setAttribute('aria-label',i?'右フリッパー':'左フリッパー');
    b.addEventListener('pointerdown',ev=>{b.setPointerCapture?.(ev.pointerId);hold(i,'p'+ev.pointerId,true);ev.preventDefault()});
@@ -7038,16 +7097,30 @@ const Pin123=(()=>{
   for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,ev=>{const side=pointerSides.get(ev.pointerId);if(side!==undefined){hold(side,'c'+ev.pointerId,false);pointerSides.delete(ev.pointerId)}});
   d.onkeydown=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0&&ev.target!==power){hold(side,'key'+side,true);ev.preventDefault()}};
   d.onkeyup=ev=>{const side=['ArrowLeft','z','Z'].includes(ev.key)?0:['ArrowRight','x','X'].includes(ev.key)?1:-1;if(side>=0){hold(side,'key'+side,false);ev.preventDefault()}};
-  refs={canvas,ctx:canvas.getContext('2d'),scoreV,bestV,life,cap,power,go,flips,mission};
-  d.replaceChildren(hero,top,board,mission,cap,charge,row,e('p','3球制｜左右のランプでロック点灯→中央の穴で3球マルチボール。ドロップ3個でキックバック。スター・ルーンも狙おう。無料・景品なし。','pinHint123'));d.scrollTop=0;refresh();render()
+  const wallet=e('div','','pinWallet147'),draw=e('div','','pinDraw147'),award=e('section','','pinAward147'),retry=button('抽選結果を再保存',finish147,'pinRetry147');award.hidden=true;retry.hidden=true;
+  refs={canvas,ctx:canvas.getContext('2d'),scoreV,bestV,life,cap,power,go,flips,mission,wallet,draw,award,retry};
+  d.replaceChildren(hero,top,wallet,draw,board,mission,cap,charge,row,award,retry,e('p','1ゲーム50BP・持ち玉1球。ロックで3球マルチボール、既存の救済も有効。100万点を超えて終了すると1日1回だけ3%のUR抽選（外れでも当日終了）。','pinHint123'));d.scrollTop=0;paintWallet147();refresh();render()
  }
+ function paintWallet147(){walletBalance147=bpWallet70().balance;dailyLabel147=pinStatus147()}
  function refresh(){
   const t=String(s.score);if(refs.scoreV.textContent!==t)refs.scoreV.textContent=t;
   const b=String(Math.max(best,s.score)),l='● '.repeat(s.balls).trim()||'0';if(refs.bestV.textContent!==b)refs.bestV.textContent=b;if(refs.life.textContent!==l)refs.life.textContent=l;
   const count=m=>((m&1)?1:0)+((m&2)?1:0)+((m&4)?1:0);const mission='RAMP '+count(s.rampMask)+'/2 '+(s.lockLit?'🔓 LOCK':'')+' ｜ DROP '+count(s.dropMask)+'/3 ｜ '+(s.multiball?'MULTI '+(1+s.extra.length)+'球':s.kickback?'KICKBACK ON':'SPIN '+s.spinValue)+' ｜ '+(s.gateClosed?'🔒 発射口閉':'発射口開');if(refs.mission.textContent!==mission)refs.mission.textContent=mission;
-  refs.power.disabled=s.phase==='play';refs.go.disabled=s.phase==='play';refs.go.textContent=s.phase==='over'?'もう一度':'発射！';
+  refs.wallet.textContent='利用可能 '+walletBalance147.toLocaleString('ja-JP')+' BP ｜ 1ゲーム 50 BP';refs.draw.textContent=dailyLabel147;
+  refs.power.disabled=s.phase==='play';refs.go.disabled=s.phase==='play'||!!(s.phase==='over'&&ticket147)||(!ticket147&&walletBalance147<PIN_PRICE147);refs.go.textContent=s.phase==='over'?'50 BPでもう一度':ticket147?'救済球を発射！':'50 BPで発射！';
   const label=s.phase==='over'?'ゲーム終了！ スコア '+s.score:s.phase==='ready'?(notice&&clock<noticeUntil?notice:'発射力を選び、魔力球を発射！'):notice&&clock<noticeUntil?notice:s.multiball?'✦ MULTIBALL '+(1+s.extra.length)+'球！ ランプでJACKPOT ✦':s.lockLit?'中央の魔法ロックに球を入れよう！':s.frenzy>0?'✦ ドラゴン・フィーバー！ '+Math.ceil(s.frenzy)+'秒 ✦':s.shield?'✦ 守護の光 発動中 ✦':s.combo>1?'連続ヒット ×'+s.combo:'ルーンを光らせてフィーバーを狙おう！';
-  if(refs.cap.textContent!==label)refs.cap.textContent=label;refs.cap.className='pinStatus123'+(s.frenzy>0||s.multiball?' fever':'')
+  const message=error147||label;if(refs.cap.textContent!==message)refs.cap.textContent=message;refs.cap.className='pinStatus123'+(s.frenzy>0||s.multiball?' fever':'')
+ }
+ function finish147(){
+  if(finalized147||!ticket147||s.phase!=='over')return;
+  try{
+   if(!plan147)plan147=pinPlan147(ticket147,s.score);
+   const r=pinCommit147(plan147);finalized147=true;ticket147=null;plan147=null;error147='';refs.retry.hidden=true;refs.award.hidden=false;
+   const msg={low:'100万点を超えなかったため抽選なし',used:'本日のUR抽選は終了済み',unavailable:'対象URカードがないため抽選なし',miss:'UR抽選：今回は残念！',hit:'✦ ULTRA RARE 獲得！ ✦'}[r.status];
+   refs.award.className='pinAward147'+(r.card?' hit':'');refs.award.replaceChildren(e('h3',msg),e('p','スコア '+r.score.toLocaleString('ja-JP')+' 点'));
+   if(r.card){refs.award.append(e('strong',displayName77(r.card)));if(r.card.image){const im=e('img');im.src=r.card.image;im.alt=displayName77(r.card);refs.award.append(im)}refs.award.append(e('p','コレクションに追加しました！'));fx('win')}
+  }catch(err){error147='結果の保存に失敗：'+err.message;refs.retry.hidden=false}
+  paintWallet147();refresh();
  }
  function burst(x,y,n,color){if(reduced())n=Math.min(10,n);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=32+Math.random()*180;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.65,r:1+Math.random()*3,color})}if(particles.length>230)particles.splice(0,particles.length-230)}
  function handle(ev){
@@ -7058,7 +7131,7 @@ const Pin123=(()=>{
   if(special[ev.type]){notice=special[ev.type];noticeUntil=clock+(ev.type==='multi'?3:2);if(ev.type!=='gate'&&ev.type!=='multiEnd'){burst(ev.x||180,ev.y||240,ev.type==='multi'?130:55,ev.type==='multi'?'#ede0ff':'#ffe9a3');flash=reduced()?.10:.5;fx('win')}}
   if(ev.type==='launch'){notice='魔力球、発射！';noticeUntil=clock+.9;fx('summon')}
   if(ev.type==='drain'||ev.type==='save'||ev.type==='rescue'){trail=[];notice=ev.type==='save'?'守護の光が球を救った！ もう一度発射':ev.type==='rescue'?'魔力球を発射口に戻した！':'残り '+s.balls+' 球！';noticeUntil=clock+5;fx(ev.type==='save'?'magic':'click')}
-  if(ev.type==='over'){trail=[];if(s.score>best){best=s.score;try{localStorage.setItem('pin123Best',String(best))}catch(_){}}burst(180,250,65,'#ffdc8c');fx('win')}
+  if(ev.type==='over'){trail=[];if(s.score>best){best=s.score;try{localStorage.setItem('pin123Best',String(best))}catch(_){}}burst(180,250,65,'#ffdc8c');fx('win');finish147()}
  }
  function loop(){
   const token=++epoch;last=performance.now();acc=0;
@@ -8137,11 +8210,11 @@ function createRaceWin143(dialog){
   const feature=lobbyActivity115('🏰','魔導要塞 ― 三重の試練 ―','✦ 目玉コンテンツ ✦ 140BPで挑戦！ 完全攻略2,000BP・無料練習あり',openFortress120);feature.classList.add('fortFeature120');list.append(feature);
   const gunCard=lobbyActivity115('🔮','魔導ガンナー ～幻獣討伐作戦～','✦ 高難度・四属性ボス討伐 ✦ 障壁と弱点を見極めろ！ 食べ物でHP回復',openGun129);gunCard.classList.add('gunFeature129');list.append(gunCard);
   list.append(lobbyActivity115('🏁','カード1グランプリ','✦ 3D風アクションレース ✦ 入賞で最大100BP！ 1日2回まで、一度入賞で終了',openGP124));
-  list.append(lobbyActivity115('⚡','魔導ピンボール','3球でハイスコア！ ランプ・スピナー・3球マルチボール',openPin123));
+  list.append(lobbyActivity115('⚡','魔導ピンボール','1球50BP！ 100万点超えでUR抽選3%（1日1回）',openPin123));
   list.append(lobbyActivity115('🏒','魔導カードホッケー','CPUと3点先取！ 勝利で10%のSRカード獲得チャンス',openHockey122));
   list.append(lobbyActivity115('🏇','召喚獣グランプリ','出走表で6体の能力・オッズを確認！ 無料出走／最大50BP単勝予想',openRace115));
   list.append(lobbyActivity115('🎰','魔法のスロット','無料で役を揃えてBP獲得！ 1日最大'+SLOT_CAP138+' BP',openSlot116),lobbyActivity115('🃏','ブラックジャック','ディーラーと21を競うカードゲーム',openBlackjack119));
-  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを無料で楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。魔導要塞は1球140BP・完全攻略2,000BP（無料練習あり）。カード1グランプリは入賞で100/80/50BP、1日2回まで・入賞1回で終了。その他のゲームはBP増減なし。','casinoHint115'));
+  casino.replaceChildren(hero,button('戻る',()=>casino.close(),'casinoBack115'),el('h3','遊べるゲーム'),list,el('p','魔導要塞・カード1グランプリ・魔導ピンボール・カードホッケー・魔導ガンナー・召喚獣グランプリ・魔法のスロット・ブラックジャックなどを楽しめます。魔法のスロットは1日最大'+SLOT_CAP138+' BP、召喚獣グランプリは1レース最大50BPで任意の単勝予想。魔導カードホッケーは勝利で10%のSR抽選。魔導要塞は1球140BP・完全攻略2,000BP（無料練習あり）。カード1グランプリは入賞で100/80/50BP、1日2回まで・入賞1回で終了。魔導ピンボールは1ゲーム50BP・100万点超えでUR抽選3%（1日1回）。その他のゲームはBP増減なし。','casinoHint115'));
   casino.showModal();casino.scrollTop=0;window.casinoMusicSync121?.();
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)raceWin143.stop()});
