@@ -2396,7 +2396,7 @@ function qrStop(){qrRun++;if(qrStream)qrStream.getTracks().forEach(t=>t.stop());
 function qrDraw(){let canvas=$('qrCanvas');if(!qrFrames.length){canvas.hidden=true;return}let q=new OfficeQR(-1,1);q.addData(qrFrames[qrIndex]);q.make();let n=q.getModuleCount(),scale=Math.max(3,Math.floor(600/(n+8)));canvas.width=canvas.height=(n+8)*scale;let ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='black';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);canvas.hidden=false;$('qrPage').textContent=`QR ${qrIndex+1}/${qrFrames.length}`;}
 function qrBuild(){let s=$('lanOut').value;if(!s)return;let b=btoa(String.fromCharCode(...new TextEncoder().encode(s)));let id=Math.random().toString(36).slice(2,10);let chunks=b.match(/.{1,650}/g);qrFrames=chunks.map((x,i)=>`OSB18:${id}:${i+1}:${chunks.length}:${x}`);qrIndex=0;qrDraw()}
 function qrNext(){if(qrFrames.length){qrIndex=(qrIndex+1)%qrFrames.length;qrDraw()}}
-function qrAccept(s){let m=/^OSB18:([a-z0-9]+):(\d+):(\d+):([A-Za-z0-9+/=]+)$/.exec(s);if(!m)return false;let i=+m[2],n=+m[3];if(n<1||n>100||i<1||i>n)return false;if(qrSession!==m[1]){qrParts.clear();qrSession=m[1];qrTotal=n}if(n!==qrTotal)return false;qrParts.set(i,m[4]);$('qrReadStatus').textContent=`読み取り ${qrParts.size}/${n}：相手に次のQRを表示してもらってください`;if(qrParts.size!==n)return false;let b=Array.from({length:n},(_,j)=>qrParts.get(j+1)).join('');let raw=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));let obj=JSON.parse(raw);if(!['offer','answer'].includes(obj.type)||typeof obj.sdp!=='string')throw Error('接続情報が不正です');$('lanIn').value=raw;qrStop();$('qrReadStatus').textContent='読み取り完了。②または③を押してください。';return true}
+function qrAccept(s){let m=/^OSB18:([a-z0-9]+):(\d+):(\d+):([A-Za-z0-9+/=]+)$/.exec(s);if(!m)return false;let i=+m[2],n=+m[3];if(n<1||n>100||i<1||i>n)return false;if(qrSession!==m[1]){qrParts.clear();qrSession=m[1];qrTotal=n}if(n!==qrTotal)return false;qrParts.set(i,m[4]);$('qrReadStatus').textContent=`読み取り ${qrParts.size}/${n}：相手に次のQRを表示してもらってください`;if(qrParts.size!==n)return false;let b=Array.from({length:n},(_,j)=>qrParts.get(j+1)).join('');let raw=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));let obj=JSON.parse(raw);if(!['offer','answer'].includes(obj.type)||typeof obj.sdp!=='string')throw Error('接続情報が不正です');$('lanIn').value=raw;qrStop();$('qrReadStatus').textContent=obj.type==='offer'?'招待QRの読み取り完了。参加者は手順へ戻り、②を押してください。':'応答QRの読み取り完了。ホストは手順へ戻り、③を押してください。';return true}
 async function qrScan(){qrStop();qrParts.clear();qrSession='';if(!window.BarcodeDetector||!navigator.mediaDevices?.getUserMedia){$('qrReadStatus').textContent='この環境はカメラQR非対応です。端末のQR読み取りアプリで文字列をコピーし、下の欄に貼り付けてください。';return}let token=qrRun;try{let detector=new BarcodeDetector({formats:['qr_code']});let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(token!==qrRun){stream.getTracks().forEach(t=>t.stop());return}qrStream=stream;let video=$('qrVideo');video.srcObject=stream;video.hidden=false;await video.play();while(token===qrRun){if(video.readyState>=2){for(let code of await detector.detect(video)){if(qrAccept(code.rawValue))return}}await new Promise(r=>setTimeout(r,220))}}catch(e){qrStop();$('qrReadStatus').textContent='読み取り不可：'+e.message+'。手動入力も利用できます。'}}
 function qrPaste(){try{qrAccept($('qrText').value.trim());$('qrText').value=''}catch(e){$('qrReadStatus').textContent=e.message}}
 const qrOldGather=lanGather;lanGather=async function(){await qrOldGather();qrBuild()};const qrOldClose=lanClose;lanClose=function(){qrStop();$('lanOut').value='';qrFrames=[];qrIndex=0;qrDraw();qrOldClose()};const qrOldEnter=lanEnter;lanEnter=function(){qrStop();qrOldEnter()};
@@ -2687,7 +2687,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=150, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=151, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -5243,17 +5243,17 @@ function tagLobbyPaint84(){
  u.deck.disabled=!!r||tagBusy84;u.mode.disabled=!!r||tagBusy84;u.seat.disabled=tagBusy84||r?.role==='guest';
 }
 function tagMode84(mode){
- tagView84=mode;const u=tagUI84;u.choice.hidden=mode!=='choose';u.tag.hidden=mode!=='tag';u.one.hidden=mode!=='one';u.common.hidden=mode==='choose';u.refreshInput149?.();
+ tagView84=mode;const u=tagUI84;u.choice.hidden=mode!=='choose';u.tag.hidden=mode!=='tag';u.one.hidden=mode!=='one';u.common.hidden=mode==='choose';u.status.hidden=mode==='choose';u.refreshInput149?.();u.refreshGuide151?.();
  if(mode==='tag'){u.deck.replaceChildren(new Option('40枚デッキを選択',''));tagDeckChoices84().forEach((d,i)=>u.deck.add(new Option(d.name,String(i))));tagLobbyPaint84()}
 }
 (function(){
  const panel=$('lanPanel'),oldNodes=[...panel.children],trade=$('tradeArea'),close=oldNodes.at(-1),common=node('div','','lanCommon84'),one=node('div','','lanSteps84'),choice=node('div','','lanChoice84'),tag=node('div','','lanTag84');
  const title=node('h2','⚔ 通信対戦ロビー');panel.replaceChildren(title,close,choice,one,tag,common,trade);
  close.textContent='← 閉じる';close.className='lanClose84';
- choice.append(node('p','同じWi-Fiに接続して、遊びたいモードを選択してください。'),btn('1 対 1｜通常バトル',()=>open133(false)),btn('1 対 1｜ガチャバトル',()=>open133(true)),btn('2 対 2｜タッグバトル',()=>tagMode84('tag')));
+ choice.append(node('p','最初に全員が同じWi-Fi・同じ対戦モードを選択してください。次の画面で、自分の役割（ホスト／参加者）と接続方法（QR／LINE）を選べます。'),btn('1 対 1｜通常バトル',()=>open133(false)),btn('1 対 1｜ガチャバトル',()=>open133(true)),btn('2 対 2｜タッグバトル',()=>tagMode84('tag')));
  const h=oldNodes.find(x=>x.getAttribute('onclick')==="lanAction('host')"),g=oldNodes.find(x=>x.getAttribute('onclick')==="lanAction('guest')"),a=oldNodes.find(x=>x.getAttribute('onclick')==="lanAction('answer')");
- const hostBox=node('div','','lanSignal84'),guestBox=node('div','','lanSignal84');hostBox.append(node('h3','部屋を作る人（ホスト）'),node('p','① 招待を作成。下のURLをLINEなどで送り、相手の応答URLを貼り付けたら③を押します。QRでも接続できます。'),h,a);guestBox.append(node('h3','部屋に入る人（ゲスト）'),node('p','下の欄にホストの招待URLを貼り付けて②を押し、作成した応答URLをホストに返します。QRでも接続できます。'),g);one.append(node('h3','1対1 接続の流れ'),hostBox,guestBox);
- h.textContent='① ホスト：招待を作成';g.textContent='② ゲスト：招待から参加';a.textContent='③ ホスト：応答を適用';
+ one.append(node('h3','1対1 接続の流れ'));
+ h.textContent='① ホスト：招待を作成';g.textContent='② 参加者：招待から参加・応答を作成';a.textContent='③ ホスト：応答を適用・接続';
  const input=oldNodes.find(x=>x.id==='lanIn'),output=oldNodes.find(x=>x.id==='lanOut'),status=oldNodes.find(x=>x.id==='lanStatus');const copy=oldNodes.find(x=>x.getAttribute('onclick')?.includes("execCommand('copy')"));
  const outbox=node('div','','lanSignal84'),inbox=node('div','','lanSignal84');
  const linkBox149=node('div','','lanLink149'),linkState149=node('p','①／②で接続情報を作成するとURLを使えます。','lanLinkState149');
@@ -5274,13 +5274,13 @@ function tagMode84(mode){
  copy149.disabled=share149.disabled=true;
  copy.textContent='従来の接続情報をコピー';
  const legacy149=document.createElement('details');legacy149.append(node('summary','従来の接続情報（文字列）'),output,copy);
- outbox.append(linkBox149,legacy149);
+ outbox.append(node('h3','⬆ 相手へ送る情報（LINE・URL）'),linkBox149,legacy149);outbox.id='lanSend151';
  const receive149=node('p','招待URLまたは応答URLを貼り付けてください。','lanLinkState149');receive149.setAttribute('aria-live','polite');
  input.placeholder='LINEでコピーした招待／応答URL、または従来の接続情報をここへ貼り付け';
  input.setAttribute('aria-label','相手から受け取る招待・応答URLまたは接続情報');
  function paintInput149(){
   if(!input.value.trim()){receive149.textContent='招待URLまたは応答URLを貼り付けてください。';return}
-  try{const v=lanSignalDecode149(input.value);const tag=!!v.tag84;if(tag!==(tagView84==='tag')){receive149.textContent=tag?'2対2用です。タッグバトルを選択してください。':'1対1用です。対応する対戦モードを選んでください。';return}receive149.textContent=(tag?'2対2・席 '+v.tag84.seat+'：':'')+(v.type==='offer'?'招待を確認しました。② ゲスト：招待から参加 を押してください。':'応答を確認しました。③ ホスト：応答を適用 を押してください。')}
+  try{const v=lanSignalDecode149(input.value);const tag=!!v.tag84;if(tag!==(tagView84==='tag')){receive149.textContent=tag?'2対2用です。タッグバトルを選択してください。':'1対1用です。対応する対戦モードを選んでください。';return}receive149.textContent=(tag?'2対2・席 '+v.tag84.seat+'：':'')+(v.type==='offer'?'招待を確認しました。② 参加者：招待から参加・応答を作成 を押してください。':'応答を確認しました。③ ホスト：応答を適用・接続 を押してください。')}
   catch(e){receive149.textContent=e.message}
  }
  input.addEventListener('input',paintInput149);
@@ -5291,7 +5291,7 @@ function tagMode84(mode){
   if(!text.trim()){receive149.textContent='コピー済みのURLがありません。LINEでコピーしてください。';return}
   try{lanSignalDecode149(text);input.value=text;paintInput149()}catch(e){receive149.textContent=e.message}
  });
- inbox.append(node('h3','📥 相手から受け取るURL・接続情報'),paste149,input,receive149);
+ inbox.append(node('h3','⬇ 相手から受け取った情報（LINE・URL）'),node('p','LINEのメッセージからURLをコピーし、ゲームに戻って下のボタンを押してください。URLを開く必要はありません。'),paste149,input,receive149);inbox.id='lanReceive151';
  const oldQRDraw149=qrDraw;qrDraw=function(){
   oldQRDraw149();let url='';if(qrFrames.length&&output.value)try{url=lanSignalURL149(output.value)}catch(_){}
   if(linkField149.value!==url){linkField149.value=url;linkState149.textContent=url?(lanSignalDecode149(output.value).type==='offer'?'招待URLができました。ゲストに送信してください。':'応答URLができました。ホストに返してください。'):'①／②で接続情報を作成するとURLを使えます。'}
@@ -5300,22 +5300,100 @@ function tagMode84(mode){
  const oldQRAccept149=qrAccept;qrAccept=function(v){const ok=oldQRAccept149(v);if(ok)paintInput149();return ok};
  // The receive field comes first: guests can paste without scrolling past raw/QR output.
  
- const qrBox=node('div','','lanSignal84');qrBox.append(node('h3','QRの表示・読み取り'));
- for(const x of oldNodes){if(x===input||x===output||x===status||x===copy||x===h||x===g||x===a||x===trade||x===close)continue;if(x.id?.startsWith('qr')||x.getAttribute('onclick')?.startsWith('qr'))qrBox.append(x)}
- common.append(status,inbox,outbox,qrBox);
+ const qrBox=node('div','','lanSignal84'),qrSend151=node('section','','lanQrBlock151'),qrReceive151=node('section','','lanQrBlock151');
+ qrBox.append(node('h3','▦ QRコードで接続'),qrSend151,qrReceive151);
+ qrSend151.id='lanQrSend151';qrReceive151.id='lanQrReceive151';
+ qrSend151.append(node('h3','⬆ 相手に見せるQR'),node('p','①または②で作成したQRを、相手に読み取ってもらいます。複数枚あるときは相手の合図で「次のQR」を押してください。'));
+ qrReceive151.append(node('h3','⬇ 相手のQRを読み取る'),node('p','カメラで相手のQRをすべて読み取り、「読み取り完了」を確認します。次は手順②（参加者）または③（ホスト）です。'));
+ for(const x of oldNodes){if(x===input||x===output||x===status||x===copy||x===h||x===g||x===a||x===trade||x===close)continue;
+  const act=x.getAttribute('onclick')||'';
+  if(x.id?.startsWith('qr')||act.startsWith('qr')){
+   if(x.id==='qrCanvas'||x.id==='qrPage'||act.startsWith('qrNext'))qrSend151.append(x);else qrReceive151.append(x);
+  }
+ }
+ // One place to go back to the role-specific instructions from any exchange section.
+ let oneGuide151,tagGuide151;
+ function go151(target){if(target)target.scrollIntoView({block:'start',behavior:'auto'})}
+ function goGuide151(){go151(tagView84==='tag'?tagGuide151:oneGuide151)}
+ for(const box of [inbox,outbox,qrSend151,qrReceive151]){const back151=btn('↑ 自分の接続手順へ戻る',goGuide151);back151.className='lanJump151';box.append(back151)}
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.insertBefore(status,choice);
+ common.append(inbox,outbox,qrBox);
  const roster=node('div','','tagRoster84'),deck=document.createElement('select'),mode=document.createElement('select'),seat=document.createElement('select');
  for(const [v,t] of [['free','自由カード戦（設定中の対戦ルール）'],['gacha','ガチャ限定戦']])mode.add(new Option(t,v));
  for(const i of [1,2,3])seat.add(new Option(TAG_NAMES84[i]+' に招待',String(i)));
- const host=btn('① 招待を作成（ホスト）',()=>void tagAction84('host')),guest=btn('② 招待から参加（ゲスト）',()=>void tagAction84('guest')),answer=btn('③ 応答を適用（ホスト）',()=>void tagAction84('answer')),start=btn('⚔ 4人で対戦開始',()=>void tagAction84('start')),reset=btn('接続をやり直す',()=>{if(tagRoom84&&!confirm('接続を終了しますか？'))return;tagClose84();qrStop();$('lanIn').value=$('lanOut').value='';qrFrames=[];qrDraw();tagStatus84('未接続');tagMode84('tag')});
- tag.append(node('h3','2対2 タッグバトル'),node('p','A1 → B1 → A2 → B2。チームLP 16,000、召喚場は2列×5枠。ホストが席ごとの招待URLまたはQRを送り、各ゲストの応答を適用してください。'),roster,node('label','使用デッキ（各40枚）'),deck,node('label','ホストが選択するルール'),mode,node('label','ホスト：招待する席'),seat,host,guest,answer,start,reset);seat.onchange=tagLobbyPaint84;tag.append(btn('＋ タッグ用デッキ編成',()=>{if(tagRoom84)return alert('接続を終了してから編成してください');panel.hidden=true;window.lanEdit133(mode.value==='gacha',()=>{panel.hidden=false;tagMode84('tag')})}));
+ const host=btn('① ホスト：招待を作成',()=>void tagAction84('host')),guest=btn('② 参加者：招待から参加・応答を作成',()=>void tagAction84('guest')),answer=btn('③ ホスト：応答を適用・接続',()=>void tagAction84('answer')),start=btn('⚔ 4人で対戦開始',()=>void tagAction84('start')),reset=btn('接続をやり直す',()=>{if(tagRoom84&&!confirm('接続を終了しますか？'))return;tagClose84();qrStop();$('lanIn').value=$('lanOut').value='';qrFrames=[];qrDraw();tagStatus84('未接続');tagMode84('tag')});
+ tag.append(node('h3','2対2 タッグバトル'),node('p','全員が同じWi-Fiに接続し、40枚デッキを選びます。ホストが3人を1人ずつ招待します。'),roster,node('label','使用デッキ（各40枚）'),deck);
+ const tagHostOptions151=node('div','','lanHostOptions151');tagHostOptions151.append(node('label','ホストが選択するルール'),mode,node('label','招待する席（1人ずつ）'),seat);
+ seat.onchange=tagLobbyPaint84;
+ // Stage151: split the instructions by each person's role. No signalling changes.
+ function createGuide151(cfg){
+  const guide=node('section','','lanGuide151'),heading=node('h3','あなたはどちら？');
+  guide.setAttribute('aria-label','通信対戦の接続手順');
+  let role='both',method='qr';
+  const chooseRole=node('div','','lanRoleChoice151'),chooseMethod=node('div','','lanMethodChoice151');
+  const roleButtons={},methodButtons={};
+  for(const [key,label] of [['host','🔵 ホスト（部屋を作る）'],['guest','🟢 参加者（招待を受け取る）'],['both','両方の手順を見る']]){
+   const b=btn(label,()=>{role=key;paint()});b.type='button';b.className='lanRoleToggle151 role-'+key;roleButtons[key]=b;chooseRole.append(b)
+  }
+  for(const [key,label] of [['qr','▦ QRで接続'],['line','🔗 LINE・URLで接続']]){
+   const b=btn(label,()=>{method=key;paint()});b.type='button';methodButtons[key]=b;chooseMethod.append(b)
+  }
+  const diagram=node('div','','lanFlow151');diagram.setAttribute('aria-label','全体の接続の流れ');
+  for(const [cls,step,who,desc] of [['host','①','ホスト','招待を送る'],['guest','②','参加者','応答を返す'],['host','③','ホスト','接続を確定']]){
+   const item=node('div','','lanFlowStep151 '+cls);item.append(node('b',step),node('strong',who),node('small',desc));diagram.append(item)
+  }
+  const prompt=node('p','','lanGuideNote151');
+  const hostCard=node('div','','lanRoleCard151 host'),guestCard=node('div','','lanRoleCard151 guest'),cards=node('div','','lanRoleCards151');cards.append(hostCard,guestCard);
+  const step=(card,num,title,desc,control)=>{
+   const el=node('div','','lanStep151'),badge=node('span',String(num),'lanStepNum151'),body=node('div','','lanStepBody151'),p=node('p',desc);body.append(node('strong',title),p);if(control)body.append(control);el.append(badge,body);card.append(el);return p
+  };
+  const jump=(kind)=>{const b=btn('',()=>go151(method==='qr'?(kind==='send'?qrSend151:qrReceive151):(kind==='send'?outbox:inbox)));b.className='lanJump151';return b};
+  const hostSend=jump('send'),hostReceive=jump('receive'),guestReceive=jump('receive'),guestSend=jump('send');
+  const hostIntro=node('p','対戦部屋を作り、最後に接続する人です。','lanRoleIntro151');hostCard.append(node('h4','🔵 ホストの操作'),hostIntro);
+  if(cfg.hostOptions)hostCard.append(cfg.hostOptions);
+  step(hostCard,1,'招待を作成する','下の①ボタンを押します。',cfg.host);
+  const hs=step(hostCard,2,'招待を参加者へ渡す','',hostSend);
+  const hr=step(hostCard,3,'参加者から応答を受け取る','',hostReceive);
+  step(hostCard,4,'接続する','応答の読み取り・貼り付けが完了したら、下の③ボタンを押します。',cfg.answer);
+  const finishText=node('p','✓ 相手が対戦ルールに同意すると対戦が始まります。','lanFinish151');
+  if(cfg.start){
+   step(hostCard,5,'3人全員の準備を完了する','各席について手順1〜4を繰り返し、全員が準備完了したら押します。',cfg.start);
+  }else hostCard.append(finishText);
+  guestCard.append(node('h4','🟢 参加者の操作'),node('p','ホストから招待を受け取って参加する人です。','lanRoleIntro151'));
+  const gr=step(guestCard,1,'ホストの招待を受け取る','',guestReceive);
+  step(guestCard,2,'参加して応答を作成する','招待の読み取り・貼り付けが完了したら、下の②ボタンを押します。',cfg.guest);
+  const gs=step(guestCard,3,'作成した応答をホストへ返す','',guestSend);
+  const waitText=step(guestCard,4,'ホストの接続を待つ','');
+  const paint=()=>{
+   for(const [k,b] of Object.entries(roleButtons)){b.setAttribute('aria-pressed',String(k===role));b.classList.toggle('selected151',k===role)}
+   for(const [k,b] of Object.entries(methodButtons)){b.setAttribute('aria-pressed',String(k===method));b.classList.toggle('selected151',k===method)}
+   hostCard.hidden=role==='guest';guestCard.hidden=role==='host';
+   const qr=method==='qr',trade=!cfg.start&&tradeMode;
+   hostIntro.textContent=trade?'カード受け渡しの接続を作り、最後に確定する人です。':'対戦部屋を作り、最後に接続する人です。';
+   finishText.textContent=trade?'✓ 接続成功後、カード受け渡し欄を操作できます。':'✓ 相手が対戦ルールに同意すると対戦が始まります。';
+   waitText.textContent=trade?'ホストが③を押すのを待ち、接続成功後にカード受け渡し欄を操作します。':'ホストが③を押すのを待ち、対戦ルールの確認が表示されたら同意してください。'+(cfg.start?' 4人の準備が整うまで待ちます。':'');
+   prompt.textContent=qr?'QRを見せる人と読み取る人の両方で、すべてのページを交換してください。':'LINEのURLを開かずにコピーしてゲームへ戻ります。接続完了までゲームを閉じないでください。';
+   hs.textContent=qr?'下のQRを表示し、参加者に全ページを読み取ってもらいます。':'招待URLをコピーまたは共有して、LINEで参加者に送ります。';
+   hr.textContent=qr?'参加者が作った応答QRを、こちらで全ページ読み取ります。':'参加者が返信した応答URLをLINEでコピーし、ゲームの受け取り欄に貼り付けます。';
+   gr.textContent=qr?'ホストが表示した招待QRを、全ページ読み取ります。':'LINEで受け取った招待URLをコピーし、ゲームの受け取り欄に貼り付けます。';
+   gs.textContent=qr?'自分が作った応答QRをホストに全ページ読み取ってもらいます。':'自分が作った応答URLをコピーまたは共有し、LINEでホストに返信します。';
+   hostSend.textContent=guestSend.textContent=qr?'↓ 相手に見せるQRへ':'↓ 相手へ送るURLへ';
+   hostReceive.textContent=guestReceive.textContent=qr?'↓ QRの読み取りへ':'↓ 受け取ったURLを貼り付ける欄へ';
+  };
+  guide.append(heading,chooseRole,node('h4','接続方法を選ぶ'),chooseMethod,diagram,prompt,cards);
+  guide.refresh151=paint;paint();return guide
+ }
+ oneGuide151=createGuide151({host:h,guest:g,answer:a});
+ tagGuide151=createGuide151({host,guest,answer,start,hostOptions:tagHostOptions151});
+ one.append(oneGuide151);tag.append(tagGuide151,reset);tag.append(btn('＋ タッグ用デッキ編成',()=>{if(tagRoom84)return alert('接続を終了してから編成してください');panel.hidden=true;window.lanEdit133(mode.value==='gacha',()=>{panel.hidden=false;tagMode84('tag')})}));
  let g133=false;const prep133=node('div','','lanSignal84'),sel133=document.createElement('select'),info133=node('p');let maps133=[];
  function refresh133(){maps133=tagDeckChoices84();if(!g133)maps133=[{name:'現在のデッキ',deck:state.deck},...(state.myDecks||[]),...(state.bestDecks||[]),...(state.gachaDecks||[]).map(d=>({name:d.name,deck:Object.fromEntries(d.ids.map(id=>[id,1]))}))];sel133.replaceChildren();maps133.forEach((d,i)=>{const cards=pile({cards:state.cards,deck:d.deck});const e=errors133(cards);sel133.add(new Option(d.name+'（'+cards.length+'枚'+(e.length?'・要確認':'・編成OK')+'）',String(i)))});info133.textContent=maps133.length?'使用するデッキを選んでください。':'デッキを編成してください。';}
  function errors133(cards){if(cards.some(c=>!c))return ['カードが不足しています'];return g133?[...gachaErrors58(cards),...rulesErrors(cards,RULE_DEFAULT)]:cards.length<6||cards.length>200?['6～200枚必要']:[]}
  function open133(g){g133=g;lanGacha58=g;tagMode84('one');prep133.hidden=false;one.querySelector(':scope > h3').textContent=g?'ガチャバトル｜1対1':'通常バトル｜1対1';refresh133()}
  prep133.append(node('h3','対戦デッキの準備'),sel133,info133,btn('＋ デッキを編成する',()=>{if(lanPC)return alert('接続を終了してから編成してください');panel.hidden=true;window.lanEdit133(g133,()=>{panel.hidden=false;open133(g133)})}),btn('← 対戦モード選択へ',()=>{lanClose();tagMode84('choose')}));one.prepend(prep133);prep133.hidden=true;
- tagUI84={choice,one,tag,common,status,roster,deck,mode,seat,host,guest,answer,start,refreshInput149:paintInput149};tagMode84('choose');
+ tagUI84={choice,one,tag,common,status,roster,deck,mode,seat,host,guest,answer,start,refreshInput149:paintInput149,refreshGuide151:()=>{oneGuide151.refresh151();tagGuide151.refresh151()}};tagMode84('choose');
  const open=lanOpen;lanOpen=function(){open();if(!$('lanPanel').hidden)tagMode84('choose')};
- const tradeOpenOld=tradeOpen;tradeOpen=function(){tradeOpenOld();tagMode84('one');prep133.hidden=true;one.querySelector(':scope > h3').textContent='カード受け渡し'};
+ const tradeOpenOld=tradeOpen;tradeOpen=function(){tradeOpenOld();tagMode84('one');prep133.hidden=true;one.querySelector(':scope > h3').textContent='カード受け渡し｜接続手順'};
  const rawOld=window.lanRaw58;window.lanRaw58=function(a){tagMode84('one');$('lanPanel').hidden=false;return rawOld(a)};
  const actionOld=lanAction;lanAction=function(a){if(tagView84==='tag')return tagAction84(a);if(tradeMode||!['host','guest'].includes(a))return actionOld(a);const d=maps133[Number(sel133.value)];if(!d)return alert('デッキを選んでください');const e=errors133(pile({cards:state.cards,deck:d.deck}));if(e.length)return alert(e.join('\n'));const prev=state.deck,old=rules;lanGacha58=g133;state.deck=d.deck;if(g133)rules={...RULE_DEFAULT};try{return window.lanRaw58(a)}finally{state.deck=prev;rules=old}};
  const closeOld=lanClose;lanClose=function(){tagClose84();return closeOld()};
@@ -8622,4 +8700,39 @@ function createRaceWin143(dialog){
 #installDiag70 .installDetails150 summary{cursor:pointer;padding:8px;color:#f5dc9c}
 #installDiag70 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 @media(max-height:520px){#splash34.christmas51 #installTitle69,#splash34 .christmasSound51{min-height:44px;padding:5px;font-size:11px}}
+</style>
+
+<style id="lan-guide151">
+#lanPanel #lanStatus{position:sticky;top:0;z-index:4;max-width:800px;margin:8px auto 12px;box-sizing:border-box;background:#172735f5;box-shadow:0 2px 10px #0008;font-size:14px;overflow-wrap:anywhere}
+#lanPanel .lanGuide151{margin:12px 0;color:#e8f0ff}
+#lanPanel .lanGuide151 h3,#lanPanel .lanGuide151 h4{margin:9px 0 5px;color:#ffe8ad}
+#lanPanel .lanRoleChoice151,#lanPanel .lanMethodChoice151{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#lanPanel .lanRoleChoice151 button,#lanPanel .lanMethodChoice151 button{margin:0;padding:8px;min-height:48px;border:1px solid #8793a7;border-radius:9px;background:#28364b;color:#eef4ff;font-size:14px;font-weight:800}
+#lanPanel .lanRoleChoice151 .role-host{background:#1b4562;border-color:#78bbf8}#lanPanel .lanRoleChoice151 .role-guest{background:#214f3c;border-color:#90d8ab}
+#lanPanel .lanRoleChoice151 .role-both{grid-column:1/-1;min-height:38px;background:#2b3445;font-size:12px}
+#lanPanel .lanGuide151 .selected151{outline:2px solid #ffe1a3;outline-offset:1px;color:#fff3c9;box-shadow:0 0 9px #f3d08b66}
+#lanPanel .lanFlow151{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#lanPanel .lanFlowStep151{display:grid;gap:2px;text-align:center;align-content:center;padding:8px 3px;border:1px solid #7c9dbc;border-radius:10px;background:#203d56;color:#e4f6ff;min-height:78px}
+#lanPanel .lanFlowStep151.guest{background:#264b3a;color:#e4ffe6;border-color:#7fb993}
+#lanPanel .lanFlowStep151 b{font-size:23px;color:#ffe8ac}#lanPanel .lanFlowStep151 strong{font-size:14px}#lanPanel .lanFlowStep151 small{font-size:11px}
+#lanPanel .lanGuideNote151{margin:7px 0 12px;padding:8px;border-left:3px solid #e2bd6b;background:#33382f;color:#fff0c5;font-size:13px;line-height:1.55}
+#lanPanel .lanRoleCards151{display:grid;gap:10px;align-items:start}
+#lanPanel .lanRoleCard151{min-width:0;box-sizing:border-box;border:2px solid #689fc7;border-radius:12px;padding:10px;background:#1c3248;color:#e9f5ff}
+#lanPanel .lanRoleCard151.guest{border-color:#79b892;background:#1c382d;color:#e2f9e9}
+#lanPanel .lanRoleCard151 h4{font-size:18px;margin:0 0 6px;color:inherit}#lanPanel .lanRoleIntro151{font-size:13px;margin:0 0 9px}
+#lanPanel .lanStep151{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:8px;border-top:1px solid #9cc0db40;padding:9px 0}
+#lanPanel .lanStepNum151{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#dae9f8;color:#19364e;font-weight:900}
+#lanPanel .guest .lanStepNum151{background:#c7f1d2;color:#17382a}
+#lanPanel .lanStepBody151 strong{font-size:15px;color:#ffedbf}#lanPanel .lanStepBody151 p{margin:4px 0;font-size:13px;line-height:1.5}
+#lanPanel .lanStepBody151 button{margin:6px 0 0;min-height:44px;background:linear-gradient(135deg,#286291,#20425e);border:1px solid #9dc8ed; color:#f2f7ff;font-weight:800;border-radius:8px;font-size:14px}
+#lanPanel .guest .lanStepBody151 button{background:linear-gradient(135deg,#296648,#214b39);border-color:#a3ddb3}
+#lanPanel button.lanJump151{width:100%;min-height:42px;background:#233951;color:#f0e2b4;border:1px dashed #d5bf85;font-size:13px;white-space:normal;margin:5px 0;border-radius:8px}
+#lanPanel .lanFinish151{font-size:13px;font-weight:bold;color:#ccf1e1;margin:6px 0}
+#lanPanel .lanHostOptions151{padding:8px;background:#203346;border:1px solid #587a97;border-radius:8px;margin:8px 0}
+#lanPanel .lanQrBlock151{margin:10px 0;border:1px solid #54718c;background:#1c2c3d;border-radius:8px;padding:9px}
+#lanPanel .lanQrBlock151 p,#lanPanel #lanReceive151 p{font-size:13px;line-height:1.55}
+#lanPanel .lanQrBlock151 button{min-height:44px;white-space:normal}
+#lanPanel #lanSend151,#lanPanel #lanReceive151,#lanPanel .lanGuide151,#lanPanel .lanQrBlock151{scroll-margin-top:76px}
+@media(min-width:700px){#lanPanel .lanRoleCards151:has(>.host:not([hidden])):has(>.guest:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#lanPanel .lanRoleChoice151 button,#lanPanel .lanMethodChoice151 button{font-size:12px;padding:6px}#lanPanel .lanFlowStep151 small{font-size:10px}}
 </style>
