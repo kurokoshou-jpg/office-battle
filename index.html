@@ -742,17 +742,42 @@ function activateExchange109(p,i,chosen){
  p.hand.push(...drawn);p.deck.push(...cards);shuffle(p.deck);p.grave.push(c);
  log(displayName77(c)+'：手札を'+cards.length+'枚交換');fxPush('magic','✦ 手札交換 ✦',cards.length+'枚を引き直した！',c);return true
 }
+// Stage 153: bounded card artwork and independently scrolling spell selection.
+function openSpellPicker153({title,description,cards,limit,exact=false,statusText,confirmText,onCommit}){
+ const d=node('dialog','','spellPick153'),chosen=new Set();
+ const heading=node('h2',title),desc=node('p',description,'spellPickDesc153'),status=node('p','','spellPickStatus153'),list=node('div','','spellPickGrid153');
+ status.setAttribute('aria-live','polite');list.setAttribute('aria-label','選択できるカード');
+ const go=btn(confirmText,()=>{if(!chosen.size||chosen.size>limit||(exact&&chosen.size!==limit))return;onCommit([...chosen],d)});
+ const cancel=btn('キャンセル',()=>d.close());go.className='spellPickConfirm153';cancel.className='spellPickCancel153';
+ const actions=node('div','','spellPickActions153');actions.append(go,cancel);
+ const paint=()=>{status.textContent=statusText(chosen.size);go.disabled=!chosen.size||chosen.size>limit||(exact&&chosen.size!==limit)};
+ for(const x of cards){
+  const mark=node('span','○','spellPickMark153');
+  const art=node('span','','spellPickArt153');
+  if(x.image){const im=document.createElement('img');im.src=x.image;im.alt=displayName77(x);im.draggable=false;art.append(im)}else art.append(node('span','◇'));
+  const b=btn('',()=>{if(chosen.has(x))chosen.delete(x);else if(chosen.size<limit)chosen.add(x);const active=chosen.has(x);b.classList.toggle('chosen',active);b.setAttribute('aria-pressed',String(active));mark.textContent=active?'✓':'○';paint()});
+  b.className='spellPickCard153';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',displayName77(x));
+  b.append(art,mark,node('strong',displayName77(x)),node('small',gRarity(x)+' ／ '+x.type),node('small',x.type==='召喚'?'ATK '+x.atk+' / DEF '+x.def:''));
+  list.append(b);
+ }
+ d.append(heading,desc,status,list,actions);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});paint();d.showModal();
+}
 function openExchange109(p,c,i){
  const g=game,limit=exchangeLimit109(p,c);if(!limit)return;
- const d=node('dialog');d.style.cssText='width:min(92vw,650px);max-height:85dvh;overflow:auto;color:#fff5d7;background:linear-gradient(145deg,#152840,#292044);border:2px solid #e5ca8e;border-radius:16px;padding:14px;box-shadow:0 0 35px #d9b96a55';
- const chosen=new Set(),status=node('p'),list=node('div','','handgrid');
- const go=btn('交換を実行する',()=>{if(!chosen.size||chosen.size>exchangeLimit109(p,c)||game!==g||p.hand[i]!==c||game.p[game.turn]!==p||!['main','main2'].includes(game.phase)||game.drawOnly||pending53||uiBusy||(lanActive&&!lanOwn))return;const cards=[...chosen];if(cards.some(x=>!p.hand.includes(x)))return;d.close();playSupport(p,i,cards);selected=attacker=-1;tributes.clear();if(lanActive&&lanOwn)lanSync();renderBattle()});
- const paint=()=>{status.textContent='選択 '+chosen.size+' / 最大 '+limit+'枚 ｜ 山札 '+p.deck.length+'枚';go.disabled=!chosen.size||chosen.size>limit};
- for(const x of p.hand){if(x===c)continue;const b=btn('',()=>{if(chosen.has(x))chosen.delete(x);else if(chosen.size<limit)chosen.add(x);b.classList.toggle('chosen',chosen.has(x));b.setAttribute('aria-pressed',String(chosen.has(x)));paint()});b.className='handcard';b.setAttribute('aria-pressed','false');if(x.image){const im=document.createElement('img');im.src=x.image;im.alt=displayName77(x);b.append(im)}b.append(node('strong',displayName77(x)),node('small',gRarity(x)+' ／ '+x.type+(x.type==='召喚'?' ｜ ATK '+x.atk+' / DEF '+x.def:'')));list.append(b)}
- d.append(node('h2','✦ 手札交換魔法 ✦'),node('p','戻したいカードを1〜'+limit+'枚タッチしてください。山札から同数を引き、選択カードは山札に戻します。'),status,list,go,btn('キャンセル',()=>d.close()));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});paint();d.showModal();
+ openSpellPicker153({title:'✦ 手札交換魔法 ✦',description:'戻すカードをタッチ。同じ枚数を山札から引きます。',cards:p.hand.filter(x=>x!==c),limit,statusText:n=>'選択 '+n+' / 最大 '+limit+'枚 ｜ 山札 '+p.deck.length+'枚',confirmText:'交換を実行する',onCommit:(cards,d)=>{
+  if(!cards.length||cards.length>exchangeLimit109(p,c)||game!==g||p.hand[i]!==c||game.p[game.turn]!==p||!['main','main2'].includes(game.phase)||game.drawOnly||pending53||uiBusy||(lanActive&&!lanOwn))return;
+  if(cards.some(x=>!p.hand.includes(x)))return;
+  d.close();playSupport(p,i,cards);selected=attacker=-1;tributes.clear();if(lanActive&&lanOwn)lanSync();renderBattle();
+ }});
+}
+function openRevival92(p,c,i){
+ const a=revivalSpec92(c),g=game,eligible=revivalCandidates92(p),count=Math.min(a.count,eligible.length);if(!count)return;
+ openSpellPicker153({title:'復活魔法：墓地から選択',description:'手札に戻す召喚カードを選択してください。',cards:eligible,limit:count,exact:true,statusText:n=>'選択 '+n+' / '+count+'体',confirmText:'手札に戻す',onCommit:(cards,d)=>{
+  if(cards.length!==count||game!==g||p.hand[i]!==c||game.p[game.turn]!==p||!['main','main2'].includes(game.phase)||pending53||(lanActive&&!lanOwn))return;
+  d.close();playSupport(p,i,cards);selected=attacker=-1;tributes.clear();if(lanActive&&lanOwn)lanSync();renderBattle();
+ }});
 }
 
-function openRevival92(p,c,i){const a=revivalSpec92(c),g=game,eligible=revivalCandidates92(p),count=Math.min(a.count,eligible.length);if(!count)return;const d=node('dialog');d.style.cssText='max-width:min(94vw,680px);max-height:85vh;overflow:auto';const chosen=new Set();const status=node('p','');const list=node('div','','handgrid');const go=btn('選択したカードを手札に戻す',()=>{if(chosen.size!==count||game!==g||p.hand[i]!==c||game.p[game.turn]!==p||!['main','main2'].includes(game.phase)||pending53||(lanActive&&!lanOwn))return;const cards=[...chosen];d.close();playSupport(p,i,cards);selected=attacker=-1;tributes.clear();if(lanActive&&lanOwn)lanSync();renderBattle()});const paint=()=>{status.textContent='選択 '+chosen.size+' / '+count+'体';go.disabled=chosen.size!==count};for(const x of eligible){const b=btn('',()=>{if(chosen.has(x))chosen.delete(x);else if(chosen.size<count)chosen.add(x);b.classList.toggle('chosen',chosen.has(x));paint()});b.className='handcard';if(x.image){const im=document.createElement('img');im.src=x.image;im.alt=displayName77(x);b.append(im)}b.append(node('strong',displayName77(x)),node('small',gRarity(x)+' ｜ ATK '+x.atk+' / DEF '+x.def));list.append(b)}d.append(node('h2','復活魔法：墓地から選択'),status,list,go,btn('キャンセル',()=>d.close()));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});paint();d.showModal()}
 function begin(p){for(const side of game.p)for(const m of side.field)if(m.fusionSealBy===game.p.indexOf(p)){m.sealed=false;delete m.fusionSealBy;}phase39('draw');game.p[1-game.p.indexOf(p)].skipUsed=false;p.exempt52=false;for(let m of p.field){m.used=false;m.changed=false;m.fresh73=false;m.defBuff=0;m.fusionUsed=false}beginDraw88(p);if(finish()){p.revivals92=[];return}phase39('standby');processRevivals92(p);let q=game.p[1-game.p.indexOf(p)];for(let c of q.magic40||[]){if(c.action==='ポイズン'){let before=game.p.map(x=>x.lp);damage54(p,rulesCap(Number(template41(c)?.amount||0)));log(displayName77(c)+'：毒ダメージ');fxLP(before);if(finish())return}}for(let c of p.magic40||[])if(c.action==='永続魔法'){p.lp+=num(c.amount);log(displayName77(c)+'：LP回復 '+c.amount)}for(let m of [...p.field])if(p.field.includes(m))fireAbilities(p,m.c,'毎ターン');if(!finish())phase39('main')}
 // Stage 91: newly placed traps arm at the owner's turn end; all remaining armed enemy traps expire at the end of the next opposing turn, including a skipped turn.
 function expireTraps91(active){const owner=game.p[1-game.p.indexOf(active)];if(!owner)return;for(let i=owner.traps.length-1;i>=0;i--){const t=owner.traps[i];if(!t.ready)continue;owner.traps.splice(i,1);owner.grave.push({...t.c,trapExpired91:true})}}
@@ -2717,7 +2742,7 @@ window.showTitleSplash60=()=>{
 <script>(()=>{
 // Bump sw.js CACHE on every release, including tiny fixes. The live cache's stage
 // is authoritative when available; this embedded value supports direct/offline loading.
-const VERSION='8.1', STAGE=152, BONUS_VERSION=VERSION+'.'+STAGE;
+const VERSION='8.1', STAGE=153, BONUS_VERSION=VERSION+'.'+STAGE;
 window.gameBuildLabel66=()=> 'Ver.'+VERSION+' Stage '+STAGE;
 let currentRelease52=BONUS_VERSION,reg=null,busy=false,ready=false,reloading=false,checking=false;
 function compareRelease52(a,b){let x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
@@ -8771,4 +8796,26 @@ function createRaceWin143(dialog){
 <style id="gacha-variation152">
 .card .gachaIndividual152{display:block;margin:3px 0;padding:4px 5px;border:1px solid #b7a06c;border-radius:5px;background:#263244;color:#ffe2a2;font-size:11px;font-weight:800;line-height:1.4;text-align:center;overflow-wrap:anywhere}
 .gachaCatalogNote152{padding:10px;border:1px solid #8b7955;border-radius:8px;background:#283647;color:#fce6b0;font-size:13px;line-height:1.5}
+</style>
+
+<style id="spell-picker153">
+dialog.spellPick153[open]{position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;width:min(94vw,680px);max-width:94vw;max-height:88vh;max-height:88dvh;height:auto;overflow:hidden;margin:auto;padding:12px;color:#fff5d7;background:linear-gradient(145deg,#152840,#292044);border:2px solid #e5ca8e;border-radius:16px;box-shadow:0 0 35px #d9b96a55;text-align:left}
+dialog.spellPick153::backdrop{background:#060a159e}
+.spellPick153 h2{flex:none;margin:0;font-size:clamp(17px,4.5vw,23px);line-height:1.25;color:#ffe6a6}
+.spellPick153 .spellPickDesc153,.spellPick153 .spellPickStatus153{flex:none;margin:0;font-size:13px;line-height:1.35;white-space:normal}
+.spellPick153 .spellPickStatus153{padding:6px 8px;border-radius:6px;background:#172d3d;color:#ffdf8d;font-weight:800}
+.spellPick153 .spellPickGrid153{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));align-content:start;gap:7px;padding:2px 3px 3px 2px}
+.spellPick153 button.spellPickCard153{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:0;margin:0;padding:5px;border:1px solid #86734e;border-radius:9px;background:#233449;color:#fff5d7;text-align:left;white-space:normal;overflow:hidden;box-shadow:none}
+.spellPick153 .spellPickArt153{display:flex;justify-content:center;align-items:center;width:100%;height:clamp(56px,17vw,100px);min-width:0;flex:none;overflow:hidden;border-radius:5px;background:#101d2c;color:#ceba81;font-size:24px}
+.spellPick153 .spellPickArt153 img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.spellPick153 .spellPickCard153 strong{color:#fff5d7;font-size:12px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spellPick153 .spellPickCard153 small{font-size:10px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;color:#d0dce9}
+.spellPick153 .spellPickMark153{position:absolute;right:7px;top:7px;width:23px;height:23px;display:grid;place-items:center;border:1px solid #ccb57c;border-radius:50%;font-size:17px;font-weight:800;color:#ffe9b7;background:#142133}
+.spellPick153 button.spellPickCard153.chosen{border-color:#fce599;box-shadow:inset 0 0 0 2px #fce599;background:#4d4226}
+.spellPick153 .chosen .spellPickMark153{background:#ffe493;color:#282013}
+.spellPick153 .spellPickActions153{flex:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;padding-top:7px;border-top:1px solid #8b7955}
+.spellPick153 .spellPickActions153 button{margin:0;min-width:0;min-height:44px;white-space:normal;line-height:1.15;font-size:14px;padding:6px 4px}
+.spellPick153 .spellPickConfirm153:not(:disabled){color:#251a08;background:linear-gradient(#ffe8a1,#dbad53);font-weight:800}
+.spellPick153 .spellPickConfirm153:disabled{opacity:.45}
+@media(max-height:440px){dialog.spellPick153[open]{gap:5px;padding:8px;max-height:94vh;max-height:94dvh}.spellPick153 .spellPickArt153{height:56px}.spellPick153 .spellPickDesc153{font-size:11px}.spellPick153 .spellPickStatus153{padding:3px 6px}}
 </style>
